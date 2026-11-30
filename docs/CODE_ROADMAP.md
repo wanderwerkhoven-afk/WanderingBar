@@ -443,3 +443,6 @@
 - Gereed in code: Meer-hashroute, negen starttemplates, template-editor, eventvariabelen, persoonlijke velden, kleurkeuze, optionele links/informatieregels, sandbox-preview, HTML-export, lokaal conceptbeheer en centrale huisstijl.
 - Bijlagen zijn alleen sessiegebonden geselecteerde bestanden; automatische financiële PDF-koppeling, persistente bijlagen, contacten, Firestore-sync en verzendhistorie zijn open. Geen SMTP/Cloud Function of echte verzending; verzendknop uitgeschakeld.
 - Verificatie: TypeScript/build, mobiele navigatie, lokaal herstel, HTML-mailclientweergave en accountwisseling nog testen. Bestaande cloudschema's niet gewijzigd.
+
+## Desktop eventdetails met vierkante afbeelding (30 november 2026)
+- `ed-details-layout` plaatst de tweekolomsgegevens naast een vierkante foto vanaf 1000px viewportbreedte. Foto gebruikt object-fit cover; zonder foto blijft de kaart volle breedte. Mobiel behoudt verticale layout; bewerkmodus en Firebase-data ongewijzigd. Build en visuele test nog niet geverifieerd.

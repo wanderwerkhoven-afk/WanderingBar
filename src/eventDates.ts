@@ -12,5 +12,10 @@ export function formatEventDate(value:string):string{
 export function nextUpcomingEvent<T extends {date:string;status:string}>(events:T[]):T|null{
  const today=new Date();today.setHours(0,0,0,0);
  const dated=events.filter(e=>e.status!=='Afgerond').map(event=>({event,date:parseEventDate(event.date)})).filter((entry):entry is {event:T;date:Date}=>entry.date!==null&&entry.date>=today).sort((a,b)=>a.date.getTime()-b.date.getTime());
- return dated[0]?.event??events.find(e=>e.status!=='Afgerond'&&!parseEventDate(e.date))??null;
+ return dated[0]?.event??null;
+}
+
+export function isUpcomingEvent(event:{date:string;status:string},now=new Date()):boolean{
+ const date=parseEventDate(event.date);const today=new Date(now.getTime());today.setHours(0,0,0,0);
+ return event.status!=='Afgerond'&&date!==null&&date>=today;
 }

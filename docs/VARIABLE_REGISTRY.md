@@ -448,3 +448,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Offertes en facturen verwijderen (30 november 2026)
 - `SwipeDocument` hergebruikt de event-swipe verwijderstijl voor alle zes documentcollecties, zowel Overzicht als Financiën. Links vegen of de menuoptie toont Verwijder; bevestiging verwijdert uitsluitend het gekozen document via de bestaande eventpatch en Firebase-sync. Geen cascade naar andere documenten. Bewaar verzonden financiële documenten conform administratieplicht. Build en mobiele test nog niet geverifieerd.
+
+## Voortgang uitsluitend taken en paklijst (30 november 2026)
+- `eventProgress` telt uitsluitend taken met titel en paklijstregels met positieve hoeveelheid. Draaiboek en financiële documenten tellen niet mee. Alle geldige regels afgevinkt betekent 100%; lege checklist blijft 0%. Geen Firebase-migratie. Build nog niet geverifieerd.

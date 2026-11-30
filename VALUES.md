@@ -470,3 +470,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Typografie van HTML-tekst
 - In de Wrap up-template zijn de niet-afbeeldingsteksten afgestemd op Fermi-herinschrijving: 14px voor aanhef/label en 15px voor lopende tekst. PNG-teksten blijven qua afmetingen apart beheerd.
+
+
+## Afstanden en illustratie in Wrap up
+- Headerafbeeldingen staan compact gegroepeerd: de ruimte rond woordmerk en titel is beperkt; de citrusillustratie gebruikt maximaal 104px. De 560px-kaart, twee kolommen op mobiel en de Fermi-lettergroottes blijven vaste templateafspraken.

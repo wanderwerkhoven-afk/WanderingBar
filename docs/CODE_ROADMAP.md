@@ -484,3 +484,7 @@
 
 ## Teksttypografie van Fermi overgenomen (1 december 2026)
 - Wrap up gebruikt voor HTML-tekst de lettergroottes uit de Fermi-herinschrijvingtemplate: 14px aanhef en label, 15px lopende tekst. De afbeeldingskoppen behouden hun eigen PNG-afmetingen.
+
+
+## Wrap up-headerspatiëring bijgewerkt (1 december 2026)
+- Witruimte boven en onder headerafbeeldingen verkleind en sinaasappelschijf vergroot. Doel: embleem, woordmerk, PNG-titel en label compacter laten aansluiten op de referentie zonder content op mobiel te herschikken.

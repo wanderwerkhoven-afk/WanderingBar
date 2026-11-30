@@ -19,3 +19,8 @@ export function isUpcomingEvent(event:{date:string;status:string},now=new Date()
  const date=parseEventDate(event.date);const today=new Date(now.getTime());today.setHours(0,0,0,0);
  return event.status!=='Afgerond'&&date!==null&&date>=today;
 }
+
+export function isCompletedEvent(event:{date:string;status:string},now=new Date()):boolean{
+ const date=parseEventDate(event.date);const today=new Date(now.getTime());today.setHours(0,0,0,0);
+ return event.status==='Afgerond'||(date!==null&&date<today);
+}

@@ -101,6 +101,7 @@ const kinds:MenuKind[]=['Cocktail','Mocktail','Wijn','Speciaalbier','G&T'];
 export default function Catalog(){
  const [kind,setKind]=useState<MenuKind>('Cocktail');
  const [entries,setEntries]=useState(readMenuCatalog);
+ useEffect(()=>{const refresh=()=>setEntries(readMenuCatalog());window.addEventListener('barback-cloud-updated',refresh);return()=>window.removeEventListener('barback-cloud-updated',refresh)},[]);
  const [inventory,setInventory]=useState<Item[]>(()=>readStoredInventory()??[]);
  useEffect(()=>{const refresh=()=>setInventory(readStoredInventory()??[]);window.addEventListener('storage',refresh);window.addEventListener('barback-inventory-updated',refresh);return()=>{window.removeEventListener('storage',refresh);window.removeEventListener('barback-inventory-updated',refresh)}},[]);
  const [editing,setEditing]=useState<MenuEntry|null>(null);

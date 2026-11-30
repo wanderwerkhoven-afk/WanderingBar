@@ -476,3 +476,7 @@
 - Nieuwe openingssectie volgt de aangeleverde afbeelding en de vaste Fermi-mailbreedte: 560px maximum, 100% vloeibaar op mobiel. HTML blijft tabelgebaseerd met inline stijlen, beperkte mobielregels en de bestaande gehoste transparante PNG-assets.
 - Alleen de nieuwe Wrap up-basis blijft als template. Bij de eerstvolgende Mail Studio-load worden eerdere lokale templates vervangen; concepten/huisstijl blijven behouden. Opbouw stopt bewust na de eerste getoonde tekstsectie; vervolgblokken volgen stap voor stap.
 - Build en live preview moeten na deze wijziging worden gecontroleerd.
+
+
+## Mobiele Wrap up-opmaak vastgezet (1 december 2026)
+- De kaart blijft vloeibaar binnen de viewport met maximaal 560px. Mobiele CSS mag nog ruimte of typografie aanpassen, maar de sinaasappelschijf blijft naast de tekst; er is geen kolomstapeling of herschikking.

@@ -503,3 +503,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ## Wrap up: eerste Fermi-breedte en openingsdeel (1 december 2026)
 - `src/mail/mailModel.ts`: Wrap up is opnieuw opgebouwd vanaf de aangeleverde referentieafbeelding. De HTML gebruikt een presentatie-tabel met `width="560"`, `width:100%` en `max-width:560px`; op mobiel schaalt de kaart naar de beschikbare breedte. De openingssectie bevat embleem met zijlijnen, woordmerk, PNG-titel met vonken, pubquizlabel, begroeting, tekst en sinaasappelschijf. Latere maildelen zijn nog niet opgenomen.
 - Preview in `src/MailStudio.tsx` vult de voorbeeldnaam Rhea in, zoals in de referentie. `migrateDefaultTemplates` vervangt alle eerder opgeslagen templates door deze nieuwe basisversie; concepten en huisstijl blijven behouden.
+
+
+## Wrap up mobiel: compositie blijft vast (1 december 2026)
+- De e-mailkaart blijft maximaal 560px en schaalt binnen het scherm; de inhoudelijke tweekolomsrij blijft echter staan. De mediaquery stapelt de begroeting/tekst en sinaasappelschijf niet meer onder elkaar. De uitlijning blijft daardoor gelijk op desktop en mobiel, in lijn met de vaste sectie-opbouw van Fermi.

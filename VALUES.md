@@ -414,3 +414,6 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Voortgang uitsluitend taken en paklijst (30 november 2026)
 - `eventProgress` telt uitsluitend taken met titel en paklijstregels met positieve hoeveelheid. Draaiboek en financiële documenten tellen niet mee. Alle geldige regels afgevinkt betekent 100%; lege checklist blijft 0%. Geen Firebase-migratie. Build nog niet geverifieerd.
+
+## Laatste financiële documenten in overzicht (30 november 2026)
+- Offertes & facturen staat onder Eventdetails en Draaiboek. Twee gelijkwaardige cards tonen uitsluitend de nieuwste offerte en factuur op basis van createdAt over alle documenttypen. Ontbrekende documenten krijgen een aanmaakverwijzing naar Financiën. Historie en swipe-verwijdering blijven beschikbaar; geen wijziging aan Firebase-data. Build en mobiele layout nog niet geverifieerd.

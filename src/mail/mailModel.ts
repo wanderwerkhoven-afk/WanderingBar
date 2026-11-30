@@ -26,7 +26,7 @@ export function interpolate(s:string,vars:Record<string,string>):string{return s
 export const escapeHtml=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c));
 export function safeColor(s:string,fallback:string){return /^#[0-9a-f]{6}$/i.test(s)?s:fallback}
 export function safeLink(s:string){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch{return ''}}
-function renderWrapUpMail(c:MailContent,b:MailBrand,vars:Record<string,string>):string{
+function renderWrapUpMail(c:MailContent,vars:Record<string,string>):string{
 const e=(s:string)=>escapeHtml(interpolate(s,vars));
 const img=(key:keyof MailImageAssets,alt:string,style:string)=>{const src=safeLink(c.images?.[key]||'');return src?'<img src="'+escapeHtml(src)+'" alt="'+escapeHtml(alt)+'" style="'+style+'">':''};
 const emblem=img('emblem','Wandering Bar embleem','display:block;width:58px;height:auto');
@@ -41,7 +41,7 @@ return '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="v
 }
 export function renderMail(c:MailContent,b:MailBrand,vars:Record<string,string>={}):string{
 const e=(s:string)=>escapeHtml(interpolate(s,vars)), p=safeColor(b.primary,'#4b2c1d'), a=safeColor(c.accent,'#ff8e72');
-if(c.layout==='wrap-up')return renderWrapUpMail(c,b,vars);
+if(c.layout==='wrap-up')return renderWrapUpMail(c,vars);
 const paragraphs=c.body.split(/\n\s*\n/).map(x=>'<p style="margin:0 0 16px">'+e(x).replace(/\n/g,'<br>')+'</p>').join('');
 const links=c.links.map(l=>({url:safeLink(interpolate(l.url,vars)),label:e(l.label)})).filter(l=>l.url&&l.label).map(l=>'<p style="margin:12px 0"><a style="display:inline-block;background:'+a+';color:#261810;padding:12px 18px;border-radius:12px;font-weight:bold;text-decoration:none" href="'+escapeHtml(l.url)+'">'+l.label+'</a></p>').join('');
 const gift=c.showGift?'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#fff3ea" style="background:#fff3ea;border:2px solid '+a+';border-radius:16px;padding:20px"><small>BONUS TRACK / A LITTLE GIFT</small><h2 style="font:700 26px Georgia,serif;color:'+p+'">'+e(c.giftTitle)+'</h2><p>'+e(c.giftText)+'</p>'+links+(c.giftDeadline?'<p><strong>'+e(c.giftDeadline)+'</strong></p>':'')+'</td></tr></table>':'';

@@ -435,3 +435,6 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Desktop eventdetails met vierkante afbeelding (30 november 2026)
 - `ed-details-layout` plaatst de tweekolomsgegevens naast een vierkante foto vanaf 1000px viewportbreedte. Foto gebruikt object-fit cover; zonder foto blijft de kaart volle breedte. Mobiel behoudt verticale layout; bewerkmodus en Firebase-data ongewijzigd. Build en visuele test nog niet geverifieerd.
+
+## Mail Studio-previewbreedte (30 november 2026)
+- De previewcontainer volgt altijd de beschikbare breedte van de app-content. In mobiele preview wordt alleen de e-mail-iframe maximaal 390px breed en gecentreerd; de container krimpt niet mee. De e-mail houdt zijn eigen mailclientvriendelijke lay-out en maximale inhoudsbreedte.

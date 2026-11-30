@@ -460,3 +460,7 @@
 
 ## Mail Studio HTML-preview zoals Fermi-PWA (30 november 2026)
 - Preview gebruikt hetzelfde directe 100%-iframepatroon als Fermi-PWA: 740px hoog, 1px rand, 16px radius en lichte achtergrond. Er zijn geen aparte Desktop/Mobiel-frames of preview-toolbar meer. Build en live iPhone-weergave nog te verifiëren.
+
+
+## Inline e-mailpreview zoals Fermi-PWA (30 november 2026)
+- Overzicht toont templates als selecteerbare lijst; de gekozen HTML-mail opent direct eronder met een titel, sluitknop en volledige breedte iframe (740px hoog). De template-editor opent via “Gebruik deze template”. Editor- en datafunctionaliteit blijven behouden. Build en live mobiele weergave moeten na deploy worden gecontroleerd.

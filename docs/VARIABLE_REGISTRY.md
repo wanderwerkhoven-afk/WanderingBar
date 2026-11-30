@@ -467,8 +467,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Mail Studio (30 november 2026)
 - `src/main.tsx`: `/meer/mail-studio`, `settingsPage='mail'`, `MailStudio events={events}`; alleen-lezen eventkoppeling.
-- `src/MailStudio.tsx`: `Workspace`, `readWorkspace`, `persist`, editor/preview, lokaal opslaan, template- en huisstijlbeheer, HTML-download. Sleutel `wandering-barback-mail-studio-v1:<uid>`; bijlagen alleen in React-state.
-- `src/mail/mailModel.ts`: `MailContent`, `MailDraft`, `MailTemplate`, `MailBrand`, `defaultTemplates`, `defaultBrand`, `newDraft`, `interpolate`, `renderMail`, `escapeHtml`, `safeColor`, `safeLink`. Eventvariabelen komen uit title/date/city/contact; ontbrekende waarden blijven als placeholder staan. HTML gebruikt vaste bgcolor + inline CSS, gesaniteerde tekst en HTTP(S)-links.
+- `src/MailStudio.tsx`: `Workspace`, `readWorkspace`, `migrateDefaultTemplates`, `persist`, editor/HTML-preview met `previewDevice` (desktop/mobiel), lokaal opslaan, template- en huisstijlbeheer, HTML-download. Een ongewijzigde oude standaard-wraptemplate migreert veilig naar `Wrap up`; aangepaste templates blijven intact. Sleutel `wandering-barback-mail-studio-v1:<uid>`; bijlagen alleen in React-state.
+- `src/mail/mailModel.ts`: `MailImageAssets`, `MailContent.layout/images`, `MailDraft`, `MailTemplate`, `MailBrand`, `defaultTemplates`, `migrateDefaultTemplates`, `defaultBrand`, `newDraft`, `interpolate`, `renderMail`, `renderWrapUpMail`, `escapeHtml`, `safeColor`, `safeLink`. De `wrap-up`-layout rendert de emblem-, woordmerk-, kop- en sinaasappel-PNG's uit `public/email-assets/wrap-up/`; eventvariabelen komen uit title/date/city/contact. Gesaniteerde tekst, veilige HTTP(S)-afbeeldingslinks en mailclientvriendelijke tabellen/inline CSS.
 - `src/MailStudio.css`: module-eigen responsive huisstijl. Geen wijziging aan EventData, bestaande repositories, cloudsync, Firebase rules of mailserver.
 
 ## Desktop eventdetails met vierkante afbeelding (30 november 2026)

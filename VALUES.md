@@ -389,3 +389,10 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 - Wijzigingen in de catalogus en inventaris verversen de weergave via de bestaande events. Alleen expliciet opslaan of verwijderen schrijft inventarisgegevens. Catalogusgebonden bieren en wijnen kunnen niet vanuit inventaris worden verwijderd; beheer het assortiment in de catalogus.
 - Andere dranken en ingrediënten worden in deze fase nog uit bestaande inventarisrecords geladen. De volgende fase kan recepten/ingrediënten uit de catalogus als bron gebruiken.
 - Productiebuild en live Firebase-sync zijn nog niet geverifieerd.
+
+## Verpakkingsinhoud en inkoop (30 november 2026)
+- `Item.packageVolumeMl?: number | null` bewaart de inhoud per voorraadeenheid in ml; ontbrekende waarden blijven onbekend. Bestaande Firestore-inventarisserialisatie bewaart dit veld zonder schemawijziging.
+- Inventariseditor ondersteunt flessen, blikken, fusten, pakken, kratten en stuks met optionele positieve verpakkingsinhoud en toont liters per verpakking en totale voorraad.
+- `unitsPerStockUnit` converteert ml/liter en gram/kg en verpakkingsvolume. Oudere merktekst met inhoud blijft een fallback.
+- `PurchaseLine.purchaseQuantity` en `purchaseUnit` tonen benodigde inkoopeenheden; verpakkingen worden naar boven afgerond en kosten berekend per verpakking, ook bij nul voorraad. Onbekende voorraad of inhoud geeft geen verzonnen advies.
+- Build en live Firebase-synchronisatie nog niet geverifieerd.

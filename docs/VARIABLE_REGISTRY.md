@@ -470,3 +470,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - `src/MailStudio.tsx`: `Workspace`, `readWorkspace`, `persist`, editor/preview, lokaal opslaan, template- en huisstijlbeheer, HTML-download. Sleutel `wandering-barback-mail-studio-v1:<uid>`; bijlagen alleen in React-state.
 - `src/mail/mailModel.ts`: `MailContent`, `MailDraft`, `MailTemplate`, `MailBrand`, `defaultTemplates`, `defaultBrand`, `newDraft`, `interpolate`, `renderMail`, `escapeHtml`, `safeColor`, `safeLink`. Eventvariabelen komen uit title/date/city/contact; ontbrekende waarden blijven als placeholder staan. HTML gebruikt vaste bgcolor + inline CSS, gesaniteerde tekst en HTTP(S)-links.
 - `src/MailStudio.css`: module-eigen responsive huisstijl. Geen wijziging aan EventData, bestaande repositories, cloudsync, Firebase rules of mailserver.
+
+## Desktop eventdetails met vierkante afbeelding (30 november 2026)
+- `ed-details-layout` plaatst de tweekolomsgegevens naast een vierkante foto vanaf 1000px viewportbreedte. Foto gebruikt object-fit cover; zonder foto blijft de kaart volle breedte. Mobiel behoudt verticale layout; bewerkmodus en Firebase-data ongewijzigd. Build en visuele test nog niet geverifieerd.

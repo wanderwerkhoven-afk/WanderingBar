@@ -419,3 +419,6 @@
 
 ## Dynamische evenementvoortgang (30 november 2026)
 - `eventProgress(event)` berekent het afgeronde percentage van actiepunten met titel, draaiboekactiviteiten met titel en paklijstregels met positieve hoeveelheid. Elk telt even zwaar; lege checklist geeft 0%. Dashboard en evenementkaarten gebruiken deze afgeleide waarde in plaats van het oude opgeslagen progress-veld. Geen Firebase-migratie nodig. Build en live test nog niet geverifieerd.
+
+## Offertes en facturen verwijderen (30 november 2026)
+- `SwipeDocument` hergebruikt de event-swipe verwijderstijl voor alle zes documentcollecties, zowel Overzicht als Financiën. Links vegen of de menuoptie toont Verwijder; bevestiging verwijdert uitsluitend het gekozen document via de bestaande eventpatch en Firebase-sync. Geen cascade naar andere documenten. Bewaar verzonden financiële documenten conform administratieplicht. Build en mobiele test nog niet geverifieerd.

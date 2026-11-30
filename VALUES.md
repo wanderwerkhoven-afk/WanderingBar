@@ -438,3 +438,6 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Mail Studio-previewbreedte (30 november 2026)
 - De previewcontainer volgt altijd de beschikbare breedte van de app-content. In mobiele preview wordt alleen de e-mail-iframe maximaal 390px breed en gecentreerd; de container krimpt niet mee. De e-mail houdt zijn eigen mailclientvriendelijke lay-out en maximale inhoudsbreedte.
+
+## Responsive preview van Wrap up (30 november 2026)
+- De HTML-mail gebruikt een vloeibare hoofdkaart (`width:100%`, `max-width:600px`) zonder vaste tabelbreedte. Bij kleine schermen stapelen de begroeting/tekst en sinaasappelillustratie en schaalt de badge mee. Mail Studio kiest op smalle schermen standaard Mobiel; gebruiker behoudt de handmatige Desktop/Mobiel keuze. Dit wijzigt geen lokale templates, concepten of Firestore-data.

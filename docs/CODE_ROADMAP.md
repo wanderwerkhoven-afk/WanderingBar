@@ -451,3 +451,6 @@
 
 ## E-mailpreview op schermbreedte (30 november 2026)
 - De HTML-preview gebruikt de volledige beschikbare contentbreedte. De mobiele stand versmalt uitsluitend de iframe tot maximaal 390px; de buitenste previewcontainer blijft breedte 100%. Dit volgt de iframe-presentatie in Fermi-PWA. Build en live browserweergave nog te verifiëren.
+
+## Wrap up-preview passend op mobiel (30 november 2026)
+- De e-mailkaart heeft geen vaste 600px breedte meer en schaalt tot maximaal 600px. Bij maximaal 480px stapelt de tekst en sinaasappelillustratie en wordt de badge typografisch compacter. Op schermen tot 560px kiest Mail Studio standaard de mobiele preview. Build en weergave op fysieke apparaten nog te verifiëren.

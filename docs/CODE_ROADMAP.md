@@ -428,3 +428,6 @@
 
 ## Laatste financiële documenten in overzicht (30 november 2026)
 - Offertes & facturen staat onder Eventdetails en Draaiboek. Twee gelijkwaardige cards tonen uitsluitend de nieuwste offerte en factuur op basis van createdAt over alle documenttypen. Ontbrekende documenten krijgen een aanmaakverwijzing naar Financiën. Historie en swipe-verwijdering blijven beschikbaar; geen wijziging aan Firebase-data. Build en mobiele layout nog niet geverifieerd.
+
+## Compacte eventdetails (30 november 2026)
+- Overzicht toont eventdetails in een compacte tweekolomskaart, ook mobiel. Start/einde gecombineerd, titel niet herhaald, lege optionele adres-, telefoon- en opmerkingenvelden verborgen in leesmodus. Alle velden blijven bewerkbaar; geen Firebase-wijziging. Mobiele layout en build nog niet geverifieerd.

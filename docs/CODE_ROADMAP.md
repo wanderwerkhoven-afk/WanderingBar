@@ -470,3 +470,9 @@
 - Fermi-PWA als opbouwreferentie vastgelegd: één herkenbare templatekeuze met metadata, één zelfstandige HTML-template, tabelgebaseerde e-mailstructuur, inline styles, een kleine responsive stylesheet, extern gehoste beelden en preview met voorbeeldwaarden.
 - Mail Studio toont voorlopig alleen Wrap up als template. Overige standaardtemplates en de templatebibliotheek/aanmaakroutes zijn verwijderd. Oude lokale templates worden bij het openen opgeschoond; concepten blijven staan.
 - Volgende stap: Wrap up inhoud systematisch per e-mailonderdeel uitwerken en per onderdeel de HTML-preview controleren. De template-inhoud is in deze wijziging nog niet inhoudelijk herbouwd.
+
+
+## Eerste Wrap up-sectie nagebouwd (1 december 2026)
+- Nieuwe openingssectie volgt de aangeleverde afbeelding en de vaste Fermi-mailbreedte: 560px maximum, 100% vloeibaar op mobiel. HTML blijft tabelgebaseerd met inline stijlen, beperkte mobielregels en de bestaande gehoste transparante PNG-assets.
+- Alleen de nieuwe Wrap up-basis blijft als template. Bij de eerstvolgende Mail Studio-load worden eerdere lokale templates vervangen; concepten/huisstijl blijven behouden. Opbouw stopt bewust na de eerste getoonde tekstsectie; vervolgblokken volgen stap voor stap.
+- Build en live preview moeten na deze wijziging worden gecontroleerd.

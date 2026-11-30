@@ -405,3 +405,6 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Behoud schermpositie tijdens synchronisatie (30 november 2026)
 - CloudGate gebruikt geen wisselende React-key meer bij synchronisatie; `barback-cloud-updated` meldt gewijzigde cachegegevens zonder de app opnieuw te mounten. App en Catalog verversen gegevens met behoud van actieve tab, scrollpositie en editorstate. Geen Firebase-schemawijziging. Mobiele praktijktest nog open.
+
+## Dynamische evenementvoortgang (30 november 2026)
+- `eventProgress(event)` berekent het afgeronde percentage van actiepunten met titel, draaiboekactiviteiten met titel en paklijstregels met positieve hoeveelheid. Elk telt even zwaar; lege checklist geeft 0%. Dashboard en evenementkaarten gebruiken deze afgeleide waarde in plaats van het oude opgeslagen progress-veld. Geen Firebase-migratie nodig. Build en live test nog niet geverifieerd.

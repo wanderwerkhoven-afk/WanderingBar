@@ -511,3 +511,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Tekstlettergroottes volgens Fermi-herinschrijving (1 december 2026)
 - In `src/mail/mailModel.ts` volgen de niet-PNG-teksten de Fermi-referentie `emails/templates/fermi-herinschrijving.html`: aanhef 14px/800 met 1.7px letterspatiëring; lopende tekst 15px met regelhoogte 1.6; pubquizlabel 14px. De titel en het woordmerk blijven PNG-assets en zijn niet aangepast.
+
+
+## Wrap up: compactere header en illustratieverhouding (1 december 2026)
+- In `src/mail/mailModel.ts` zijn de verticale tussenruimtes rond woordmerk en titel verkleind om de header dichter bij de referentie te brengen. De hoofdafbeeldingen behouden hun vaste maximale breedtes; de sinaasappelschijf is vergroot van 92px naar 104px. Kaartbreedte 560px, Fermi-typografie en vaste mobiele kolommen blijven gelijk.

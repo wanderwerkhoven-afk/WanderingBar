@@ -436,3 +436,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Datumfilter aankomende evenementen (30 november 2026)
 - `isUpcomingEvent(event, now)` vereist een geldige evenementdatum vanaf vandaag (lokale kalenderdag) en status anders dan Afgerond. De lijst Aankomend gebruikt deze helper; Alles behoudt historische evenementen. Dashboard toont geen ongedateerde fallback meer. Geen Firebase-records of statussen gewijzigd. Build nog niet geverifieerd.
+
+## Filter Afgerond (30 november 2026)
+- `isCompletedEvent` toont evenementen met een datum vóór vandaag of expliciete status Afgerond. De filter In voorbereiding sluit deze uit. Vier filterknoppen mogen op mobiel omslaan. Geen wijziging aan Firebase-records. Build niet geverifieerd.

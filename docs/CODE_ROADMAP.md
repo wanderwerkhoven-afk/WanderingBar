@@ -454,3 +454,6 @@
 
 ## Wrap up-preview passend op mobiel (30 november 2026)
 - De e-mailkaart heeft geen vaste 600px breedte meer en schaalt tot maximaal 600px. Bij maximaal 480px stapelt de tekst en sinaasappelillustratie en wordt de badge typografisch compacter. Op schermen tot 560px kiest Mail Studio standaard de mobiele preview. Build en weergave op fysieke apparaten nog te verifiëren.
+
+## GitHub Pages-artifact per poging (30 november 2026)
+- Deploymentworkflow gebruikt een unieke naam op basis van run-ID en poging voor zowel artifact-upload als -deploy. Dit voorkomt naamconflicten als een deploy opnieuw wordt geprobeerd. De workflowwijziging zelf moet nog via Actions worden gevalideerd.

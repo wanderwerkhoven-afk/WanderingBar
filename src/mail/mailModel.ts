@@ -18,18 +18,11 @@ orangeSlice:wrapUpImageBase+'orange-slice.png'
 };
 const legacyWrapTemplate=template('wrap','Event wrap-up','That’s a wrap! | {{event_name}}','Wat een gezelligheid!!!','Bedankt voor het boeken van {{event_name}} bij Wandering Bar! Wat hebben wij genoten van de gezelligheid. Juist dit soort momenten maken ons werk zo leuk. Superleuk dat wij daar onderdeel van mochten zijn!',{eyebrow:'THE AFTER PARTY / ONE MORE SONG FOR THE ROAD',subtitle:'The best moments stay with us.',closing:'Tot de volgende keer!',giftText:'Als kleine toegift krijgen jullie dit bonusmateriaal van ons cadeau.',details:[{label:'Factuurnummer',value:''},{label:'Kostenplaatsnummer',value:''},{label:'Op naam van',value:''},{label:'Contactpersoon',value:''},{label:'Vervaldatum',value:''},{label:'Totaal incl. btw',value:''}]});
 const wrapUpTemplate=template('wrap','Wrap up','That’s a wrap! | Pubquizarrangement','THAT’S A WRAP!','Bedankt voor het vertrouwen en de gezellige samenwerking. We hopen dat jullie hebben genoten van het pubquizarrangement.',{eyebrow:'PUBQUIZARRANGEMENT',greeting:'Hoi {{contact_firstname}},',accent:'#a87816',layout:'wrap-up',images:wrapUpImages,closing:'Tot de volgende keer!',giftText:'Als kleine toegift krijgen jullie dit bonusmateriaal van ons cadeau.',details:[{label:'Factuurnummer',value:''},{label:'Kostenplaatsnummer',value:''},{label:'Op naam van',value:''},{label:'Contactpersoon',value:''},{label:'Vervaldatum',value:''},{label:'Totaal incl. btw',value:''}]});
-export const defaultTemplates:MailTemplate[]=[
-template('intro','Kennismaking','Bedankt voor je aanvraag | {{event_name}}','Leuk dat je aan ons denkt!','Bedankt voor jullie aanvraag. We denken graag mee over een passend hospitalityconcept voor {{event_name}}. Vertel ons gerust meer over jullie wensen.'),
-template('quote','Offerte','Jullie voorstel | {{event_name}}','Een mooi moment in het vooruitzicht','In de bijlage vinden jullie ons voorstel voor {{event_name}}. We hebben het met aandacht samengesteld en horen graag wat jullie ervan vinden.'),
-template('booking','Boekingsbevestiging','Boeking bevestigd | {{event_name}}','It’s official!','Bedankt voor jullie vertrouwen! We kijken ernaar uit om {{event_name}} op {{event_date}} samen bijzonder te maken.'),
-template('reminder','Event reminder','Bijna zover | {{event_name}}','Almost time to celebrate','We kijken uit naar {{event_name}} op {{event_date}}. Zijn er nog laatste bijzonderheden? Laat het gerust weten.'),
-wrapUpTemplate,
-template('invoice','Factuur','Factuur | {{event_name}}','De laatste praktische zaken','In de bijlage vinden jullie de factuur voor {{event_name}}. Mochten er vragen zijn, laat het gerust weten.',{showDetails:true,details:[{label:'Factuurnummer',value:''},{label:'Vervaldatum',value:''},{label:'Totaal incl. btw',value:''}]}),
-template('review','Review aanvragen','Hoe hebben jullie het ervaren?','We horen graag van jullie!','We kijken met plezier terug op {{event_name}}. Hoe hebben jullie het ervaren? Jullie feedback helpt ons om iedere ervaring nog bijzonderder te maken.'),
-template('payment','Betalingsherinnering','Vriendelijke herinnering | {{event_name}}','Even een kleine herinnering','Volgens onze administratie staat de factuur voor {{event_name}} nog open. Willen jullie dit controleren? Mocht de betaling inmiddels onderweg zijn, bedankt!',{showDetails:true,details:[{label:'Factuurnummer',value:''},{label:'Vervaldatum',value:''},{label:'Totaal incl. btw',value:''}]}),
-template('free','Vrije e-mail','','','')];
+export const defaultTemplates:MailTemplate[]=[wrapUpTemplate];
 export function migrateDefaultTemplates(templates:MailTemplate[]):MailTemplate[]{
-return templates.map(t=>t.id==='wrap'&&JSON.stringify(t.content)===JSON.stringify(legacyWrapTemplate.content)?structuredClone(wrapUpTemplate):t);
+const migrated=templates.map(t=>t.id==='wrap'&&JSON.stringify(t.content)===JSON.stringify(legacyWrapTemplate.content)?structuredClone(wrapUpTemplate):t);
+const wrapUp=migrated.find(t=>t.id==='wrap');
+return [structuredClone(wrapUp||wrapUpTemplate)];
 }
 export function newDraft(t:MailTemplate):MailDraft{return {id:crypto.randomUUID(),templateId:t.id,eventId:'',to:'',cc:'',bcc:'',content:structuredClone(t.content),updatedAt:new Date().toISOString()}}
 export function interpolate(s:string,vars:Record<string,string>):string{return s.replace(/\{\{([a-z_]+)\}\}/g,(whole,key:string)=>vars[key]||whole)}

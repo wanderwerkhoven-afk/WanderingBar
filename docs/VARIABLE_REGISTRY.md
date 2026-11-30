@@ -492,3 +492,9 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ## Inline previewflow voor e-mailtemplates (30 november 2026)
 - `src/MailStudio.tsx`: Vanuit Overzicht opent een gekozen template direct onder de templatelijst in een gesandboxte `srcDoc`-iframe; sluiten brengt de gebruiker terug naar de lijst. De preview gebruikt 100% beschikbare breedte en 740px hoogte, gevolgd door “Gebruik deze template”. Ook de editorpreview heeft nu dezelfde kop/sluitknop/iframe-opbouw. Concepten, templates en verzendfunctionaliteit blijven intact.
 - `src/MailStudio.css`: voegt alleen de header-, sluitknop- en actiestyling van de inline preview toe.
+
+
+## E-mailtemplates: Fermi-PWA-opbouw en enkele eerste template (1 december 2026)
+- Referentie bekeken: `Fermi-PWA/app/profiel/email-admin/page.tsx` en de zelfstandige HTML-mail `Fermi-PWA/emails/templates/fermi-herinschrijving.html`. Fermi ordent campagnes op id/titel/beschrijving/bestand, laadt per keuze één aparte HTML-template en vult alleen voorbeeldvariabelen in voor de preview. De HTML gebruikt presentation-tables, inline styles, beperkte mobiele media queries, gehoste afbeeldingen en een verborgen preheader.
+- Wandering Bar vertaalt deze opbouw naar `src/mail/mailModel.ts`: template-inhoud en media-assets zijn data, `renderMail` maakt de zelfstandige HTML met tabellen, inline styling en mobielregels. `src/MailStudio.tsx` toont in Overzicht alleen de template Wrap up; de preview opent inline en “Gebruik deze template” start een concept.
+- `defaultTemplates` bevat alleen id `wrap`. `migrateDefaultTemplates` houdt de bestaande Wrap up-template over en migreert de oudere Wrap up-inhoud. Bij het openen van de Mail Studio wordt de oude templatebibliotheek in lokale opslag teruggebracht tot Wrap up; concepten blijven behouden. De aparte Templates-navigatie, aanmaak- en gebruiksknoppen zijn verwijderd.

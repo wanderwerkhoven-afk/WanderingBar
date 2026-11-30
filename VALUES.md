@@ -441,3 +441,6 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Responsive preview van Wrap up (30 november 2026)
 - De HTML-mail gebruikt een vloeibare hoofdkaart (`width:100%`, `max-width:600px`) zonder vaste tabelbreedte. Bij kleine schermen stapelen de begroeting/tekst en sinaasappelillustratie en schaalt de badge mee. Mail Studio kiest op smalle schermen standaard Mobiel; gebruiker behoudt de handmatige Desktop/Mobiel keuze. Dit wijzigt geen lokale templates, concepten of Firestore-data.
+
+## Herhaalbare GitHub Pages-deployment (30 november 2026)
+- Pages-artifacts zijn uniek per workflowrun en poging; upload en deploy gebruiken dezelfde rungebonden naam. Zo kan een retry geen artifact met dezelfde standaardnaam uit een eerdere poging meenemen.

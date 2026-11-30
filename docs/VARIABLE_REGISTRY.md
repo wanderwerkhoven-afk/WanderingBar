@@ -480,3 +480,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ## Wrap up-preview passend op mobiel (30 november 2026)
 - `renderWrapUpMail()` in `src/mail/mailModel.ts` gebruikt voor de hoofdkaart een breedte van 100% met `max-width:600px`; de vaste tabelbreedte van 600px is verwijderd. De subkop-badge vult de beschikbare breedte en verkleint letterafstand/tekst op kleine schermen. De twee kolommen van begroeting en sinaasappel stapelen onder 480px.
 - `src/MailStudio.tsx` selecteert bij openen standaard de mobiele preview als het scherm maximaal 560px breed is. De gebruiker kan daarna nog wisselen tussen Desktop en Mobiel. Geen opslag- of verzendwijziging.
+
+## GitHub Pages-artifact per poging (30 november 2026)
+- `.github/workflows/deploy.yml`: `upload-pages-artifact` en `deploy-pages` gebruiken dezelfde naam `github-pages-${{ github.run_id }}-${{ github.run_attempt }}`. Een nieuwe poging gebruikt hierdoor een eigen artifactnaam en kan geen achtergebleven artifact van een eerdere mislukte poging verwarren. Buildinhoud en runtimecode veranderen niet.

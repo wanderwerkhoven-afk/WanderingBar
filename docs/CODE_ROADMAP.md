@@ -457,3 +457,6 @@
 
 ## GitHub Pages-artifact per poging (30 november 2026)
 - Deploymentworkflow gebruikt een unieke naam op basis van run-ID en poging voor zowel artifact-upload als -deploy. Dit voorkomt naamconflicten als een deploy opnieuw wordt geprobeerd. De workflowwijziging zelf moet nog via Actions worden gevalideerd.
+
+## Mail Studio HTML-preview zoals Fermi-PWA (30 november 2026)
+- Preview gebruikt hetzelfde directe 100%-iframepatroon als Fermi-PWA: 740px hoog, 1px rand, 16px radius en lichte achtergrond. Er zijn geen aparte Desktop/Mobiel-frames of preview-toolbar meer. Build en live iPhone-weergave nog te verifiëren.

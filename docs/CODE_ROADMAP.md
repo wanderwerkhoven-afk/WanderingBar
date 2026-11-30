@@ -407,3 +407,6 @@
 - `unitsPerStockUnit` converteert ml/liter en gram/kg en verpakkingsvolume. Oudere merktekst met inhoud blijft een fallback.
 - `PurchaseLine.purchaseQuantity` en `purchaseUnit` tonen benodigde inkoopeenheden; verpakkingen worden naar boven afgerond en kosten berekend per verpakking, ook bij nul voorraad. Onbekende voorraad of inhoud geeft geen verzonnen advies.
 - Build en live Firebase-synchronisatie nog niet geverifieerd.
+
+## Datumfilter aankomende evenementen (30 november 2026)
+- `isUpcomingEvent(event, now)` vereist een geldige evenementdatum vanaf vandaag (lokale kalenderdag) en status anders dan Afgerond. De lijst Aankomend gebruikt deze helper; Alles behoudt historische evenementen. Dashboard toont geen ongedateerde fallback meer. Geen Firebase-records of statussen gewijzigd. Build nog niet geverifieerd.

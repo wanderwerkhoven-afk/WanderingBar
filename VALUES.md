@@ -447,3 +447,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Mail Studio HTML-preview
 - De e-mail wordt in een gesandboxte `srcDoc`-iframe getoond die de volledige beschikbare contentbreedte gebruikt; de iframe-styling volgt het bestaande previewpatroon in Fermi-PWA. De previewcontainer voegt zelf geen desktop- of mobielbreedte-emulatie toe.
+
+
+## Inline templatepreview-flow
+- De geselecteerde e-mailtemplate verschijnt direct onder de templatelijst in een gesandboxte iframe (`width:100%`, `height:740px`). De gebruiker kan de preview sluiten of de template gebruiken om de bestaande editor te openen. Lokale templates, concepten, en huisstijlopslag blijven volgens hun bestaande opslagcontract werken.

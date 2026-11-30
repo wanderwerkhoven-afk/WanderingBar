@@ -444,3 +444,6 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Herhaalbare GitHub Pages-deployment (30 november 2026)
 - Pages-artifacts zijn uniek per workflowrun en poging; upload en deploy gebruiken dezelfde rungebonden naam. Zo kan een retry geen artifact met dezelfde standaardnaam uit een eerdere poging meenemen.
+
+## Mail Studio HTML-preview
+- De e-mail wordt in een gesandboxte `srcDoc`-iframe getoond die de volledige beschikbare contentbreedte gebruikt; de iframe-styling volgt het bestaande previewpatroon in Fermi-PWA. De previewcontainer voegt zelf geen desktop- of mobielbreedte-emulatie toe.

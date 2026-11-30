@@ -483,3 +483,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## GitHub Pages-artifact per poging (30 november 2026)
 - `.github/workflows/deploy.yml`: `upload-pages-artifact` en `deploy-pages` gebruiken dezelfde naam `github-pages-${{ github.run_id }}-${{ github.run_attempt }}`. Een nieuwe poging gebruikt hierdoor een eigen artifactnaam en kan geen achtergebleven artifact van een eerdere mislukte poging verwarren. Buildinhoud en runtimecode veranderen niet.
+
+## HTML-preview op Fermi-PWA-patroon (30 november 2026)
+- `src/MailStudio.tsx`: Mail Studio toont de HTML-preview rechtstreeks in één iframe met `width:100%`, `height:740px`, border `1px solid #517183`, radius `16px` en achtergrond `#f8f0e8`, naar het previewpatroon in `Fermi-PWA/app/profiel/email-admin/page.tsx`. De extra onderwerp-/afzenderbalk, desktop/mobielknoppen en tussenliggende stage/window zijn verwijderd. HTML blijft via `srcDoc` en `sandbox` geïsoleerd.
+- `src/MailStudio.css`: oude preview-stage- en device-toggle-styling verwijderd. Geen wijziging aan mailsjabloon, opslag of verzenden.

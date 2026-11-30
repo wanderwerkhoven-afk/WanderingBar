@@ -456,3 +456,9 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 ## E-mailtemplate-keuze en opbouw (1 december 2026)
 - Fermi-PWA is de bouwreferentie voor e-mailtemplates: aparte HTML per campagne, presentatie-tabellen voor mailclientcompatibiliteit, inline stijlen, beperkte mobiele regels, gehoste illustraties en voorbeelddata in de preview. Wandering Bar past dit toe via de data-gedreven template in `src/mail/mailModel.ts` en `renderMail`.
 - Mail Studio start met alleen de Wrap up-template. Een migratie behoudt de bestaande Wrap up-inhoud, verwijdert de overige templatekeuzes uit de lokale `templates`-lijst en laat de concepten onaangeroerd. Nieuwe templates worden pas toegevoegd wanneer die stap in de werkwijze aan de beurt is.
+
+
+## Nieuwe Wrap up-template als stap-voor-stap opbouw
+- De eerste template wordt vanaf het openingsdeel herbouwd volgens de aangeleverde referentie. Vaste breedte: 560px maximum, vloeibaar op kleinere schermen. De HTML gebruikt tabellen, inline stijlen, mediaqueryregels voor mobiel en extern gehoste PNG-beelden.
+- De eerste preview toont alleen embleem, woordmerk, titelbeeld met vonken, pubquizlabel, aanhef, eerste tekst en sinaasappelschijf. Volgende e-maildelen worden pas toegevoegd nadat dit deel is gecontroleerd.
+- Bij het laden van Mail Studio worden alle eerder opgeslagen templatekeuzes vervangen door de nieuwe Wrap up-basis. Concepten en huisstijl blijven ongewijzigd.

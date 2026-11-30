@@ -432,3 +432,6 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 - Geen mailverzending voordat een geautoriseerde server-side mailservice is geconfigureerd. Geen SMTP-wachtwoorden in client, localStorage of GitHub. Geen fictieve verzendstatus.
 - Mail Studio gebruikt een afzonderlijke UID-gebonden lokale sleutel; dit is een tijdelijke apparaatgebonden werkruimte, geen Firestore-bron of versleutelde opslag. Bestaande vier datasets blijven ongemoeid. Bijlagen zijn alleen sessiegebonden en gaan niet mee in HTML-export.
 - Standaardtemplates zijn uitsluitend bewerkbare communicatiepresets, geen klantrecords. Contact- en eventdata worden alleen gelezen, niet gewijzigd. HTML-tekst escaping, HTTP(S)-linkcontrole en sandbox-preview; vaste achtergrondkleuren voor e-mailcompatibiliteit. Live build, accountisolatie en mailclientweergave nog te verifiëren.
+
+## Desktop eventdetails met vierkante afbeelding (30 november 2026)
+- `ed-details-layout` plaatst de tweekolomsgegevens naast een vierkante foto vanaf 1000px viewportbreedte. Foto gebruikt object-fit cover; zonder foto blijft de kaart volle breedte. Mobiel behoudt verticale layout; bewerkmodus en Firebase-data ongewijzigd. Build en visuele test nog niet geverifieerd.

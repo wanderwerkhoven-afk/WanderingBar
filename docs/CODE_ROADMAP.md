@@ -434,3 +434,6 @@
 
 ## Klikbare contactgegevens (30 november 2026)
 - Eventdetails in leesmodus: adres opent Google Maps via een gecodeerde zoek-URL met locatie; telefoon gebruikt een `tel:`-link met genormaliseerd nummer. Geen wijziging aan Firebase-gegevens. Mobiele werking en build nog niet geverifieerd.
+
+## Zoekbare cocktailingrediënten (30 november 2026)
+- `IngredientSearch` vervangt de voorraad-dropdown in de recepteditor. Zoekt op naam, merk en subcategorie, hoofdletter- en accentongevoelig, maximaal 12 resultaten tegelijk. Selectie vult ingrediëntnaam en bestaande voorraad-ID in; hoeveelheid en eenheid blijven behouden. Handmatige ingrediënten blijven mogelijk. Geen Firebase-schemawijziging. Build en mobiele test nog niet geverifieerd.

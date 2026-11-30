@@ -462,3 +462,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 - De eerste template wordt vanaf het openingsdeel herbouwd volgens de aangeleverde referentie. Vaste breedte: 560px maximum, vloeibaar op kleinere schermen. De HTML gebruikt tabellen, inline stijlen, mediaqueryregels voor mobiel en extern gehoste PNG-beelden.
 - De eerste preview toont alleen embleem, woordmerk, titelbeeld met vonken, pubquizlabel, aanhef, eerste tekst en sinaasappelschijf. Volgende e-maildelen worden pas toegevoegd nadat dit deel is gecontroleerd.
 - Bij het laden van Mail Studio worden alle eerder opgeslagen templatekeuzes vervangen door de nieuwe Wrap up-basis. Concepten en huisstijl blijven ongewijzigd.
+
+
+## Vaste e-mailcompositie op mobiel
+- De Wrap up-mail houdt dezelfde kolomindeling op mobiel als op desktop: tekst en sinaasappelschijf blijven naast elkaar. Alleen de buitenkaart schaalt tot de beschikbare breedte (maximaal 560px); mobiele regels herschikken de onderdelen niet.

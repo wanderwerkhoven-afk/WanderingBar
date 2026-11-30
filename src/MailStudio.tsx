@@ -12,7 +12,7 @@ const [workspace,setWorkspace]=useState(readWorkspace);
 const [page,setPage]=useState<'home'|'editor'|'templates'|'brand'>('home');
 const [draft,setDraft]=useState<MailDraft|null>(null);
 const [preview,setPreview]=useState(false);
-const [previewDevice,setPreviewDevice]=useState<'desktop'|'mobile'>('desktop');
+const [previewDevice,setPreviewDevice]=useState<'desktop'|'mobile'>(()=>typeof window!=='undefined'&&window.matchMedia('(max-width: 560px)').matches?'mobile':'desktop');
 const [message,setMessage]=useState('');
 const [attachments,setAttachments]=useState<File[]>([]);
 const [templateMode,setTemplateMode]=useState(false);

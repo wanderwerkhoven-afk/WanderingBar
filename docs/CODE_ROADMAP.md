@@ -437,3 +437,9 @@
 
 ## Zoekbare cocktailingrediënten (30 november 2026)
 - `IngredientSearch` vervangt de voorraad-dropdown in de recepteditor. Zoekt op naam, merk en subcategorie, hoofdletter- en accentongevoelig, maximaal 12 resultaten tegelijk. Selectie vult ingrediëntnaam en bestaande voorraad-ID in; hoeveelheid en eenheid blijven behouden. Handmatige ingrediënten blijven mogelijk. Geen Firebase-schemawijziging. Build en mobiele test nog niet geverifieerd.
+
+
+## Mail Studio — 30 november 2026
+- Gereed in code: Meer-hashroute, negen starttemplates, template-editor, eventvariabelen, persoonlijke velden, kleurkeuze, optionele links/informatieregels, sandbox-preview, HTML-export, lokaal conceptbeheer en centrale huisstijl.
+- Bijlagen zijn alleen sessiegebonden geselecteerde bestanden; automatische financiële PDF-koppeling, persistente bijlagen, contacten, Firestore-sync en verzendhistorie zijn open. Geen SMTP/Cloud Function of echte verzending; verzendknop uitgeschakeld.
+- Verificatie: TypeScript/build, mobiele navigatie, lokaal herstel, HTML-mailclientweergave en accountwisseling nog testen. Bestaande cloudschema's niet gewijzigd.

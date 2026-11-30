@@ -426,3 +426,9 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Zoekbare cocktailingrediënten (30 november 2026)
 - `IngredientSearch` vervangt de voorraad-dropdown in de recepteditor. Zoekt op naam, merk en subcategorie, hoofdletter- en accentongevoelig, maximaal 12 resultaten tegelijk. Selectie vult ingrediëntnaam en bestaande voorraad-ID in; hoeveelheid en eenheid blijven behouden. Handmatige ingrediënten blijven mogelijk. Geen Firebase-schemawijziging. Build en mobiele test nog niet geverifieerd.
+
+
+## Mail Studio — voorbereidende fase (30 november 2026)
+- Geen mailverzending voordat een geautoriseerde server-side mailservice is geconfigureerd. Geen SMTP-wachtwoorden in client, localStorage of GitHub. Geen fictieve verzendstatus.
+- Mail Studio gebruikt een afzonderlijke UID-gebonden lokale sleutel; dit is een tijdelijke apparaatgebonden werkruimte, geen Firestore-bron of versleutelde opslag. Bestaande vier datasets blijven ongemoeid. Bijlagen zijn alleen sessiegebonden en gaan niet mee in HTML-export.
+- Standaardtemplates zijn uitsluitend bewerkbare communicatiepresets, geen klantrecords. Contact- en eventdata worden alleen gelezen, niet gewijzigd. HTML-tekst escaping, HTTP(S)-linkcontrole en sandbox-preview; vaste achtergrondkleuren voor e-mailcompatibiliteit. Live build, accountisolatie en mailclientweergave nog te verifiëren.

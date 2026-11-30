@@ -463,3 +463,10 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Zoekbare cocktailingrediënten (30 november 2026)
 - `IngredientSearch` vervangt de voorraad-dropdown in de recepteditor. Zoekt op naam, merk en subcategorie, hoofdletter- en accentongevoelig, maximaal 12 resultaten tegelijk. Selectie vult ingrediëntnaam en bestaande voorraad-ID in; hoeveelheid en eenheid blijven behouden. Handmatige ingrediënten blijven mogelijk. Geen Firebase-schemawijziging. Build en mobiele test nog niet geverifieerd.
+
+
+## Mail Studio (30 november 2026)
+- `src/main.tsx`: `/meer/mail-studio`, `settingsPage='mail'`, `MailStudio events={events}`; alleen-lezen eventkoppeling.
+- `src/MailStudio.tsx`: `Workspace`, `readWorkspace`, `persist`, editor/preview, lokaal opslaan, template- en huisstijlbeheer, HTML-download. Sleutel `wandering-barback-mail-studio-v1:<uid>`; bijlagen alleen in React-state.
+- `src/mail/mailModel.ts`: `MailContent`, `MailDraft`, `MailTemplate`, `MailBrand`, `defaultTemplates`, `defaultBrand`, `newDraft`, `interpolate`, `renderMail`, `escapeHtml`, `safeColor`, `safeLink`. Eventvariabelen komen uit title/date/city/contact; ontbrekende waarden blijven als placeholder staan. HTML gebruikt vaste bgcolor + inline CSS, gesaniteerde tekst en HTTP(S)-links.
+- `src/MailStudio.css`: module-eigen responsive huisstijl. Geen wijziging aan EventData, bestaande repositories, cloudsync, Firebase rules of mailserver.

@@ -420,3 +420,6 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Compacte eventdetails (30 november 2026)
 - Overzicht toont eventdetails in een compacte tweekolomskaart, ook mobiel. Start/einde gecombineerd, titel niet herhaald, lege optionele adres-, telefoon- en opmerkingenvelden verborgen in leesmodus. Alle velden blijven bewerkbaar; geen Firebase-wijziging. Mobiele layout en build nog niet geverifieerd.
+
+## Klikbare contactgegevens (30 november 2026)
+- Eventdetails in leesmodus: adres opent Google Maps via een gecodeerde zoek-URL met locatie; telefoon gebruikt een `tel:`-link met genormaliseerd nummer. Geen wijziging aan Firebase-gegevens. Mobiele werking en build nog niet geverifieerd.

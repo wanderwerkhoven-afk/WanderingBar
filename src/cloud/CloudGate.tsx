@@ -56,7 +56,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!user || phase !== 'ready' || !initial) return;
-    return startLiveSync(user.uid, initial, () => { window.dispatchEvent(new Event('barback-cloud-updated')); setRemoteChange(false); }, e => setError(e), setSyncStatus);
+    return startLiveSync(user.uid, initial, () => { window.dispatchEvent(new Event('barback-cloud-updated')); window.dispatchEvent(new Event('wandering-catalog-updated')); window.dispatchEvent(new Event('barback-inventory-updated')); window.dispatchEvent(new Event('wandering-inventory-updated')); setRemoteChange(false); }, e => setError(e), setSyncStatus);
   }, [user, phase, initial, prepared]);
 
   async function logIn() {

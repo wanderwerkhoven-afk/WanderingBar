@@ -487,3 +487,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ## HTML-preview op Fermi-PWA-patroon (30 november 2026)
 - `src/MailStudio.tsx`: Mail Studio toont de HTML-preview rechtstreeks in één iframe met `width:100%`, `height:740px`, border `1px solid #517183`, radius `16px` en achtergrond `#f8f0e8`, naar het previewpatroon in `Fermi-PWA/app/profiel/email-admin/page.tsx`. De extra onderwerp-/afzenderbalk, desktop/mobielknoppen en tussenliggende stage/window zijn verwijderd. HTML blijft via `srcDoc` en `sandbox` geïsoleerd.
 - `src/MailStudio.css`: oude preview-stage- en device-toggle-styling verwijderd. Geen wijziging aan mailsjabloon, opslag of verzenden.
+
+
+## Inline previewflow voor e-mailtemplates (30 november 2026)
+- `src/MailStudio.tsx`: Vanuit Overzicht opent een gekozen template direct onder de templatelijst in een gesandboxte `srcDoc`-iframe; sluiten brengt de gebruiker terug naar de lijst. De preview gebruikt 100% beschikbare breedte en 740px hoogte, gevolgd door “Gebruik deze template”. Ook de editorpreview heeft nu dezelfde kop/sluitknop/iframe-opbouw. Concepten, templates en verzendfunctionaliteit blijven intact.
+- `src/MailStudio.css`: voegt alleen de header-, sluitknop- en actiestyling van de inline preview toe.

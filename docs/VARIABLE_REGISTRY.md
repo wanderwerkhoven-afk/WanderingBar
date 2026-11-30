@@ -507,3 +507,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Wrap up mobiel: compositie blijft vast (1 december 2026)
 - De e-mailkaart blijft maximaal 560px en schaalt binnen het scherm; de inhoudelijke tweekolomsrij blijft echter staan. De mediaquery stapelt de begroeting/tekst en sinaasappelschijf niet meer onder elkaar. De uitlijning blijft daardoor gelijk op desktop en mobiel, in lijn met de vaste sectie-opbouw van Fermi.
+
+
+## Tekstlettergroottes volgens Fermi-herinschrijving (1 december 2026)
+- In `src/mail/mailModel.ts` volgen de niet-PNG-teksten de Fermi-referentie `emails/templates/fermi-herinschrijving.html`: aanhef 14px/800 met 1.7px letterspatiëring; lopende tekst 15px met regelhoogte 1.6; pubquizlabel 14px. De titel en het woordmerk blijven PNG-assets en zijn niet aangepast.

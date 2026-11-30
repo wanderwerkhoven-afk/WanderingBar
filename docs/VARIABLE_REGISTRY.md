@@ -439,3 +439,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Filter Afgerond (30 november 2026)
 - `isCompletedEvent` toont evenementen met een datum vóór vandaag of expliciete status Afgerond. De filter In voorbereiding sluit deze uit. Vier filterknoppen mogen op mobiel omslaan. Geen wijziging aan Firebase-records. Build niet geverifieerd.
+
+## Behoud schermpositie tijdens synchronisatie (30 november 2026)
+- CloudGate gebruikt geen wisselende React-key meer bij synchronisatie; `barback-cloud-updated` meldt gewijzigde cachegegevens zonder de app opnieuw te mounten. App en Catalog verversen gegevens met behoud van actieve tab, scrollpositie en editorstate. Geen Firebase-schemawijziging. Mobiele praktijktest nog open.

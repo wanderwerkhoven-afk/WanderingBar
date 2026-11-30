@@ -480,3 +480,7 @@
 
 ## Mobiele Wrap up-opmaak vastgezet (1 december 2026)
 - De kaart blijft vloeibaar binnen de viewport met maximaal 560px. Mobiele CSS mag nog ruimte of typografie aanpassen, maar de sinaasappelschijf blijft naast de tekst; er is geen kolomstapeling of herschikking.
+
+
+## Teksttypografie van Fermi overgenomen (1 december 2026)
+- Wrap up gebruikt voor HTML-tekst de lettergroottes uit de Fermi-herinschrijvingtemplate: 14px aanhef en label, 15px lopende tekst. De afbeeldingskoppen behouden hun eigen PNG-afmetingen.

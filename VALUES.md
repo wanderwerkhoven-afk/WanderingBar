@@ -451,3 +451,8 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Inline templatepreview-flow
 - De geselecteerde e-mailtemplate verschijnt direct onder de templatelijst in een gesandboxte iframe (`width:100%`, `height:740px`). De gebruiker kan de preview sluiten of de template gebruiken om de bestaande editor te openen. Lokale templates, concepten, en huisstijlopslag blijven volgens hun bestaande opslagcontract werken.
+
+
+## E-mailtemplate-keuze en opbouw (1 december 2026)
+- Fermi-PWA is de bouwreferentie voor e-mailtemplates: aparte HTML per campagne, presentatie-tabellen voor mailclientcompatibiliteit, inline stijlen, beperkte mobiele regels, gehoste illustraties en voorbeelddata in de preview. Wandering Bar past dit toe via de data-gedreven template in `src/mail/mailModel.ts` en `renderMail`.
+- Mail Studio start met alleen de Wrap up-template. Een migratie behoudt de bestaande Wrap up-inhoud, verwijdert de overige templatekeuzes uit de lokale `templates`-lijst en laat de concepten onaangeroerd. Nieuwe templates worden pas toegevoegd wanneer die stap in de werkwijze aan de beurt is.

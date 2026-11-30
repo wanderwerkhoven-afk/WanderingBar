@@ -366,3 +366,5 @@
 
 /* Compact event summary card, including narrow mobile screens. */
 .ed-page .ed-read-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:4px 14px;margin-bottom:14px}.ed-page .ed-read-item{padding:9px 0}.ed-page .ed-read-item span{font-size:11px;margin-bottom:3px}.ed-page .ed-read-item p{font-size:14px!important;line-height:1.35}.ed-page .ed-read-item.ed-read-wide{grid-column:1/-1}.ed-page .ed-read-item:nth-last-child(-n+2){border-bottom:0}.ed-page .ed-read-item:has(+.ed-read-wide){border-bottom:1px solid #f0e6dc}
+
+.ed-read-item .ed-contact-link{color:#69452e;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.ed-read-item .ed-contact-link span{display:inline;color:inherit;font-size:12px;margin:0}.ed-read-item .ed-contact-link:focus-visible{outline:2px solid #69452e;outline-offset:3px;border-radius:3px}

@@ -464,3 +464,9 @@
 
 ## Inline e-mailpreview zoals Fermi-PWA (30 november 2026)
 - Overzicht toont templates als selecteerbare lijst; de gekozen HTML-mail opent direct eronder met een titel, sluitknop en volledige breedte iframe (740px hoog). De template-editor opent via “Gebruik deze template”. Editor- en datafunctionaliteit blijven behouden. Build en live mobiele weergave moeten na deploy worden gecontroleerd.
+
+
+## Eerste template voorbereiden op Fermi-PWA-patroon (1 december 2026)
+- Fermi-PWA als opbouwreferentie vastgelegd: één herkenbare templatekeuze met metadata, één zelfstandige HTML-template, tabelgebaseerde e-mailstructuur, inline styles, een kleine responsive stylesheet, extern gehoste beelden en preview met voorbeeldwaarden.
+- Mail Studio toont voorlopig alleen Wrap up als template. Overige standaardtemplates en de templatebibliotheek/aanmaakroutes zijn verwijderd. Oude lokale templates worden bij het openen opgeschoond; concepten blijven staan.
+- Volgende stap: Wrap up inhoud systematisch per e-mailonderdeel uitwerken en per onderdeel de HTML-preview controleren. De template-inhoud is in deze wijziging nog niet inhoudelijk herbouwd.

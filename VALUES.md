@@ -466,3 +466,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Vaste e-mailcompositie op mobiel
 - De Wrap up-mail houdt dezelfde kolomindeling op mobiel als op desktop: tekst en sinaasappelschijf blijven naast elkaar. Alleen de buitenkaart schaalt tot de beschikbare breedte (maximaal 560px); mobiele regels herschikken de onderdelen niet.
+
+
+## Typografie van HTML-tekst
+- In de Wrap up-template zijn de niet-afbeeldingsteksten afgestemd op Fermi-herinschrijving: 14px voor aanhef/label en 15px voor lopende tekst. PNG-teksten blijven qua afmetingen apart beheerd.

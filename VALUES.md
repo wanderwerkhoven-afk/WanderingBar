@@ -486,3 +486,7 @@ Reduced the wordmark size and wordmark-to-title spacing; enlarged the orange ill
 
 ## 2026-12-01 — Wrap-up mail sizing
 Slightly reduced the orange illustration and the Pubquiz arrangement pill dimensions in the email preview.
+
+
+## 2026-12-01 — Wrap-up event subtitle row
+Added an event location/date pill below the Pubquiz arrangement label, positioned the orange slice on its right, and moved the message copy below it.

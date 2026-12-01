@@ -95,6 +95,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 **Geen automatische Firestore-only migratie en geen gegarandeerde referentiële integriteit:** evenementmenu's bewaren productnamen, niet stabiele product-ID's. Hernoemen/verwijderen van catalogusproducten kan daardoor bestaande menuverwijzingen raken.
 
 ## Wijzigingscontrole
+- 2026-12-01 — Mail Studio-velden gegroepeerd onder Ontvangers, Berichtinhoud, Huisstijl en Extra onderdelen; styling voor brede en smalle schermen bijgewerkt. `src/MailStudio.tsx`, `src/MailStudio.css`. Geen wijziging aan data- of opslagcontracten.
 - 2026-12-01 — De knop E-mail versturen toont een laadspinner, geanimeerde successtatus en rode foutanimatie; foutdetails blijven als statusmelding zichtbaar. Implementatie: `src/MailStudio.tsx`, styling: `src/MailStudio.css`.
 - 2026-12-01 — EmailJS-template-ID bijgewerkt naar `template_qigfafu` in `src/mail/emailjs.ts`; service-ID en publieke key blijven gelijk.
 - 2026-11-11 — Repositorybrede documentatieplicht toegevoegd in `AGENTS.md`; automatische bestandscontrole in `.github/workflows/documentation-contract.yml`. De check vereist bij code-/configuratiewijzigingen updates aan dit register, `CODE_ROADMAP.md` en `VALUES.md`. Geen wijziging aan runtime-variabelen of datarelaties.
@@ -469,10 +470,10 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 
 ## Mail Studio en EmailJS (1 december 2026)
-- `src/MailStudio.tsx`: één Wrap up-template, preview/editor, lokale conceptopslag per account, invulbare ontvanger/CC/BCC, onderwerp en knopstatussen voor EmailJS-verzending. Het verzendbericht is alleen succes na een HTTP-success response; verzendhistorie is nog niet opgeslagen.
+- `src/MailStudio.tsx`: één Wrap up-template, preview/editor, lokale conceptopslag per account, invulbare ontvanger/CC/BCC, onderwerp en knopstatussen voor EmailJS-verzending. Het editorformulier groepeert evenement en ontvangers, berichtinhoud, huisstijl en extra onderdelen. Personalisatievelden zijn zichtbaar als invoegbare tokens. Verzendhistorie is nog niet opgeslagen.
 - `src/mail/emailjs.ts`: `SERVICE_ID`, `TEMPLATE_ID`, publieke `PUBLIC_KEY` en `sendEmailJsMail`; verstuurt `to_email`, `cc_email`, `bcc_email`, `subject`, `email_html`, `from_name` en de event/contactvariabelen met de EmailJS REST API.
 - EmailJS-templatecontract: To Email `{{to_email}}`, CC `{{cc_email}}`, BCC `{{bcc_email}}`, Subject `{{subject}}`, From Name `{{from_name}}`; in HTML/Code mode is de body uitsluitend `{{{email_html}}}`. De mailrenderer escapt tekst en valideert links vóór deze HTML wordt aangeleverd.
-- `src/MailStudio.css`: verzendstatusfeedback. Geen wijziging aan EventData, Firebase, Firestore, lokale opslagkeys of gebruikersrecords. Geselecteerde bijlagen worden nog niet meegestuurd.
+- `src/MailStudio.css`: eigen editorsecties, tweekolomsvelden op brede schermen, gestapelde velden op mobiel, tokenchips, duidelijke focusstijlen en EmailJS-statusfeedback. Geen wijziging aan EventData, Firebase, Firestore, lokale opslagkeys of gebruikersrecords. Geselecteerde bijlagen worden nog niet meegestuurd.
 - Hostnet SMTP-credentials staan alleen in het EmailJS-dashboard/service en niet in de repository. De EmailJS public key en service-/template-ID's zijn client-side identifiers, geen SMTP-wachtwoorden.
 
 ## Desktop eventdetails met vierkante afbeelding (30 november 2026)

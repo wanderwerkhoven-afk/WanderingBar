@@ -546,3 +546,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## Feedbackanimatie voor e-mailverzending (1 december 2026)
 - De verzendknop toont tijdens EmailJS-verzending een spinner, bij succes een groene pop/checkstatus en bij een fout een rode schudanimatie. De foutmelding blijft onder de knop zichtbaar; succesfeedback staat in de knop. Geen verzendhistorie of opslagwijziging.
+
+
+## Overzichtelijker e-mailformulier (1 december 2026)
+- De editor groepeert het evenement en de ontvangers, berichtvelden, huisstijl en optionele onderdelen in duidelijke secties. CC/BCC en de inhoudsvelden staan naast elkaar op brede schermen en stapelen op mobiel. Beschikbare personalisatievelden worden als herkenbare tokens getoond. Geen wijziging aan verzending of opslag.

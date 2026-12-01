@@ -26,3 +26,32 @@
 .ms-send-spinner{width:1em;height:1em;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ms-send-spin .65s linear infinite}
 .ms-send-feedback{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-weight:700;background:#fff0eb;color:#9a3328}
 @keyframes ms-send-spin{to{transform:rotate(360deg)}}
+
+
+/* Editor form groups */
+.mail-studio .ms-panel{padding:24px}
+.mail-studio .ms-panel>h3:first-child{margin:2px 0 12px}
+.ms-form-section{padding:20px 0 6px;border-top:1px solid #efdfd0}
+.ms-section-heading{margin:0 0 12px}
+.ms-section-heading h4{margin:0;color:#4b2c1d;font:700 18px/1.25 Georgia,serif}
+.ms-section-heading p{margin:5px 0 0;color:#715e50;font-size:13px;line-height:1.45}
+.ms-form-section .ms-event-field{margin:0 0 14px}
+.ms-recipient-grid,.ms-copy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.ms-recipient-grid .ms-recipient-to{grid-column:1/-1}
+.ms-form-section label{margin:0 0 14px;font-size:14px;gap:7px}
+.mail-studio input,.mail-studio textarea,.mail-studio select{min-height:44px;border-radius:11px;padding:12px 14px;transition:border-color .18s ease,box-shadow .18s ease}
+.mail-studio input:focus,.mail-studio textarea:focus,.mail-studio select:focus{outline:none;border-color:#a47b3f;box-shadow:0 0 0 3px rgba(164,123,63,.16)}
+.mail-studio textarea{min-height:150px;line-height:1.55;resize:vertical}
+.ms-variable-help{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:2px 0 4px;padding:14px 16px;border:1px solid #ead9c9;border-radius:14px;background:#f8eee2}
+.ms-variable-help strong{display:block;color:#4b2c1d;font-size:13px}
+.ms-variable-help p{margin:4px 0 0;color:#715e50;font-size:12px;line-height:1.45}
+.ms-token-list{display:flex;flex-wrap:wrap;gap:6px}
+.ms-token-list code{padding:5px 8px;border:1px solid #ead9c9;border-radius:8px;background:#fffaf4;color:#6b4d25;font:600 11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:600px){
+  .mail-studio .ms-panel{padding:16px}
+  .ms-form-section{padding-top:17px}
+  .ms-recipient-grid,.ms-copy-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .ms-recipient-grid .ms-recipient-to{grid-column:auto}
+  .ms-variable-help{display:block}
+  .ms-token-list{margin-top:10px}
+}

@@ -525,3 +525,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ### Wrap-up mail header and orange accent
 - Wordmark max width is 190px (32px crop height); headline spacing from wordmark is 12px.
 - Orange slice max width is 156px, 1.5× its previous 104px value.
+
+
+### Wrap-up mail sizing
+- The orange illustration maximum width is 130px.
+- The Pubquiz arrangement pill uses 92% of the content width with 7px vertical and 12px horizontal padding.

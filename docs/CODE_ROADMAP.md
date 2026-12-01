@@ -492,3 +492,7 @@
 
 ### Wrap-up email visual pass
 - Header alignment updated: jigger centered between the rules, wordmark transparent canvas cropped, and 40px gap before the headline.
+
+
+### Wrap-up email layout adjustment
+The preview now uses a smaller wordmark with a tighter gap to the headline, and the orange slice is enlarged to 1.5× (156px max width).

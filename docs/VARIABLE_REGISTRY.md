@@ -578,3 +578,5 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - 2026-12-01 — JSX-sluiting van de nieuwe Mail Studio-formuliersectie gecorrigeerd na de eerste CI-build; geen functionele wijziging aan data- of opslagcontracten.
 
 - 2026-12-01 — De editorweergave en bewerkweergave zijn correct gescheiden in JSX; geen wijziging aan data- of opslagcontracten.
+
+- 2026-12-01 — De conceptenlijst kan op evenement worden gefilterd; concepten blijven in de bestaande lokale opslagstructuur staan.

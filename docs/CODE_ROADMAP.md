@@ -556,3 +556,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 - Een extra JSX-fragmentsluiting in het blok voor bijlagen is verwijderd zodat de nieuwe formulierindeling compileert. Geen gedragswijziging.
 
 - De editoracties zijn buiten de voorwaardelijke previewfragment geplaatst; zo compileert de editor en blijven acties alleen in de bewerkweergave zichtbaar.
+
+
+## Concepten per evenement (1 december 2026)
+- De Mail Studio toont filterknoppen per evenement voor opgeslagen concepten, inclusief een totaalfilter en een categorie voor concepten zonder evenement. Aantallen zijn zichtbaar per categorie. Geen wijziging aan de opslagstructuur.

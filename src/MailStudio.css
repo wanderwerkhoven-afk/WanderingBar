@@ -55,3 +55,12 @@
   .ms-variable-help{display:block}
   .ms-token-list{margin-top:10px}
 }
+
+
+/* Filter saved drafts by linked event */
+.ms-draft-categories{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ms-draft-categories button{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:9px 13px;border-radius:999px;background:#fffaf4;font-size:13px;font-weight:700;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.ms-draft-categories button:hover{border-color:#b08a50}
+.ms-draft-categories button.active{background:#4b2c1d;color:#fff7ed;border-color:#4b2c1d}
+.ms-draft-categories button span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#f3e5d2;color:#4b2c1d;font-size:11px}
+.ms-draft-categories button.active span{background:#fff7ed;color:#4b2c1d}

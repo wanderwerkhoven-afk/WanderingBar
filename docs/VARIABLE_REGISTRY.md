@@ -556,3 +556,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - De Wrap up-template bevat nu na de persoonlijke boodschap een bewerkbaar cadeaublok met PNG-kop `gift-heading.png`, twee CTA-iconen en twee bewerkbare knoppen.
 - `giftText`, `giftDeadline`, `giftDisclaimer` en `links[]` vullen de HTML-preview en export; links worden klikbaar zodra een geldige HTTP(S)-URL is ingevoerd.
 - Bronbestanden staan onder `public/email-assets/wrap-up/`; `MailImageAssets` koppelt `giftHeading`, `giftMicIcon` en `giftNotesIcon` aan `renderWrapUpMail`.
+
+
+### Wrap-up CTA-labels gecentreerd
+- Knoplabels worden gecentreerd binnen de volledige knopbreedte via een gebalanceerde tabelindeling; de illustratie blijft links staan.

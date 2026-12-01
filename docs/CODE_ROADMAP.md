@@ -523,3 +523,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 ### Wrap-up e-mail: cadeaublok toegevoegd
 - De Wrap up-template toont nu een tweede, opmaakgetrouwe sectie onder de persoonlijke boodschap. Titel en pictogrammen zijn PNG-assets; tekst, datum/deadline en CTA-labels blijven bewerkbaar.
 - De twee Canva-knoppen worden pas klikbaar nadat hun URL in het concept is ingevuld. De uitleg en deadline zijn voorgeladen vanuit de aangeleverde voorbeeldopzet.
+
+
+### Wrap-up cadeauknoppen
+- De CTA-labels zijn horizontaal gecentreerd in de volledige knop; de iconen blijven in de linkerkolom.

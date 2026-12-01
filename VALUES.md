@@ -510,3 +510,7 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 - De cadeaukop en twee CTA-iconen worden als transparante PNG-assets uit `public/email-assets/wrap-up/` geladen.
 - Toelichting, deadline, aanvullende tekst en knoplabels blijven gewone bewerkbare content. Canva-URL’s worden per concept ingevuld; zonder URL wordt de CTA alleen als preview weergegeven.
 - `giftDisclaimer` bewaart de uitleg onder de deadline en wordt veilig ge-escaped in HTML.
+
+
+## Uitlijning cadeauknoppen
+- De CTA-tekst staat gecentreerd ten opzichte van de gehele knop, met het bijbehorende pictogram aan de linkerkant.

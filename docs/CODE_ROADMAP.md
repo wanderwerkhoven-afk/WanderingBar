@@ -542,3 +542,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## EmailJS-template-ID gewijzigd (1 december 2026)
 - `src/mail/emailjs.ts` verwijst nu naar template `template_qigfafu`. De service-ID en publieke key zijn niet gewijzigd. De bestaande templatevariabelen en verzendflow blijven gelijk.
+
+
+## Feedbackanimatie voor e-mailverzending (1 december 2026)
+- De verzendknop toont tijdens EmailJS-verzending een spinner, bij succes een groene pop/checkstatus en bij een fout een rode schudanimatie. De foutmelding blijft onder de knop zichtbaar; succesfeedback staat in de knop. Geen verzendhistorie of opslagwijziging.

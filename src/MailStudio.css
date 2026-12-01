@@ -17,4 +17,12 @@
 @keyframes ms-save-pop{0%{opacity:0;transform:scale(.3) rotate(-24deg)}65%{opacity:1;transform:scale(1.2) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes ms-save-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 
-.ms-send-feedback{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-weight:700;background:#f8ecd0;color:#4b2c1d}.ms-send-feedback.is-sent{background:#e8f3e8;color:#315b36}.ms-send-feedback.is-error{background:#fff0eb;color:#9a3328}
+.mail-studio .ms-send-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:190px;text-align:center;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.mail-studio .ms-send-button.is-sending{cursor:progress;opacity:.82}
+.mail-studio .ms-send-button.is-sent{background:#74845b;border-color:#74845b;color:#fffaf4}
+.mail-studio .ms-send-button.is-error{background:#a94738;border-color:#a94738;color:#fffaf4;animation:ms-save-shake .36s ease}
+.ms-send-icon{display:inline-flex;align-items:center;justify-content:center;min-width:1em;font-size:1.15em;line-height:1}
+.ms-send-icon.is-sent,.ms-send-icon.is-error{animation:ms-save-pop .42s cubic-bezier(.2,.8,.2,1) both}
+.ms-send-spinner{width:1em;height:1em;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ms-send-spin .65s linear infinite}
+.ms-send-feedback{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-weight:700;background:#fff0eb;color:#9a3328}
+@keyframes ms-send-spin{to{transform:rotate(360deg)}}

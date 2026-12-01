@@ -95,6 +95,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 **Geen automatische Firestore-only migratie en geen gegarandeerde referentiële integriteit:** evenementmenu's bewaren productnamen, niet stabiele product-ID's. Hernoemen/verwijderen van catalogusproducten kan daardoor bestaande menuverwijzingen raken.
 
 ## Wijzigingscontrole
+- 2026-12-01 — De knop E-mail versturen toont een laadspinner, geanimeerde successtatus en rode foutanimatie; foutdetails blijven als statusmelding zichtbaar. Implementatie: `src/MailStudio.tsx`, styling: `src/MailStudio.css`.
 - 2026-12-01 — EmailJS-template-ID bijgewerkt naar `template_qigfafu` in `src/mail/emailjs.ts`; service-ID en publieke key blijven gelijk.
 - 2026-11-11 — Repositorybrede documentatieplicht toegevoegd in `AGENTS.md`; automatische bestandscontrole in `.github/workflows/documentation-contract.yml`. De check vereist bij code-/configuratiewijzigingen updates aan dit register, `CODE_ROADMAP.md` en `VALUES.md`. Geen wijziging aan runtime-variabelen of datarelaties.
 - 2026-12-01 — CI-herstel in Mail Studio: de verzendstatus-JSX is afgesloten en de actieknop heet nu “E-mail versturen”. De eerste herstelcommit miste dit document in de diff; deze update brengt de code en documentatie weer samen.

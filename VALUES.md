@@ -56,7 +56,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Wijzigingscontrole
 - 2026-11-11 — De verplichte documentatieprocedure staat in `AGENTS.md`; de GitHub Actions-controle in `.github/workflows/documentation-contract.yml` verlangt updates aan alle drie de referentiedocumenten bij code-/configuratiewijzigingen. Geen wijziging aan opslagcontract of runtime-architectuur. Deze workflow controleert bestandswijzigingen, niet inhoudelijke juistheid.
-- 2026-12-01 — EmailJS verzendt template-e-mails vanuit de browser; SMTP-credentials blijven bij EmailJS. De openbare client-key, originrestricties en verzendlimieten volgen het bovenstaande contract. Geen wijziging aan de bestaande lokale opslag- of Firestore-afspraken.
+- 2026-12-01 — EmailJS verzendt template-e-mails vanuit de browser; SMTP-credentials blijven bij EmailJS. De openbare client-key, originrestricties en verzendlimieten volgen het bovenstaande contract. Een ontbrekende JSX-afsluitende accolade in de statusweergave is na CI-melding hersteld. Geen wijziging aan de bestaande lokale opslag- of Firestore-afspraken.
 
 ## Firestore v3 — actuele cloudstructuur (oudere migratienotities hieronder historisch)
 - Bedrijfsroot: collectie `WanderingBar`, document `main` (Firestore vereist afwisseling van collectie en document).

@@ -538,3 +538,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## EmailJS-herstel (1 december 2026)
 - De CI-gevonden JSX-fout in de verzendstatus is hersteld; de actieknop heet “E-mail versturen”. De codewijziging is samen met de drie documentatiebestanden vastgelegd. De daadwerkelijke aflevering met de EmailJS-template moet nog door de gebruiker worden getest.
+
+
+## EmailJS-template-ID gewijzigd (1 december 2026)
+- `src/mail/emailjs.ts` verwijst nu naar template `template_qigfafu`. De service-ID en publieke key zijn niet gewijzigd. De bestaande templatevariabelen en verzendflow blijven gelijk.

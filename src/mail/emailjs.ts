@@ -1,5 +1,5 @@
 const SERVICE_ID='service_8iwyc1z';
-const TEMPLATE_ID='template_9vwi5gi';
+const TEMPLATE_ID='template_qigfafu';
 const PUBLIC_KEY='Akrza-vY6mrnfLhd7';
 
 type EmailJsMailInput={to:string;cc:string;bcc:string;subject:string;html:string;fromName:string;eventName:string;eventDate:string;eventLocation:string;contactName:string};

@@ -514,3 +514,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 ### Wrap-up e-mail: eventdatum-pil en titel-PNG
 - De tweede pil toont alleen de datum van het geselecteerde evenement en staat gecentreerd onder de pubquizpil; de sinaasappelschijf behoudt haar huidige positie rechts.
 - De standaard fallback bevat alleen de datum. De titel-PNG is onderaan langs de transparante canvasrand bijgesneden; de artworkpixels en transparantie zijn behouden.
+
+
+### Wrap-up event-metadata alignment
+- The orange slice is left-aligned within its right-side table cell to bring it closer to the centered event-date pill; the pill remains centered.

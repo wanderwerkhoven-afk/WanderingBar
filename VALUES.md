@@ -531,3 +531,5 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 - De eerste CTA krijgt 22px bovenruimte; de deadlinepil 18px onderruimte tot de afsluitende tekst. De twee CTA-knoppen houden 12px tussenruimte.
 
 - 2026-12-01 — Buildcorrectie voor de gegroepeerde Mail Studio-velden; geen verandering aan bestaande opslag of gegevens.
+
+- 2026-12-01 — JSX-scheiding tussen e-mailbewerking en preview hersteld; geen verandering aan bestaande opslag of gegevens.

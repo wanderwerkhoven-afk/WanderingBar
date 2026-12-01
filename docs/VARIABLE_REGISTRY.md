@@ -576,3 +576,5 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - De bovenruimte vóór de eerste CTA is 22px; tussen datum/deadlinepil en de tekst erna is 18px. De ruimte tussen de twee knoppen blijft 12px.
 
 - 2026-12-01 — JSX-sluiting van de nieuwe Mail Studio-formuliersectie gecorrigeerd na de eerste CI-build; geen functionele wijziging aan data- of opslagcontracten.
+
+- 2026-12-01 — De editorweergave en bewerkweergave zijn correct gescheiden in JSX; geen wijziging aan data- of opslagcontracten.

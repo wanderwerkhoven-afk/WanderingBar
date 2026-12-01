@@ -500,3 +500,7 @@ The preview now uses a smaller wordmark with a tighter gap to the headline, and 
 
 ### Wrap-up email visual sizing
 The orange slice has been reduced slightly (130px maximum width), and the Pubquiz arrangement pill is narrower and shorter (92% width, 7px vertical padding).
+
+
+### Wrap-up event metadata
+Added a compact location/date capsule beneath the Pubquiz arrangement label, with the orange slice aligned to its right. Selected event location/date values are used dynamically; body copy follows beneath at full width.

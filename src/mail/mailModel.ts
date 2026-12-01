@@ -33,7 +33,7 @@ const emblem=img('emblem','Wandering Bar embleem','display:block;width:58px;heig
 const wordmark=img('wordmark','Wandering Bar','display:block;width:100%;max-width:190px;height:32px;object-fit:cover;object-position:center center;margin:0 auto');
 const heading=img('headline','THAT’S A WRAP!','display:block;width:100%;max-width:520px;height:auto;margin:0 auto');
 const orange=img('orangeSlice','Sinaasappelschijf','display:block;width:64px;max-width:64px;height:auto;margin:0 auto');
-const paragraphs=c.body.split(/\n\s*\n/).map(x=>'<p style="margin:0;font:15px/1.6 Arial,Helvetica,sans-serif;color:#321b13">'+e(x).replace(/\n/g,'<br>')+'</p>').join('');
+const paragraphs=c.body.replace(/\r\n?/g,'\n').split(/\n[ \t]*\n+/).map(x=>x.trim()).filter(Boolean).map((x,i,all)=>'<p style="margin:0 0 '+(i===all.length-1?'0':'14px')+';font:15px/1.6 Arial,Helvetica,sans-serif;color:#321b13">'+e(x).replace(/\n/g,'<br>')+'</p>').join('');
 const formatEventDate=(value:string)=>{const match=value.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!match)return value;return new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3])))).toUpperCase()};
 const eventLabel=[vars.event_location,formatEventDate(vars.event_date||'')].filter(Boolean).join(' • ');
 const subtitleText=eventLabel?e(eventLabel):e(c.subtitle);

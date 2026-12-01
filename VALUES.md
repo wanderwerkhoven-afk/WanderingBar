@@ -490,3 +490,8 @@ Slightly reduced the orange illustration and the Pubquiz arrangement pill dimens
 
 ## 2026-12-01 — Wrap-up event subtitle row
 Added an event location/date pill below the Pubquiz arrangement label, positioned the orange slice on its right, and moved the message copy below it.
+
+
+## Persoonlijke boodschap in HTML-e-mails
+- Het berichtveld is een meerregelige textarea. Een lege regel tussen tekstblokken wordt als aparte alinea met 14px tussenruimte gerenderd; enkele enters blijven regeleinden binnen dezelfde alinea.
+- E-mailvariabelen worden ook in de persoonlijke boodschap geïnterpoleerd en daarna HTML-escaped. De HTML-preview en gedownloade e-mail gebruiken dezelfde renderer.

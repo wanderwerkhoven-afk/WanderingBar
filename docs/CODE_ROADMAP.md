@@ -504,3 +504,8 @@ The orange slice has been reduced slightly (130px maximum width), and the Pubqui
 
 ### Wrap-up event metadata
 Added a compact location/date capsule beneath the Pubquiz arrangement label, with the orange slice aligned to its right. Selected event location/date values are used dynamically; body copy follows beneath at full width.
+
+
+### Wrap-up: alinea's in de persoonlijke boodschap
+- De persoonlijke boodschap kan met enters worden ingevoerd. Lege regels worden als zichtbare alinea-afstand (14px) weergegeven in de HTML-preview en export.
+- De bestaande mergevelden worden ook binnen de boodschap ingevuld. Gewijzigd: `src/MailStudio.tsx` en `src/mail/mailModel.ts`.

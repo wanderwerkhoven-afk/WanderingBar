@@ -29,7 +29,7 @@ const vars:Record<string,string>={event_name:event?.title||'',event_date:event?.
 const html=draft?renderMail(draft.content,workspace.brand,vars):'';
 function save(){if(!draft)return;const d={...draft,updatedAt:new Date().toISOString()};if(persist({...workspace,drafts:[d,...workspace.drafts.filter(x=>x.id!==d.id)]}))setDraft(d)}
 function download(){if(!draft)return;const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='wandering-bar-mail.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-const field=(label:string,key:keyof MailContent,multi=false)=>{const value=String(draft?.content[key]??'');return <label key={key}>{label}{multi?<textarea rows={5} value={value} onChange={e=>patch({[key]:e.target.value})}/>:<input value={value} onChange={e=>patch({[key]:e.target.value})}/>}</label>};
+const field=(label:string,key:keyof MailContent,multi=false)=>{const value=String(draft?.content[key]??'');return <label key={key}>{label}{multi?<textarea rows={8} value={value} onChange={e=>patch({[key]:e.target.value})}/>:<input value={value} onChange={e=>patch({[key]:e.target.value})}/>}</label>};
 return <section className="mail-studio"><div className="ms-hero"><small>WANDERING BAR / MAIL STUDIO</small><h2>Let's keep in touch.</h2><p>Persoonlijke communicatie, op onze manier.</p><span>Voorbereidingsmodus · verzending nog niet gekoppeld</span></div>
 <nav className="ms-nav">{(['home','brand'] as const).map((p,i)=><button key={p} className={page===p?'active':''} onClick={()=>leave(p)}>{['Overzicht','Huisstijl'][i]}</button>)}</nav>
 {message&&<p role="status">{message}</p>}

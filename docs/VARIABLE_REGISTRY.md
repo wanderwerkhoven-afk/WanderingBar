@@ -536,3 +536,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - A second metadata capsule appears directly under the Pubquiz arrangement label.
 - It uses the selected event location and date when available, with the subtitle as a preview fallback; the orange slice sits at the right of that row.
 - The body copy now spans the full row below the metadata capsule.
+
+
+### Wrap-up persoonlijke boodschap en variabelen
+- Het veld `Persoonlijke boodschap` is een meerregelige textarea. Variabelen zoals `{{contact_firstname}}`, `{{contact_name}}`, `{{event_name}}`, `{{event_date}}` en `{{event_location}}` worden ook in de boodschap ingevuld.
+- Regeleinden blijven zichtbaar: enkele enters worden `<br>` binnen een alinea; een lege regel start een aparte alinea met 14px tussenruimte. `src/mail/mailModel.ts` voert HTML-escaping uit na interpolatie.

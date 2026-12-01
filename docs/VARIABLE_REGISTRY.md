@@ -574,3 +574,5 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ### Wrap-up cadeaublok: extra tekstafstand
 - De bovenruimte vóór de eerste CTA is 22px; tussen datum/deadlinepil en de tekst erna is 18px. De ruimte tussen de twee knoppen blijft 12px.
+
+- 2026-12-01 — JSX-sluiting van de nieuwe Mail Studio-formuliersectie gecorrigeerd na de eerste CI-build; geen functionele wijziging aan data- of opslagcontracten.

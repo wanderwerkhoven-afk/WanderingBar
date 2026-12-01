@@ -550,3 +550,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## Overzichtelijker e-mailformulier (1 december 2026)
 - De editor groepeert het evenement en de ontvangers, berichtvelden, huisstijl en optionele onderdelen in duidelijke secties. CC/BCC en de inhoudsvelden staan naast elkaar op brede schermen en stapelen op mobiel. Beschikbare personalisatievelden worden als herkenbare tokens getoond. Geen wijziging aan verzending of opslag.
+
+
+## Mail Studio-formulier: buildcorrectie (1 december 2026)
+- Een extra JSX-fragmentsluiting in het blok voor bijlagen is verwijderd zodat de nieuwe formulierindeling compileert. Geen gedragswijziging.

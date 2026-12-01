@@ -96,6 +96,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Wijzigingscontrole
 - 2026-11-11 — Repositorybrede documentatieplicht toegevoegd in `AGENTS.md`; automatische bestandscontrole in `.github/workflows/documentation-contract.yml`. De check vereist bij code-/configuratiewijzigingen updates aan dit register, `CODE_ROADMAP.md` en `VALUES.md`. Geen wijziging aan runtime-variabelen of datarelaties.
+- 2026-12-01 — CI-herstel in Mail Studio: de verzendstatus-JSX is afgesloten en de actieknop heet nu “E-mail versturen”. De eerste herstelcommit miste dit document in de diff; deze update brengt de code en documentatie weer samen.
 
 ## Firestore v3 — nieuwe codekoppelingen (nog niet live)
 - `src/cloud/firestoreV3.ts`: `WORKSPACE_COLLECTION='WanderingBar'`, `WORKSPACE_DOCUMENT='main'`, `WORKSPACE_ROOT`; `CATALOG_CATEGORIES`, `INVENTORY_CATEGORIES`, `v3Paths.workspace/catalogProduct/inventoryItem/event/eventItem/deletedEvent/customer/setting`; `newRecordId(prefix)` genereert naam-onafhankelijke UUID's. **Geen runtime-consumenten**: de bestaande synchronisatie blijft legacy.

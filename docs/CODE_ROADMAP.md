@@ -534,3 +534,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ### Wrap-up cadeaublok: verticale ruimte
 - Extra witruimte toegevoegd tussen de introductietekst en de eerste knop, en onder de datum/deadlinepil vóór de afsluitende tekst.
+
+
+## EmailJS-herstel (1 december 2026)
+- De CI-gevonden JSX-fout in de verzendstatus is hersteld; de actieknop heet “E-mail versturen”. De codewijziging is samen met de drie documentatiebestanden vastgelegd. De daadwerkelijke aflevering met de EmailJS-template moet nog door de gebruiker worden getest.

@@ -565,3 +565,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ### Feedback opslaan e-mailconcept
 - `MailStudio.tsx` toont na succesvolle lokale opslag een kort geanimeerd vinkje en statuslabel in de knop; bij een opslagfout toont de knop een foutstatus. Bij een nieuwe wijziging of nieuw concept wordt de feedbackstatus gereset.
 - `MailStudio.css` bevat de success-pop en foutschudanimatie. De status is ook beschikbaar via `aria-live`.
+
+
+### Wrap-up cadeaublok: extra tekstafstand
+- De bovenruimte vóór de eerste CTA is 22px; tussen datum/deadlinepil en de tekst erna is 18px. De ruimte tussen de twee knoppen blijft 12px.

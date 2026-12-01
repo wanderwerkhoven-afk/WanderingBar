@@ -531,3 +531,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ### Feedback op opslaan in Mail Studio
 - De knop voor concepten toont nu direct een geanimeerde succes- of foutstatus. De status verdwijnt bij een nieuwe wijziging of nieuw geopend concept.
+
+
+### Wrap-up cadeaublok: verticale ruimte
+- Extra witruimte toegevoegd tussen de introductietekst en de eerste knop, en onder de datum/deadlinepil vóór de afsluitende tekst.

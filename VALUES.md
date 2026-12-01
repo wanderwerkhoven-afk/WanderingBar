@@ -518,3 +518,7 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 
 ## Opslagfeedback voor mailconcepten
 - Mailconcepten worden lokaal opgeslagen per ingelogd account. De opslagknop bevestigt succes of fout visueel en met een statuslabel; bij bewerken wordt de bevestiging gewist.
+
+
+## Verticale ruimte in het cadeaublok
+- De eerste CTA krijgt 22px bovenruimte; de deadlinepil 18px onderruimte tot de afsluitende tekst. De twee CTA-knoppen houden 12px tussenruimte.

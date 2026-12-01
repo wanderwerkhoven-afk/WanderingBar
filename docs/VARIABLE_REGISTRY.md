@@ -520,3 +520,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ### Wrap-up mail header alignment
 - The jigger emblem is vertically centered against the two horizontal rules.
 - The Wandering Bar wordmark is displayed in a 40px crop to trim transparent PNG canvas; 40px of whitespace separates it from the headline.
+
+
+### Wrap-up mail header and orange accent
+- Wordmark max width is 190px (32px crop height); headline spacing from wordmark is 12px.
+- Orange slice max width is 156px, 1.5× its previous 104px value.

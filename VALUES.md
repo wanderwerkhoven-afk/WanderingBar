@@ -478,3 +478,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## 2026-12-01 — Wrap-up mail header
 Adjusted the wrap-up email preview header: centered jigger between its rules, cropped transparent wordmark padding, and set a 40px wordmark-to-headline gap.
+
+
+## 2026-12-01 — Wrap-up email spacing
+Reduced the wordmark size and wordmark-to-title spacing; enlarged the orange illustration by 1.5×.

@@ -495,3 +495,8 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 ## Persoonlijke boodschap in HTML-e-mails
 - Het berichtveld is een meerregelige textarea. Een lege regel tussen tekstblokken wordt als aparte alinea met 14px tussenruimte gerenderd; enkele enters blijven regeleinden binnen dezelfde alinea.
 - E-mailvariabelen worden ook in de persoonlijke boodschap geïnterpoleerd en daarna HTML-escaped. De HTML-preview en gedownloade e-mail gebruiken dezelfde renderer.
+
+
+### Wrap-up e-mail: eventdatum-pil en titel-PNG
+- De tweede pil toont alleen de datum van het geselecteerde evenement en staat gecentreerd onder de pubquizpil; de sinaasappelschijf behoudt haar huidige positie rechts.
+- De standaard fallback bevat alleen de datum. De titel-PNG is onderaan langs de transparante canvasrand bijgesneden; de artworkpixels en transparantie zijn behouden.

@@ -16,7 +16,7 @@ wordmark:wrapUpImageBase+'wandering-bar-wordmark.png',
 headline:wrapUpImageBase+'wrap-up-heading.png',
 orangeSlice:wrapUpImageBase+'orange-slice.png'
 };
-const wrapUpTemplate=template('wrap','Wrap up','That’s a wrap! | Pubquizarrangement','THAT’S A WRAP!','Bedankt voor het vertrouwen en de gezellige samenwerking. We hopen dat jullie hebben genoten van het pubquizarrangement.',{eyebrow:'PUBQUIZARRANGEMENT',subtitle:'HVA • 26 NOVEMBER 2026',greeting:'Hoi {{contact_firstname}},',accent:'#a87816',layout:'wrap-up',images:wrapUpImages,showGift:false,showDetails:false});
+const wrapUpTemplate=template('wrap','Wrap up','That’s a wrap! | Pubquizarrangement','THAT’S A WRAP!','Bedankt voor het vertrouwen en de gezellige samenwerking. We hopen dat jullie hebben genoten van het pubquizarrangement.',{eyebrow:'PUBQUIZARRANGEMENT',subtitle:'26 NOVEMBER 2026',greeting:'Hoi {{contact_firstname}},',accent:'#a87816',layout:'wrap-up',images:wrapUpImages,showGift:false,showDetails:false});
 export const defaultTemplates:MailTemplate[]=[wrapUpTemplate];
 export function migrateDefaultTemplates(_templates:MailTemplate[]):MailTemplate[]{
 return structuredClone(defaultTemplates);
@@ -35,9 +35,10 @@ const heading=img('headline','THAT’S A WRAP!','display:block;width:100%;max-wi
 const orange=img('orangeSlice','Sinaasappelschijf','display:block;width:64px;max-width:64px;height:auto;margin:0 auto');
 const paragraphs=c.body.replace(/\r\n?/g,'\n').split(/\n[ \t]*\n+/).map(x=>x.trim()).filter(Boolean).map((x,i,all)=>'<p style="margin:0 0 '+(i===all.length-1?'0':'14px')+';font:15px/1.6 Arial,Helvetica,sans-serif;color:#321b13">'+e(x).replace(/\n/g,'<br>')+'</p>').join('');
 const formatEventDate=(value:string)=>{const match=value.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!match)return value;return new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3])))).toUpperCase()};
-const eventLabel=[vars.event_location,formatEventDate(vars.event_date||'')].filter(Boolean).join(' • ');
-const subtitleText=eventLabel?e(eventLabel):e(c.subtitle);
-const eventMeta=subtitleText?'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;margin-top:14px"><tr><td width="84%" valign="middle" style="width:84%;padding-right:8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f6e8d0" style="width:100%;background:#f6e8d0;border-radius:28px"><tr><td align="center" style="padding:8px 12px;color:#94690f;font:700 14px/1.3 Arial,Helvetica,sans-serif;letter-spacing:4px;text-transform:uppercase">'+subtitleText+'</td></tr></table></td><td width="16%" align="center" valign="middle" style="width:16%">'+orange+'</td></tr></table>':'';
+const eventLabel=formatEventDate(vars.event_date||'');
+const fallbackDate=c.subtitle.match(/\\b\\d{1,2}\\s+[A-ZÀ-Ü]+\\s+\\d{4}\\b/i)?.[0]||'';
+const subtitleText=e(eventLabel||fallbackDate);
+const eventMeta=subtitleText?'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;margin-top:14px"><tr><td width="17%" valign="middle" style="width:17%;font-size:0;line-height:0">&nbsp;</td><td width="66%" align="center" valign="middle" style="width:66%"><table role="presentation" align="center" cellpadding="0" cellspacing="0" bgcolor="#f6e8d0" style="background:#f6e8d0;border-radius:28px"><tr><td align="center" nowrap style="padding:8px 18px;color:#94690f;font:700 14px/1.3 Arial,Helvetica,sans-serif;letter-spacing:3px;text-transform:uppercase">'+subtitleText+'</td></tr></table></td><td width="17%" align="center" valign="middle" style="width:17%">'+orange+'</td></tr></table>':'';
 const mobileStyles='<style>@media only screen and (max-width:560px){.wrap-outer{padding:0!important}.wrap-card{width:100%!important;max-width:100%!important;border-radius:0!important}.wrap-content{padding:20px 20px 24px!important}.wrap-eyebrow{letter-spacing:3px!important;padding:7px 10px!important}}</style>';
 const preheader='<div style="display:none;font-size:1px;color:#f7e9dc;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden">Bedankt voor de gezellige samenwerking en het pubquizarrangement.</div>';
 const body='<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="wrap-body-copy" width="100%" valign="top" style="width:100%"><p style="margin:0 0 12px;font:800 14px/1.2 Arial,Helvetica,sans-serif;color:#321b13;letter-spacing:1.7px">'+e(c.greeting)+'</p>'+paragraphs+'</td></tr></table>';

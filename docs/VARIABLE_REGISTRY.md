@@ -541,3 +541,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ### Wrap-up persoonlijke boodschap en variabelen
 - Het veld `Persoonlijke boodschap` is een meerregelige textarea. Variabelen zoals `{{contact_firstname}}`, `{{contact_name}}`, `{{event_name}}`, `{{event_date}}` en `{{event_location}}` worden ook in de boodschap ingevuld.
 - Regeleinden blijven zichtbaar: enkele enters worden `<br>` binnen een alinea; een lege regel start een aparte alinea met 14px tussenruimte. `src/mail/mailModel.ts` voert HTML-escaping uit na interpolatie.
+
+
+### Wrap-up e-mail: eventdatum-pil en titel-PNG
+- De tweede pil toont alleen de datum van het geselecteerde evenement en staat gecentreerd onder de pubquizpil; de sinaasappelschijf behoudt haar huidige positie rechts.
+- De standaard fallback bevat alleen de datum. De titel-PNG is onderaan langs de transparante canvasrand bijgesneden; de artworkpixels en transparantie zijn behouden.

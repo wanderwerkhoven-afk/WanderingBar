@@ -509,3 +509,8 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 ### Wrap-up: alinea's in de persoonlijke boodschap
 - De persoonlijke boodschap kan met enters worden ingevoerd. Lege regels worden als zichtbare alinea-afstand (14px) weergegeven in de HTML-preview en export.
 - De bestaande mergevelden worden ook binnen de boodschap ingevuld. Gewijzigd: `src/MailStudio.tsx` en `src/mail/mailModel.ts`.
+
+
+### Wrap-up e-mail: eventdatum-pil en titel-PNG
+- De tweede pil toont alleen de datum van het geselecteerde evenement en staat gecentreerd onder de pubquizpil; de sinaasappelschijf behoudt haar huidige positie rechts.
+- De standaard fallback bevat alleen de datum. De titel-PNG is onderaan langs de transparante canvasrand bijgesneden; de artworkpixels en transparantie zijn behouden.

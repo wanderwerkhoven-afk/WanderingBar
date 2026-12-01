@@ -518,3 +518,8 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ### Wrap-up event-metadata alignment
 - The orange slice is left-aligned within its right-side table cell to bring it closer to the centered event-date pill; the pill remains centered.
+
+
+### Wrap-up e-mail: cadeaublok toegevoegd
+- De Wrap up-template toont nu een tweede, opmaakgetrouwe sectie onder de persoonlijke boodschap. Titel en pictogrammen zijn PNG-assets; tekst, datum/deadline en CTA-labels blijven bewerkbaar.
+- De twee Canva-knoppen worden pas klikbaar nadat hun URL in het concept is ingevuld. De uitleg en deadline zijn voorgeladen vanuit de aangeleverde voorbeeldopzet.

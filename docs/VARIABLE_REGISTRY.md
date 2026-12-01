@@ -550,3 +550,9 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ### Wrap-up event-metadata alignment
 - The orange slice is left-aligned within its right-side table cell to bring it closer to the centered event-date pill; the pill remains centered.
+
+
+### Wrap-up cadeaublok
+- De Wrap up-template bevat nu na de persoonlijke boodschap een bewerkbaar cadeaublok met PNG-kop `gift-heading.png`, twee CTA-iconen en twee bewerkbare knoppen.
+- `giftText`, `giftDeadline`, `giftDisclaimer` en `links[]` vullen de HTML-preview en export; links worden klikbaar zodra een geldige HTTP(S)-URL is ingevoerd.
+- Bronbestanden staan onder `public/email-assets/wrap-up/`; `MailImageAssets` koppelt `giftHeading`, `giftMicIcon` en `giftNotesIcon` aan `renderWrapUpMail`.

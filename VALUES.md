@@ -56,6 +56,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Wijzigingscontrole
 - 2026-11-11 — De verplichte documentatieprocedure staat in `AGENTS.md`; de GitHub Actions-controle in `.github/workflows/documentation-contract.yml` verlangt updates aan alle drie de referentiedocumenten bij code-/configuratiewijzigingen. Geen wijziging aan opslagcontract of runtime-architectuur. Deze workflow controleert bestandswijzigingen, niet inhoudelijke juistheid.
+- 2026-12-01 — EmailJS verzendt template-e-mails vanuit de browser; SMTP-credentials blijven bij EmailJS. De openbare client-key, originrestricties en verzendlimieten volgen het bovenstaande contract. Geen wijziging aan de bestaande lokale opslag- of Firestore-afspraken.
 
 ## Firestore v3 — actuele cloudstructuur (oudere migratienotities hieronder historisch)
 - Bedrijfsroot: collectie `WanderingBar`, document `main` (Firestore vereist afwisseling van collectie en document).
@@ -428,10 +429,12 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 - `IngredientSearch` vervangt de voorraad-dropdown in de recepteditor. Zoekt op naam, merk en subcategorie, hoofdletter- en accentongevoelig, maximaal 12 resultaten tegelijk. Selectie vult ingrediëntnaam en bestaande voorraad-ID in; hoeveelheid en eenheid blijven behouden. Handmatige ingrediënten blijven mogelijk. Geen Firebase-schemawijziging. Build en mobiele test nog niet geverifieerd.
 
 
-## Mail Studio — voorbereidende fase (30 november 2026)
-- Geen mailverzending voordat een geautoriseerde server-side mailservice is geconfigureerd. Geen SMTP-wachtwoorden in client, localStorage of GitHub. Geen fictieve verzendstatus.
-- Mail Studio gebruikt een afzonderlijke UID-gebonden lokale sleutel; dit is een tijdelijke apparaatgebonden werkruimte, geen Firestore-bron of versleutelde opslag. Bestaande vier datasets blijven ongemoeid. Bijlagen zijn alleen sessiegebonden en gaan niet mee in HTML-export.
-- Standaardtemplates zijn uitsluitend bewerkbare communicatiepresets, geen klantrecords. Contact- en eventdata worden alleen gelezen, niet gewijzigd. HTML-tekst escaping, HTTP(S)-linkcontrole en sandbox-preview; vaste achtergrondkleuren voor e-mailcompatibiliteit. De preview toont onderwerp, afzender en ontvanger met een desktop-/mobielweergave. De `Wrap up`-layout gebruikt publieke PNG's van `raw.githubusercontent.com` voor woordmerk, headline en illustraties; gewone e-mailtekst blijft HTML. Geblokkeerde externe afbeeldingen tonen alt-tekst waar de e-mailclient dat ondersteunt. Geen private beelden of klantgegevens in de assetmap.
+## Mail Studio en EmailJS (1 december 2026)
+- Mail Studio verstuurt de door `renderMail` gegenereerde HTML via de EmailJS REST API. De publieke key/service-ID/template-ID staan in `src/mail/emailjs.ts`; dit zijn client-side identifiers en geen SMTP-inloggegevens.
+- Hostnet SMTP-wachtwoord en overige service-authenticatie blijven uitsluitend in het EmailJS-dashboard. Zet nooit SMTP-credentials in browsercode, localStorage of GitHub.
+- De EmailJS-template ontvangt `to_email`, `cc_email`, `bcc_email`, `subject`, `from_name`, `event_name`, `event_date`, `event_location`, `contact_name` en `email_html`. De body gebruikt triple-brace HTML voor `email_html`; de app escapt persoonlijke tekst en controleert externe links vóór rendering.
+- Client-side EmailJS kent geen server-side toestemming op basis van de app-login. Beperk toegestane origins en stel passende verzendlimieten in bij EmailJS; de publieke key moet als openbaar worden beschouwd.
+- Bijlagen worden nog niet verzonden. Concepten/huisstijl blijven lokaal per ingelogd account, verzendhistorie en Firestore-sync ontbreken. Geen Firebase-schemawijziging.
 
 ## Desktop eventdetails met vierkante afbeelding (30 november 2026)
 - `ed-details-layout` plaatst de tweekolomsgegevens naast een vierkante foto vanaf 1000px viewportbreedte. Foto gebruikt object-fit cover; zonder foto blijft de kaart volle breedte. Mobiel behoudt verticale layout; bewerkmodus en Firebase-data ongewijzigd. Build en visuele test nog niet geverifieerd.

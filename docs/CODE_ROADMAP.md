@@ -439,12 +439,11 @@
 - `IngredientSearch` vervangt de voorraad-dropdown in de recepteditor. Zoekt op naam, merk en subcategorie, hoofdletter- en accentongevoelig, maximaal 12 resultaten tegelijk. Selectie vult ingrediëntnaam en bestaande voorraad-ID in; hoeveelheid en eenheid blijven behouden. Handmatige ingrediënten blijven mogelijk. Geen Firebase-schemawijziging. Build en mobiele test nog niet geverifieerd.
 
 
-## Mail Studio — 30 november 2026
-- Gereed in code: Meer-hashroute, negen starttemplates, template-editor, eventvariabelen, persoonlijke velden, kleurkeuze, optionele links/informatieregels, sandbox-preview, HTML-export, lokaal conceptbeheer en centrale huisstijl.
-- Bijlagen zijn alleen sessiegebonden geselecteerde bestanden; automatische financiële PDF-koppeling, persistente bijlagen, contacten, Firestore-sync en verzendhistorie zijn open. Geen SMTP/Cloud Function of echte verzending; verzendknop uitgeschakeld.
-- HTML-preview toont onderwerp, afzender en ontvanger met keuze tussen desktop- en mobiele breedte; inhoud blijft in een gesandboxte iframe.
-- De `Wrap up`-template toont de eerste e-mailsectie volgens het goedgekeurde pubquizvoorbeeld. Vier PNG-assets staan onder `public/email-assets/wrap-up/` en worden via `raw.githubusercontent.com` ingeladen; bestaande, ongewijzigde standaard-wraptemplates migreren zonder gebruikersaangepaste versies te overschrijven.
-- TypeScript/build, assetweergave, mobiele e-mailclients en EmailJS-verzending zijn voor deze wijziging nog niet geverifieerd; verzenden is niet aangesloten. Bestaande cloudschema's zijn niet gewijzigd.
+## Mail Studio en EmailJS — 1 december 2026
+- In code: de Mail Studio toont de Wrap up-template, laat het onderwerp en de ontvangers bewerken, maakt de HTML-mail met `renderMail` en kan die via EmailJS verzenden. De knop geeft een zichtbare succes-/foutstatus.
+- De EmailJS REST-aanroep gebruikt de service-, template- en publieke account-ID's. De e-mailtemplate moet de variabelen `to_email`, `cc_email`, `bcc_email`, `subject`, `from_name` en de HTML-body `{{{email_html}}}` gebruiken.
+- Hostnet SMTP-inloggegevens blijven opgeslagen in de EmailJS-service en zijn niet opgenomen in clientcode. Geselecteerde bijlagen en verzendhistorie zijn nog niet geïmplementeerd; concepten blijven lokaal per account.
+- Nog te verifiëren: GitHub Pages build/deployment en daadwerkelijke aflevering met de nieuwe EmailJS-template. Geen Firebase- of Firestore-wijziging.
 
 ## Desktop eventdetails met vierkante afbeelding (30 november 2026)
 - `ed-details-layout` plaatst de tweekolomsgegevens naast een vierkante foto vanaf 1000px viewportbreedte. Foto gebruikt object-fit cover; zonder foto blijft de kaart volle breedte. Mobiel behoudt verticale layout; bewerkmodus en Firebase-data ongewijzigd. Build en visuele test nog niet geverifieerd.

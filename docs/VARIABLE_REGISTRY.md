@@ -465,11 +465,12 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - `IngredientSearch` vervangt de voorraad-dropdown in de recepteditor. Zoekt op naam, merk en subcategorie, hoofdletter- en accentongevoelig, maximaal 12 resultaten tegelijk. Selectie vult ingrediëntnaam en bestaande voorraad-ID in; hoeveelheid en eenheid blijven behouden. Handmatige ingrediënten blijven mogelijk. Geen Firebase-schemawijziging. Build en mobiele test nog niet geverifieerd.
 
 
-## Mail Studio (30 november 2026)
-- `src/main.tsx`: `/meer/mail-studio`, `settingsPage='mail'`, `MailStudio events={events}`; alleen-lezen eventkoppeling.
-- `src/MailStudio.tsx`: `Workspace`, `readWorkspace`, `migrateDefaultTemplates`, `persist`, editor/HTML-preview met `previewDevice` (desktop/mobiel), lokaal opslaan, template- en huisstijlbeheer, HTML-download. Een ongewijzigde oude standaard-wraptemplate migreert veilig naar `Wrap up`; aangepaste templates blijven intact. Sleutel `wandering-barback-mail-studio-v1:<uid>`; bijlagen alleen in React-state.
-- `src/mail/mailModel.ts`: `MailImageAssets`, `MailContent.layout/images`, `MailDraft`, `MailTemplate`, `MailBrand`, `defaultTemplates`, `migrateDefaultTemplates`, `defaultBrand`, `newDraft`, `interpolate`, `renderMail`, `renderWrapUpMail`, `escapeHtml`, `safeColor`, `safeLink`. De `wrap-up`-layout rendert de emblem-, woordmerk-, kop- en sinaasappel-PNG's uit `public/email-assets/wrap-up/`; eventvariabelen komen uit title/date/city/contact. Gesaniteerde tekst, veilige HTTP(S)-afbeeldingslinks en mailclientvriendelijke tabellen/inline CSS.
-- `src/MailStudio.css`: module-eigen responsive huisstijl. Geen wijziging aan EventData, bestaande repositories, cloudsync, Firebase rules of mailserver.
+## Mail Studio en EmailJS (1 december 2026)
+- `src/MailStudio.tsx`: één Wrap up-template, preview/editor, lokale conceptopslag per account, invulbare ontvanger/CC/BCC, onderwerp en knopstatussen voor EmailJS-verzending. Het verzendbericht is alleen succes na een HTTP-success response; verzendhistorie is nog niet opgeslagen.
+- `src/mail/emailjs.ts`: `SERVICE_ID`, `TEMPLATE_ID`, publieke `PUBLIC_KEY` en `sendEmailJsMail`; verstuurt `to_email`, `cc_email`, `bcc_email`, `subject`, `email_html`, `from_name` en de event/contactvariabelen met de EmailJS REST API.
+- EmailJS-templatecontract: To Email `{{to_email}}`, CC `{{cc_email}}`, BCC `{{bcc_email}}`, Subject `{{subject}}`, From Name `{{from_name}}`; in HTML/Code mode is de body uitsluitend `{{{email_html}}}`. De mailrenderer escapt tekst en valideert links vóór deze HTML wordt aangeleverd.
+- `src/MailStudio.css`: verzendstatusfeedback. Geen wijziging aan EventData, Firebase, Firestore, lokale opslagkeys of gebruikersrecords. Geselecteerde bijlagen worden nog niet meegestuurd.
+- Hostnet SMTP-credentials staan alleen in het EmailJS-dashboard/service en niet in de repository. De EmailJS public key en service-/template-ID's zijn client-side identifiers, geen SMTP-wachtwoorden.
 
 ## Desktop eventdetails met vierkante afbeelding (30 november 2026)
 - `ed-details-layout` plaatst de tweekolomsgegevens naast een vierkante foto vanaf 1000px viewportbreedte. Foto gebruikt object-fit cover; zonder foto blijft de kaart volle breedte. Mobiel behoudt verticale layout; bewerkmodus en Firebase-data ongewijzigd. Build en visuele test nog niet geverifieerd.

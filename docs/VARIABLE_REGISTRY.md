@@ -515,3 +515,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Wrap up: compactere header en illustratieverhouding (1 december 2026)
 - In `src/mail/mailModel.ts` zijn de verticale tussenruimtes rond woordmerk en titel verkleind om de header dichter bij de referentie te brengen. De hoofdafbeeldingen behouden hun vaste maximale breedtes; de sinaasappelschijf is vergroot van 92px naar 104px. Kaartbreedte 560px, Fermi-typografie en vaste mobiele kolommen blijven gelijk.
+
+
+### Wrap-up mail header alignment
+- The jigger emblem is vertically centered against the two horizontal rules.
+- The Wandering Bar wordmark is displayed in a 40px crop to trim transparent PNG canvas; 40px of whitespace separates it from the headline.

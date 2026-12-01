@@ -474,3 +474,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Afstanden en illustratie in Wrap up
 - Headerafbeeldingen staan compact gegroepeerd: de ruimte rond woordmerk en titel is beperkt; de citrusillustratie gebruikt maximaal 104px. De 560px-kaart, twee kolommen op mobiel en de Fermi-lettergroottes blijven vaste templateafspraken.
+
+
+## 2026-12-01 — Wrap-up mail header
+Adjusted the wrap-up email preview header: centered jigger between its rules, cropped transparent wordmark padding, and set a 40px wordmark-to-headline gap.

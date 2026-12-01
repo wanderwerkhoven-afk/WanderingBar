@@ -488,3 +488,7 @@
 
 ## Wrap up-headerspatiëring bijgewerkt (1 december 2026)
 - Witruimte boven en onder headerafbeeldingen verkleind en sinaasappelschijf vergroot. Doel: embleem, woordmerk, PNG-titel en label compacter laten aansluiten op de referentie zonder content op mobiel te herschikken.
+
+
+### Wrap-up email visual pass
+- Header alignment updated: jigger centered between the rules, wordmark transparent canvas cropped, and 40px gap before the headline.

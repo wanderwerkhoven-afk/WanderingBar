@@ -530,3 +530,9 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ### Wrap-up mail sizing
 - The orange illustration maximum width is 130px.
 - The Pubquiz arrangement pill uses 92% of the content width with 7px vertical and 12px horizontal padding.
+
+
+### Wrap-up event subtitle row
+- A second metadata capsule appears directly under the Pubquiz arrangement label.
+- It uses the selected event location and date when available, with the subtitle as a preview fallback; the orange slice sits at the right of that row.
+- The body copy now spans the full row below the metadata capsule.

@@ -514,3 +514,7 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 
 ## Uitlijning cadeauknoppen
 - De CTA-tekst staat gecentreerd ten opzichte van de gehele knop, met het bijbehorende pictogram aan de linkerkant.
+
+
+## Opslagfeedback voor mailconcepten
+- Mailconcepten worden lokaal opgeslagen per ingelogd account. De opslagknop bevestigt succes of fout visueel en met een statuslabel; bij bewerken wordt de bevestiging gewist.

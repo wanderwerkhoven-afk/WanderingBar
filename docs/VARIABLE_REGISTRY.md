@@ -560,3 +560,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ### Wrap-up CTA-labels gecentreerd
 - Knoplabels worden gecentreerd binnen de volledige knopbreedte via een gebalanceerde tabelindeling; de illustratie blijft links staan.
+
+
+### Feedback opslaan e-mailconcept
+- `MailStudio.tsx` toont na succesvolle lokale opslag een kort geanimeerd vinkje en statuslabel in de knop; bij een opslagfout toont de knop een foutstatus. Bij een nieuwe wijziging of nieuw concept wordt de feedbackstatus gereset.
+- `MailStudio.css` bevat de success-pop en foutschudanimatie. De status is ook beschikbaar via `aria-live`.

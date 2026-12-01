@@ -527,3 +527,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ### Wrap-up cadeauknoppen
 - De CTA-labels zijn horizontaal gecentreerd in de volledige knop; de iconen blijven in de linkerkolom.
+
+
+### Feedback op opslaan in Mail Studio
+- De knop voor concepten toont nu direct een geanimeerde succes- of foutstatus. De status verdwijnt bij een nieuwe wijziging of nieuw geopend concept.

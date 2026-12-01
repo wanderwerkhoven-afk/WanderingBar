@@ -7,3 +7,12 @@
 .ms-template-preview-header h3{margin:0;font-size:1.35rem}
 .ms-preview-close{display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #b89355;border-radius:12px;background:#4b2c1d;color:#fff7ed;cursor:pointer;white-space:nowrap}
 .ms-use-template{margin-top:16px}
+
+
+/* Save confirmation */
+.mail-studio .ms-save-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-align:center;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
+.mail-studio .ms-save-button.is-saved{background:#74845b;border-color:#74845b;color:#fffaf4}
+.mail-studio .ms-save-button.is-error{background:#a94738;border-color:#a94738;color:#fffaf4;animation:ms-save-shake .36s ease}
+.ms-save-feedback{display:inline-flex;align-items:center;justify-content:center;min-width:1em;font-size:1.15em;line-height:1;animation:ms-save-pop .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ms-save-pop{0%{opacity:0;transform:scale(.3) rotate(-24deg)}65%{opacity:1;transform:scale(1.2) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes ms-save-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}

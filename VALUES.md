@@ -482,3 +482,7 @@ Adjusted the wrap-up email preview header: centered jigger between its rules, cr
 
 ## 2026-12-01 — Wrap-up email spacing
 Reduced the wordmark size and wordmark-to-title spacing; enlarged the orange illustration by 1.5×.
+
+
+## 2026-12-01 — Wrap-up mail sizing
+Slightly reduced the orange illustration and the Pubquiz arrangement pill dimensions in the email preview.

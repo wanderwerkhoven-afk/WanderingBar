@@ -622,3 +622,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 
 ## Voorstelkaart omgewisseld (2 december 2026)
 - De kaart ‘Jullie voorstel’ toont op brede schermen de illustratie links en tekst rechts. Mobiele stapeling blijft behouden. Deze presentatiewijziging is niet afzonderlijk in e-mailclients geverifieerd.
+
+
+## Offertevoorstel opgemaakt als open blok (2 december 2026)
+- ‘Jullie voorstel’ heeft geen gekleurde container of rand. De klinkende cocktailglazen zijn verdubbeld naar 136 px op brede schermen en 108 px mobiel. De andere blokillustraties zijn vergroot naar 88 px breed (70 px mobiel).
+- De HTML-/e-mailclientweergave en build zijn na deze wijziging niet geverifieerd.

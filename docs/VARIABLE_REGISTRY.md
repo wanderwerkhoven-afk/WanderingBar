@@ -623,3 +623,9 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Voorstelkaart: illustratie links (2 december 2026)
 - `renderOfferMail` rendert de illustratie van ‘Jullie voorstel’ links en de voorsteltekst rechts, in dezelfde volgorde als de andere brede offertekaarten. Op mobiel blijft de bestaande stapeling behouden. Alleen de mailpresentatie verandert; gegevens- en opslagcontracten blijven gelijk.
+
+
+## Offertevoorstel zonder kader en grotere illustraties (2 december 2026)
+- `renderOfferMail` rendert ‘Jullie voorstel’ zonder achtergrondvlak, rand of afgeronde container. De klinkende cocktailglazen zijn 136 px breed op brede schermen en 108 px op mobiel (voorheen respectievelijk 68 px en 54 px).
+- De overige offerteblokillustraties zijn vergroot van 68/64 px naar 88 px op brede schermen; mobiele illustraties van deze blokken zijn 70 px.
+- Alleen HTML-presentatie aangepast; voorstel-/prijsvelden, conceptopslag en EmailJS-verzending zijn ongewijzigd. E-mailclientweergave niet gecontroleerd.

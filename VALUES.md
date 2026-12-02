@@ -583,3 +583,7 @@ Correctie voorstelkaart (2 december 2026)
 
 ## Offertevoorstelkaart (2 december 2026)
 - De illustratie van ‘Jullie voorstel’ staat links van de tekst op brede schermen; mobiele weergave blijft gestapeld. Alleen HTML-presentatie aangepast; opslag- en verzendcontracten zijn ongewijzigd.
+
+
+## Offertemail illustraties (2 december 2026)
+- Het voorstelblok heeft geen omringende kaartachtergrond of -rand. De klinkende cocktailglazen zijn 136 px breed op brede schermen en 108 px mobiel; andere offerteblokillustraties zijn 88 px breed (70 px mobiel). Dit wijzigt alleen de HTML-presentatie, niet de opslag- of verzendcontracten.

@@ -608,3 +608,7 @@ Offerte mobiele leesbaarheid (2 december 2026)
 
 Responsieve offertemailkaarten (2 december 2026)
 - Mobiele mailweergave plaatst de illustratie boven de titel en inhoud van iedere kaart. De desktopweergave behoudt de illustratiekolom links en tekst rechts.
+
+
+Offertekaarten compacter en afwisselend (2 december 2026)
+- De tabelregels gebruiken compactere verticale tussenruimte. De kaart ‘Jullie voorstel’ spiegelt op brede schermen de iconenkolom naar rechts; op mobiel staat de illustratie boven de titel en inhoud.

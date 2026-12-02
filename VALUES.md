@@ -569,3 +569,7 @@ Mobiele opmaak offertemail (2 december 2026)
 
 Responsieve offertekaarten (2 december 2026)
 - Op mobiel staan illustraties boven de titel en tekst in elke offertekaart. Op bredere schermen blijft de bestaande tweekolomsindeling behouden.
+
+
+Offertekaarten (2 december 2026)
+- De regels zijn compacter gezet. De illustratie van ‘Jullie voorstel’ staat rechts van de tekst op brede schermen en boven de tekst op mobiel.

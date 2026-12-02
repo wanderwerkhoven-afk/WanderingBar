@@ -609,3 +609,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Responsieve offertemailkaarten (2 december 2026)
 - Op schermen tot 600 px stapelt de illustratie boven de sectietitel en inhoud. Op bredere schermen blijft de kaart naast elkaar staan met illustratie links en tekst rechts.
+
+
+## Compacter voorstelkaart en wisselende illustratiepositie (2 december 2026)
+- De regels in offertekaarten hebben minder verticale ruimte. Bij ‘Jullie voorstel’ staat de tekst links en de illustratie rechts op brede schermen; op mobiel blijft de illustratie bovenaan staan.

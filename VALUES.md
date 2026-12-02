@@ -577,3 +577,5 @@ Offertekaarten (2 december 2026)
 
 Correctie voorstelkaart (2 december 2026)
 - De tabelrichting van de voorstelkaart plaatst de illustratie daadwerkelijk rechts op brede schermen. Op mobiel staat de illustratie boven de tekst.
+
+- Desktop offertedelen verdelen de ruimte in een derde voor de illustratie en twee derde voor de tekst.

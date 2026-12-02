@@ -62,7 +62,7 @@ return <section className="mail-studio"><div className="ms-hero"><small>WANDERIN
 {field('Onderwerp','subject')}
 <div className="ms-copy-grid">{field('Headerlabel','eyebrow')}{field('Hoofdtitel','headline')}{field('Ondertitel','subtitle')}{field('Aanhef','greeting')}</div>
 {field('Persoonlijke boodschap','body',true)}
-{field('Afsluiting','closing')}
+{draft.content.layout==='wrap-up'?<label className="ms-closing-choice">Afsluiter<select value={draft.content.closingVariant??'proost'} onChange={e=>patch({closingVariant:e.target.value as 'hit'|'proost'})}><option value="hit">Tot de volgende hit!</option><option value="proost">Tot de volgende proost!</option></select></label>:field('Afsluiting','closing')}
 </section>
 <section className="ms-form-section">
 <div className="ms-section-heading"><h4>Huisstijl</h4><p>Kies een accentkleur voor dit bericht.</p></div>

@@ -584,3 +584,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## Afsluiting van de wrap-upmail (2 december 2026)
 - Onder de factuur en afsluitende alinea staat een signatureblok in de koffie/goudstijl, met slogan “Tot de volgende proost!”, de ingestelde voornaam en merknaam en een transparant lijnicoon van een cocktailglas met accentstrepen. De slogan blijft bewerkbaar via het veld Afsluiting.
+
+
+## Kiesbare wrap-upafsluiter (2 december 2026)
+- In de editor kiest de gebruiker tussen “Tot de volgende hit!” en “Tot de volgende proost!”. De geselecteerde variant bepaalt welke transparante afbeelding wordt gerenderd; de cocktailillustratie staat er afzonderlijk naast en is als transparante PNG al 30° gekanteld. De keuze wordt in het bestaande conceptveld `closingVariant` bewaard.

@@ -545,3 +545,5 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 - 2026-12-02 — De wrap-upfactuur heeft een algemene, evenement-neutrale aankondiging erboven en de gevraagde afsluitende tekst eronder; oude concepten vallen terug op de standaardwaarden.
 - 2026-12-02 — De wrap-upmail heeft een aanpasbare cocktailgerelateerde afsluiter met voornaam, merknaam en cocktailillustratie.
 - 2026-12-02 — Wrap-upafsluiterselectie is conceptgebonden; gekozen PNG-variant en cocktailillustratie zijn afzonderlijke assets. Geen wijziging aan opslaglocatie of verzendcontract.
+
+- 2026-12-02 — De cocktailillustratie in de wrap-upafsluiter is vergroot van 120 naar 140 px en de transparante afbeelding is 20° gedraaid.

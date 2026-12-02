@@ -632,3 +632,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 ## Correctie voorstelkaartindeling en schaal (2 december 2026)
 - De kaart ‘Jullie voorstel’ toont tekst links en de illustratie rechts, zonder containerachtergrond of -rand. De klinkende glazen zijn vergroot naar 176 px breed, met 40% van de desktopblokbreedte voor de illustratiekolom. Op mobiel blijft de bestaande stapeling actief.
 - Overige offerteblokillustraties zijn 88 px breed op desktop en 70 px mobiel. Build en weergave in e-mailclients zijn na deze wijziging niet geverifieerd.
+
+
+## Offerteheader en afsluiter in Wrap up-stijl (2 december 2026)
+- Header boven de offertemailtitel volgt nu dezelfde vormgeving als Wrap up: embleem tussen lijnen, merknaam, titel en omkaderd label.
+- De footer gebruikt nu dezelfde indeling voor groetafbeelding, naam en cocktailillustratie; de cocktail staat rechts op 180 px. De inhoudelijke offerteblokken blijven eigen aan de offertemail.
+- E-mailclientweergave is niet geverifieerd.

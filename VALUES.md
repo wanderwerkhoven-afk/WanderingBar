@@ -592,3 +592,8 @@ Correctie voorstelkaart (2 december 2026)
 ## Offertevoorstelkaart – correctie (2 december 2026)
 - ‘Jullie voorstel’ gebruikt tekst links en illustratie rechts, zonder kaartachtergrond of rand. De klinkende glazen zijn 176 px breed; de illustratiekolom krijgt 40% van de desktopblokbreedte. Op mobiel stapelen tekst en illustratie zoals in de bestaande mailopmaak.
 - Overige offerteblokillustraties zijn 88 px breed op desktop en 70 px mobiel. Alleen presentatie gewijzigd; gegevensopslag en EmailJS-verzending blijven ongewijzigd.
+
+
+## Wrap up-stijl gedeeld met offertemail (2 december 2026)
+- De offertemail deelt de header- en afsluitopmaak van Wrap up: lijn-embleem, gecentreerde merknaam en titel, labelpil, groetafbeelding en ondertekening met naam en cocktailillustratie van 180 px.
+- Alleen HTML-presentatie aangepast; lokale conceptopslag en EmailJS-verzendcontract zijn ongewijzigd.

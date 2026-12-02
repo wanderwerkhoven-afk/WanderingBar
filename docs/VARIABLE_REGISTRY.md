@@ -635,3 +635,9 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - `renderOfferMail` zet de tekstkolom links en de illustratiekolom rechts voor ‘Jullie voorstel’. Dit blok heeft geen achtergrondvlak, rand of omlijsting.
 - De afbeelding ‘klinkende cocktailglazen’ is 176 px breed in de HTML en krijgt op desktop 40% van de blokbreedte; daarmee is zij 2× de 88 px van de eerdere weergave. Op mobiel stapelt het blok volgens de bestaande layout, met de illustratie op 176 px waar de beschikbare breedte dit toelaat.
 - Andere offerteblokillustraties zijn 88 px breed op desktop en 70 px op mobiel. Alleen HTML-presentatie aangepast; opslag- en verzendcontracten zijn ongewijzigd. Build en e-mailclientweergave zijn niet gecontroleerd.
+
+
+## Offerteheader en afsluiter afgestemd op Wrap up (2 december 2026)
+- `renderOfferMail` gebruikt voor de header dezelfde opbouw als `renderWrapUpMail`: embleem tussen lijnen, gecentreerde merknaam, titelafbeelding en omlijnde labelpil.
+- De afsluiter volgt nu de Wrap up-presentatie met afsluitende groetafbeelding, voornaam en merknaam links, plus de cocktailillustratie rechts op 180 px. Offerte-inhoud, conceptgegevens en EmailJS-verzending zijn ongewijzigd.
+- HTML-weergave in e-mailclients is niet gecontroleerd.

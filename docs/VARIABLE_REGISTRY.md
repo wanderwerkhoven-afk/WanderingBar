@@ -613,3 +613,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Compacter voorstelkaart en wisselende illustratiepositie (2 december 2026)
 - De regels in offertekaarten hebben minder verticale ruimte. Bij ‘Jullie voorstel’ staat de tekst links en de illustratie rechts op brede schermen; op mobiel blijft de illustratie bovenaan staan.
+
+
+## Correctie volgorde voorstelkaart (2 december 2026)
+- De rechts geplaatste illustratie van ‘Jullie voorstel’ wordt door de richting op de kaarttabel zelf weergegeven; de mobielweergave stapelt de illustratie bovenaan.

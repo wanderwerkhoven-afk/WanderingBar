@@ -64,3 +64,15 @@
 .ms-draft-categories button.active{background:#4b2c1d;color:#fff7ed;border-color:#4b2c1d}
 .ms-draft-categories button span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#f3e5d2;color:#4b2c1d;font-size:11px}
 .ms-draft-categories button.active span{background:#fff7ed;color:#4b2c1d}
+
+
+/* Keep Mail Studio actions readable on narrow phone layouts */
+@media(max-width:600px){
+  .mail-studio .ms-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
+  .mail-studio .ms-actions button{box-sizing:border-box;width:100%;min-width:0;min-height:50px;flex:none;white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.25}
+  .mail-studio .ms-actions .ms-send-button{grid-column:1/-1}
+}
+@media(max-width:380px){
+  .mail-studio .ms-actions{grid-template-columns:minmax(0,1fr)}
+  .mail-studio .ms-actions .ms-send-button{grid-column:auto}
+}

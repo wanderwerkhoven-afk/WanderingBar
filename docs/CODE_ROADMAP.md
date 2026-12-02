@@ -572,3 +572,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 - Andere e-mailtemplates behouden hun bestaande gegevensblok.
 
 - De wrap-upfactuurweergave is geïsoleerd van de generieke template-renderer zodat TypeScript de bestaande templatepaden correct blijft typeren.
+
+
+## Mobiele actieknoppen in Mail Studio (2 december 2026)
+- Op kleine schermen staan Concept opslaan en HTML exporteren naast elkaar, met E-mail versturen over de volle breedte. Op zeer smalle schermen stapelen alle drie de knoppen. De knoplabels breken niet meer per letter af.

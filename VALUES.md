@@ -565,3 +565,7 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 
 Mobiele opmaak offertemail (2 december 2026)
 - De offertekaarten geven op smalle schermen meer ruimte aan de tekstkolom. De label- en waardekolommen zijn 40/60 verdeeld en eurobedragen blijven bij elkaar.
+
+
+Responsieve offertekaarten (2 december 2026)
+- Op mobiel staan illustraties boven de titel en tekst in elke offertekaart. Op bredere schermen blijft de bestaande tweekolomsindeling behouden.

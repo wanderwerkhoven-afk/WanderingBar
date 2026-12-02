@@ -573,3 +573,9 @@ Responsieve offertekaarten (2 december 2026)
 
 Offertekaarten (2 december 2026)
 - De regels zijn compacter gezet. De illustratie van ‘Jullie voorstel’ staat rechts van de tekst op brede schermen en boven de tekst op mobiel.
+
+
+Correctie voorstelkaart (2 december 2026)
+- De tabelrichting van de voorstelkaart plaatst de illustratie daadwerkelijk rechts op brede schermen. Op mobiel staat de illustratie boven de tekst.
+
+- Desktop offertedelen verdelen de ruimte in een derde voor de illustratie en twee derde voor de tekst.

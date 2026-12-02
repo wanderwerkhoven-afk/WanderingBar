@@ -580,3 +580,5 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - 2026-12-01 — De editorweergave en bewerkweergave zijn correct gescheiden in JSX; geen wijziging aan data- of opslagcontracten.
 
 - 2026-12-01 — De conceptenlijst kan op evenement worden gefilterd; concepten blijven in de bestaande lokale opslagstructuur staan.
+
+- 2026-12-02 — Wrap-upfactuurblok standaard zichtbaar met vooraf ingevulde voorbeeldrijen; stijl wordt in de HTML-renderer voor wrap-up gebruikt. De rijvelden blijven vrij bewerkbaar.

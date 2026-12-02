@@ -535,3 +535,5 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 - 2026-12-01 — JSX-scheiding tussen e-mailbewerking en preview hersteld; geen verandering aan bestaande opslag of gegevens.
 
 - 2026-12-01 — Mailconcepten zijn per evenement te filteren; bestaande conceptdata en lokale opslag blijven ongewijzigd.
+
+- 2026-12-02 — Factuurgegevens in wrap-up standaard zichtbaar en opgemaakt volgens referentiebeeld; bestaande bewerkbare factuurregels blijven dezelfde opslagstructuur gebruiken.

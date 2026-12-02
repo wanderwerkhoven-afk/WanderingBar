@@ -560,3 +560,8 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## Concepten per evenement (1 december 2026)
 - De Mail Studio toont filterknoppen per evenement voor opgeslagen concepten, inclusief een totaalfilter en een categorie voor concepten zonder evenement. Aantallen zijn zichtbaar per categorie. Geen wijziging aan de opslagstructuur.
+
+
+## Wrap-up factuurgegevens (2 december 2026)
+- Het wrap-up template toont standaard de factuurgegevens als omlijnd paneel met gecentreerde goudkleurige kop, twee-koloms label/waarde-rijen, dunne scheidingslijn en contrasterende totaalregel. De zes voorbeeldwaarden zijn bewerkbaar via de bestaande rijen-editor.
+- Andere e-mailtemplates behouden hun bestaande gegevensblok.

@@ -55,7 +55,7 @@ const giftHeading=img('giftHeading',c.giftTitle||'Een kleine toegift!','display:
 const giftMicIcon=img('giftMicIcon','Microfoon','display:block;width:48px;height:auto');
 const giftNotesIcon=img('giftNotesIcon','Notitieblok met potlood','display:block;width:48px;height:auto');
 const closingPhrase=img(c.closingVariant==='hit'?'closingHit':'closingProost',c.closingVariant==='hit'?'Tot de volgende hit!':'Tot de volgende proost!','display:block;width:100%;max-width:420px;height:auto;margin:0');
-const closingIcon=img('closingCocktail','Illustratie van een cocktailglas','display:block;width:140px;max-width:100%;height:auto;margin:0 auto;');
+const closingIcon=img('closingCocktail','Illustratie van een cocktailglas','display:block;width:180px;max-width:100%;height:auto;margin:0 auto;');
 const textBlocks=(value:string)=>(value||'').replace(/\r\n?/g,'\n').split(/\n[ \t]*\n+/).map(x=>x.trim()).filter(Boolean).map((x,i,all)=>'<p style="margin:0 0 '+(i===all.length-1?'0':'14px')+';font:15px/1.6 Arial,Helvetica,sans-serif;color:#321b13">'+e(x).replace(/\n/g,'<br>')+'</p>').join('');
 const paragraphs=textBlocks(c.body);
 const giftCopy=textBlocks(c.giftText);

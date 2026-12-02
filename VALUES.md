@@ -549,3 +549,5 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 - 2026-12-02 — De cocktailillustratie in de wrap-upafsluiter is vergroot van 120 naar 140 px en de transparante afbeelding is 20° gedraaid.
 
 - 2026-12-02 — De cocktailillustratie is aangepast met behoud van de oorspronkelijke tekening en iets meer lijndikte; de draaihoek (20°) en weergavebreedte (140 px) zijn behouden.
+
+- 2026-12-02 — De cocktailillustratie in de wrap-upmail is vergroot naar 180 px breed.

@@ -587,4 +587,6 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 
 ## Kiesbare wrap-upafsluiter (2 december 2026)
-- In de editor kiest de gebruiker tussen “Tot de volgende hit!” en “Tot de volgende proost!”. De geselecteerde variant bepaalt welke transparante afbeelding wordt gerenderd; de cocktailillustratie staat er afzonderlijk naast, is als transparante PNG vooraf 20° gedraaid en wordt iets groter weergegeven (140 px breed). De keuze wordt in het bestaande conceptveld `closingVariant` bewaard. De bestaande cocktailillustratie heeft subtiel versterkte lijnen gekregen.
+- In de editor kiest de gebruiker tussen “Tot de volgende hit!” en “Tot de volgende proost!”. De geselecteerde variant bepaalt welke transparante afbeelding wordt gerenderd; de cocktailillustratie staat er afzonderlijk naast, is als transparante PNG vooraf 20° gedraaid en wordt iets groter weergegeven (180 px breed). De keuze wordt in het bestaande conceptveld `closingVariant` bewaard. De bestaande cocktailillustratie heeft subtiel versterkte lijnen gekregen.
+
+- 2026-12-02 — De cocktailillustratie wordt nu weergegeven op 180 px breed (voorheen 140 px).

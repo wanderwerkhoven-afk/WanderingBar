@@ -1,5 +1,5 @@
 # Wandering BarBack — Code Roadmap
-**Broncode-audit main: 11 november 2026.** Deze roadmap beschrijft de actuele implementatie, niet de gewenste eindtoestand. **Technische koppelingen en exacte wijzigingslocaties:** [VARIABLE_REGISTRY.md](VARIABLE_REGISTRY.md). **Opslagregels:** [../VALUES.md](../VALUES.md). **Oude voortgangsnotities:** [ROADMAP_HISTORY_2026-11-11.md](ROADMAP_HISTORY_2026-11-11.md) (archief, niet leidend).
+**Broncode-audit main: 2 december 2026.** Deze roadmap beschrijft de actuele implementatie, niet de gewenste eindtoestand. **Technische koppelingen en exacte wijzigingslocaties:** [VARIABLE_REGISTRY.md](VARIABLE_REGISTRY.md). **Opslagregels:** [../VALUES.md](../VALUES.md). **Oude voortgangsnotities:** [ROADMAP_HISTORY_2026-11-11.md](ROADMAP_HISTORY_2026-11-11.md) (archief, niet leidend).
 
 ## Statuslegenda
 - **Gereed in code** = aangetroffen in GitHub-broncode; niet automatisch bevestigd in live browser of Firebase.

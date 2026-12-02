@@ -598,3 +598,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - `src/MailStudio.tsx` vult `event_guests` uit `EventData.guests` en beheert de offertevelden per concept.
 - Offerteassets staan in `public/email-assets/offerte/`. Geen wijziging aan localStorage-keys of Firestore-contract.
 - `npm run build` is geslaagd na het optioneel maken van alleen de offerte-afbeeldingsvelden; de bestaande Wrap up-assets blijven verplicht. E-mailclientweergave is nog niet nagekeken.
+
+
+## Offerteblokken: subtiel vlak en korte scheidingslijn (2 december 2026)
+- `renderOfferMail` geeft de informatiekaarten een zachte crèmevulling (`#fff6e8`) met een fijne goudbeige rand. De verticale scheidingslijn zit alleen in de iconencel met boven- en onderruimte, niet langs de volledige kaart.

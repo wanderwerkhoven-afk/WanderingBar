@@ -604,3 +604,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 Offerte mobiele leesbaarheid (2 december 2026)
 - De offertemail gebruikt een smallere icoonkolom (20%) en een 40/60-verdeling voor labels en waarden. Geldbedragen worden niet afgebroken tussen het euroteken en het bedrag.
+
+
+Responsieve offertemailkaarten (2 december 2026)
+- Mobiele mailweergave plaatst de illustratie boven de titel en inhoud van iedere kaart. De desktopweergave behoudt de illustratiekolom links en tekst rechts.

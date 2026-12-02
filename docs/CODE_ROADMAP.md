@@ -638,3 +638,7 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - Header boven de offertemailtitel volgt nu dezelfde vormgeving als Wrap up: embleem tussen lijnen, merknaam, titel en omkaderd label.
 - De footer gebruikt nu dezelfde indeling voor groetafbeelding, naam en cocktailillustratie; de cocktail staat rechts op 180 px. De inhoudelijke offerteblokken blijven eigen aan de offertemail.
 - E-mailclientweergave is niet geverifieerd.
+
+
+## Prijsopbouwkolommen aangepast (2 december 2026)
+- In de offertemail begint de bedragkolom verder rechts door de omschrijvingskolom in ‘Prijsopbouw’ van 40% naar 50% te verbreden. De kolommen in ‘Jullie voorstel’ zijn ongewijzigd. E-mailclientweergave is niet geverifieerd.

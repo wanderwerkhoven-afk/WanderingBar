@@ -641,3 +641,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - `renderOfferMail` gebruikt voor de header dezelfde opbouw als `renderWrapUpMail`: embleem tussen lijnen, gecentreerde merknaam, titelafbeelding en omlijnde labelpil.
 - De afsluiter volgt nu de Wrap up-presentatie met afsluitende groetafbeelding, voornaam en merknaam links, plus de cocktailillustratie rechts op 180 px. Offerte-inhoud, conceptgegevens en EmailJS-verzending zijn ongewijzigd.
 - HTML-weergave in e-mailclients is niet gecontroleerd.
+
+
+## Meer ruimte tussen prijspost en bedrag (2 december 2026)
+- `renderOfferMail` ondersteunt een aparte labelkolombreedte in de offerteregels. Alleen `offerPriceRows` gebruikt nu 50/50 in plaats van 40/60, waardoor bedragen verder rechts beginnen; voorstelregels behouden 40/60.
+- Alleen HTML-presentatie aangepast; opslag- en verzendcontracten zijn ongewijzigd. E-mailclientweergave niet gecontroleerd.

@@ -597,3 +597,7 @@ Correctie voorstelkaart (2 december 2026)
 ## Wrap up-stijl gedeeld met offertemail (2 december 2026)
 - De offertemail deelt de header- en afsluitopmaak van Wrap up: lijn-embleem, gecentreerde merknaam en titel, labelpil, groetafbeelding en ondertekening met naam en cocktailillustratie van 180 px.
 - Alleen HTML-presentatie aangepast; lokale conceptopslag en EmailJS-verzendcontract zijn ongewijzigd.
+
+
+## Prijsopbouw in offertemail (2 december 2026)
+- De prijsregels gebruiken een 50/50-verdeling voor omschrijving en bedrag om meer horizontale ruimte tussen beide te geven. Dit geldt alleen voor prijsregels; voorstelregels en opslag-/verzendcontracten veranderen niet.

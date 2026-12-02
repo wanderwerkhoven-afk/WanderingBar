@@ -580,3 +580,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## Teksten rond het factuurblok (2 december 2026)
 - In de wrap-up staan standaard de algemene aankondiging “Hieronder vinden jullie de factuurgegevens.” boven de factuurgegevens en de opgegeven afsluitende alinea eronder. Beide teksten zijn in het factuuronderdeel van de editor aanpasbaar. Oudere wrap-upconcepten krijgen de standaardtekst te zien wanneer deze velden nog ontbreken.
+
+
+## Afsluiting van de wrap-upmail (2 december 2026)
+- Onder de factuur en afsluitende alinea staat een signatureblok in de koffie/goudstijl, met slogan “Tot de volgende proost!”, de ingestelde voornaam en merknaam en een transparant lijnicoon van een cocktailglas met accentstrepen. De slogan blijft bewerkbaar via het veld Afsluiting.

@@ -612,3 +612,7 @@ Responsieve offertemailkaarten (2 december 2026)
 
 Offertekaarten compacter en afwisselend (2 december 2026)
 - De tabelregels gebruiken compactere verticale tussenruimte. De kaart ‘Jullie voorstel’ spiegelt op brede schermen de iconenkolom naar rechts; op mobiel staat de illustratie boven de titel en inhoud.
+
+
+Correctie kaartvolgorde voorstel (2 december 2026)
+- De spiegeling van de kaart ‘Jullie voorstel’ wordt toegepast op de tabel, zodat de illustratie rechts en de tekst links staat op brede schermen. Op mobiel blijft de illustratie bovenaan.

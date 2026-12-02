@@ -586,3 +586,4 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - 2026-12-02 — Wrap-upfactuurblok standaard zichtbaar met vooraf ingevulde voorbeeldrijen; stijl wordt in de wrap-up HTML-renderer gebruikt. De rijvelden blijven vrij bewerkbaar.
 - 2026-12-02 — De conditionele wrap-upfactuurstijl staat nu in de wrap-up renderer; generieke templates behouden hun bestaande renderer. Geen functionele impact buiten het wrap-upfactuurblok.
 - 2026-12-02 — Mail Studio-acties hebben op mobiele schermen een aparte gridindeling: opslaan en exporteren naast elkaar, verzenden over de volle breedte; op zeer smalle schermen staan alle knoppen onder elkaar. Geen wijziging aan data- of opslagcontracten.
+- 2026-12-02 — Wrap-upfactuurblok bevat afzonderlijk bewerkbare standaardteksten erboven en eronder; oudere concepten krijgen de standaardteksten als terugvalwaarde. De aankondiging noemt geen specifiek evenement. Geen wijziging aan dataopslag of verzending.

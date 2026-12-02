@@ -1,13 +1,15 @@
 export type MailLink={label:string;url:string};
 export type MailRow={label:string;value:string};
 export type MailImageAssets={emblem:string;wordmark:string;headline:string;orangeSlice:string;giftHeading:string;giftMicIcon:string;giftNotesIcon:string};
-export type MailContent={subject:string;eyebrow:string;headline:string;subtitle:string;greeting:string;body:string;closing:string;accent:string;giftTitle:string;giftText:string;giftDeadline:string;giftDisclaimer:string;links:MailLink[];showGift:boolean;showDetails:boolean;details:MailRow[];layout?:'standard'|'wrap-up';images?:Partial<MailImageAssets>};
+export type MailContent={subject:string;eyebrow:string;headline:string;subtitle:string;greeting:string;body:string;closing:string;accent:string;giftTitle:string;giftText:string;giftDeadline:string;giftDisclaimer:string;invoiceIntro:string;invoiceOutro:string;links:MailLink[];showGift:boolean;showDetails:boolean;details:MailRow[];layout?:'standard'|'wrap-up';images?:Partial<MailImageAssets>};
 export type MailTemplate={id:string;name:string;content:MailContent};
 export type MailDraft={id:string;templateId:string;eventId:string;to:string;cc:string;bcc:string;content:MailContent;updatedAt:string};
 export type MailBrand={name:string;person:string;phone:string;email:string;slogan:string;primary:string};
 export const defaultBrand:MailBrand={name:'Wandering Bar',person:'Wander Werkhoven',phone:'06-10332492',email:'info@wanderinbar.nl',slogan:'~ Events that wander, memories that stay ~',primary:'#4b2c1d'};
 export const accents=['#ff8e72','#e9bc56','#8b9b74','#b6a0d4','#78a6b0','#4b2c1d'];
-const base:MailContent={subject:'',eyebrow:'WANDERING BAR / PERSONAL NOTE',headline:'',subtitle:'',greeting:'Hi {{contact_firstname}},',body:'',closing:'Met gastvrije groet,',accent:accents[0],giftTitle:'Een kleine toegift!',giftText:'',giftDeadline:'',giftDisclaimer:'',links:[],showGift:false,showDetails:false,details:[]};
+export const defaultInvoiceIntro='Hieronder vinden jullie de factuurgegevens.';
+export const defaultInvoiceOutro='Tot slot: mochten er nog vragen zijn\nover de factuur, laat het gerust weten.\nEn wie weet tot een volgende editie vol\nmeezingers, competitie en gezelligheid.';
+const base:MailContent={subject:'',eyebrow:'WANDERING BAR / PERSONAL NOTE',headline:'',subtitle:'',greeting:'Hi {{contact_firstname}},',body:'',closing:'Met gastvrije groet,',accent:accents[0],giftTitle:'Een kleine toegift!',giftText:'',giftDeadline:'',giftDisclaimer:'',invoiceIntro:defaultInvoiceIntro,invoiceOutro:defaultInvoiceOutro,links:[],showGift:false,showDetails:false,details:[]};
 function template(id:string,name:string,subject:string,headline:string,body:string,extra:Partial<MailContent>={}):MailTemplate{return {id,name,content:{...base,subject,headline,body,...extra}}}
 const wrapUpImageBase='https://raw.githubusercontent.com/wanderwerkhoven-afk/WanderingBar/main/public/email-assets/wrap-up/';
 const wrapUpImages:MailImageAssets={
@@ -31,9 +33,14 @@ export function safeColor(s:string,fallback:string){return /^#[0-9a-f]{6}$/i.tes
 export function safeLink(s:string){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch{return ''}}
 function renderWrapUpInvoice(c:MailContent,e:(value:string)=>string):string{
 if(!c.showDetails)return '';
+const textBlock=(value:string,margin:string)=>value?'<p style="margin:'+margin+';font:15px/1.6 Arial,Helvetica,sans-serif;color:#321b13">'+e(value).replace(/\r\n?/g,'\n').replace(/\n/g,'<br>')+'</p>':'';
+const intro=textBlock(c.invoiceIntro??defaultInvoiceIntro,'0 0 16px');
+const outro=textBlock(c.invoiceOutro??defaultInvoiceOutro,'18px 0 0');
 const rows=c.details.map(row=>{const isTotal=row.label.trim().toLowerCase().startsWith('totaal');return isTotal?'<tr><td colspan="2" style="padding:12px 0 0;border-top:1px solid #b08a50"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f6e8cd" style="background:#f6e8cd;border-radius:14px"><tr><td style="padding:10px 14px;color:#261810;font:700 16px/1.3 Arial,Helvetica,sans-serif">'+e(row.label)+'</td><td align="right" style="padding:10px 14px;color:#261810;font:700 22px/1.2 Arial,Helvetica,sans-serif;white-space:nowrap">'+e(row.value)+'</td></tr></table></td></tr>':'<tr><td width="50%" style="padding:5px 2px;color:#3b2b20;font:16px/1.35 Arial,Helvetica,sans-serif">'+e(row.label)+'</td><td width="50%" style="padding:5px 2px;color:#3b2b20;font:16px/1.35 Arial,Helvetica,sans-serif">'+e(row.value)+'</td></tr>'}).join('');
-return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fffaf2" style="margin:24px 0;background:#fffaf2;border:1px solid #cbb28e;border-radius:18px"><tr><td style="padding:16px 18px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="18%" valign="middle"><div style="border-top:2px solid #b08a50;font-size:0;line-height:0">&nbsp;</div></td><td align="center" style="padding:0 12px;color:#8e6712;font:700 16px/1.2 Arial,Helvetica,sans-serif;letter-spacing:5px;white-space:nowrap">FACTUURGEGEVENS</td><td width="18%" valign="middle"><div style="border-top:2px solid #b08a50;font-size:0;line-height:0">&nbsp;</div></td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px">'+rows+'</table></td></tr></table>';
+const panel='<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fffaf2" style="margin:0;background:#fffaf2;border:1px solid #cbb28e;border-radius:18px"><tr><td style="padding:16px 18px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="18%" valign="middle"><div style="border-top:2px solid #b08a50;font-size:0;line-height:0">&nbsp;</div></td><td align="center" style="padding:0 12px;color:#8e6712;font:700 16px/1.2 Arial,Helvetica,sans-serif;letter-spacing:5px;white-space:nowrap">FACTUURGEGEVENS</td><td width="18%" valign="middle"><div style="border-top:2px solid #b08a50;font-size:0;line-height:0">&nbsp;</div></td></tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:14px">'+rows+'</table></td></tr></table>';
+return intro+panel+outro;
 }
+
 function renderWrapUpMail(c:MailContent,vars:Record<string,string>):string{
 const e=(s:string)=>escapeHtml(interpolate(s,vars));
 const img=(key:keyof MailImageAssets,alt:string,style:string)=>{const src=safeLink(c.images?.[key]||wrapUpImages[key]);return src?'<img src="'+escapeHtml(src)+'" alt="'+escapeHtml(alt)+'" style="'+style+'">':''};

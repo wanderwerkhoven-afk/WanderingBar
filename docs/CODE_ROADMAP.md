@@ -576,3 +576,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## Mobiele actieknoppen in Mail Studio (2 december 2026)
 - Op kleine schermen staan Concept opslaan en HTML exporteren naast elkaar, met E-mail versturen over de volle breedte. Op zeer smalle schermen stapelen alle drie de knoppen. De knoplabels breken niet meer per letter af.
+
+
+## Teksten rond het factuurblok (2 december 2026)
+- In de wrap-up staan standaard de algemene aankondiging “Hieronder vinden jullie de factuurgegevens.” boven de factuurgegevens en de opgegeven afsluitende alinea eronder. Beide teksten zijn in het factuuronderdeel van de editor aanpasbaar. Oudere wrap-upconcepten krijgen de standaardtekst te zien wanneer deze velden nog ontbreken.

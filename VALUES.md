@@ -542,3 +542,4 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 - 2026-12-02 — Factuurstijl geïsoleerd tot de wrap-up renderer; generieke e-mailtemplates behouden hun opmaak.
 
 - 2026-12-02 — Mobiele actieknoppen in Mail Studio passen binnen de beschikbare breedte en houden leesbare labels; geen verandering aan bestaande opslag of gegevens.
+- 2026-12-02 — De wrap-upfactuur heeft een algemene, evenement-neutrale aankondiging erboven en de gevraagde afsluitende tekst eronder; oude concepten vallen terug op de standaardwaarden.

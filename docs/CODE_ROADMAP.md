@@ -565,3 +565,10 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 ## Wrap-up factuurgegevens (2 december 2026)
 - Het wrap-up template toont standaard de factuurgegevens als omlijnd paneel met gecentreerde goudkleurige kop, twee-koloms label/waarde-rijen, dunne scheidingslijn en contrasterende totaalregel. De zes voorbeeldwaarden zijn bewerkbaar via de bestaande rijen-editor.
 - Andere e-mailtemplates behouden hun bestaande gegevensblok.
+
+
+## Wrap-up factuurgegevens (2 december 2026)
+- Het wrap-up template toont standaard factuurgegevens als omlijnd paneel met gecentreerde goudkleurige kop, twee-koloms label/waarde-rijen, dunne scheidingslijn en contrasterende totaalregel. De zes voorbeeldwaarden zijn bewerkbaar via de bestaande rijen-editor.
+- Andere e-mailtemplates behouden hun bestaande gegevensblok.
+
+- De wrap-upfactuurweergave is geïsoleerd van de generieke template-renderer zodat TypeScript de bestaande templatepaden correct blijft typeren.

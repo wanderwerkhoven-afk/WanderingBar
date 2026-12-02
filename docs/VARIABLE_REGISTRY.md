@@ -582,3 +582,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - 2026-12-01 — De conceptenlijst kan op evenement worden gefilterd; concepten blijven in de bestaande lokale opslagstructuur staan.
 
 - 2026-12-02 — Wrap-upfactuurblok standaard zichtbaar met vooraf ingevulde voorbeeldrijen; stijl wordt in de HTML-renderer voor wrap-up gebruikt. De rijvelden blijven vrij bewerkbaar.
+
+- 2026-12-02 — Wrap-upfactuurblok standaard zichtbaar met vooraf ingevulde voorbeeldrijen; stijl wordt in de wrap-up HTML-renderer gebruikt. De rijvelden blijven vrij bewerkbaar.
+- 2026-12-02 — De conditionele wrap-upfactuurstijl staat nu in de wrap-up renderer; generieke templates behouden hun bestaande renderer. Geen functionele impact buiten het wrap-upfactuurblok.

@@ -1,5 +1,5 @@
 # Wandering BarBack — Values, opslag en data-contracten
-**Gecontroleerd tegen broncode main op 11 november 2026.** Leidende wijzigingskaart: [docs/VARIABLE_REGISTRY.md](docs/VARIABLE_REGISTRY.md). Actuele taken: [docs/CODE_ROADMAP.md](docs/CODE_ROADMAP.md).
+**Gecontroleerd tegen broncode main op 2 december 2026.** Leidende wijzigingskaart: [docs/VARIABLE_REGISTRY.md](docs/VARIABLE_REGISTRY.md). Actuele taken: [docs/CODE_ROADMAP.md](docs/CODE_ROADMAP.md).
 
 ## Ononderhandelbare principes
 1. **Geen stilzwijgend gegevensverlies.** Nooit bestaande lokale of Firestore-records verwijderen op basis van aannames over migratie of synchronisatie.
@@ -551,3 +551,8 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 - 2026-12-02 — De cocktailillustratie is aangepast met behoud van de oorspronkelijke tekening en iets meer lijndikte; de draaihoek (20°) en weergavebreedte (140 px) zijn behouden.
 
 - 2026-12-02 — De cocktailillustratie in de wrap-upmail is vergroot naar 180 px breed.
+
+
+## Offertemailtemplate (2 december 2026)
+- De offertemail gebruikt de bestaande Mail Studio-opslag en EmailJS-flow. Offertevelden staan in het bestaande conceptobject; er zijn geen nieuwe opslagkeys of Firestore-velden.
+- De standaard templatekeuze bevat voortaan Wrap up en Offerte; bestaande conceptrecords blijven behouden.

@@ -1,5 +1,5 @@
 # Wandering BarBack — Variable Registry / technische koppelingen
-**Gecontroleerd tegen broncode op main: 11 november 2026.** Dit is het leidende **waar-wijzigen-wat-raakt-wat** register. Alleen daadwerkelijk aangetroffen symbolen worden als bestaand beschreven. Zie [CODE_ROADMAP.md](CODE_ROADMAP.md) voor werkstatus en [../VALUES.md](../VALUES.md) voor opslagafspraken.
+**Gecontroleerd tegen broncode op main: 2 december 2026.** Dit is het leidende **waar-wijzigen-wat-raakt-wat** register. Alleen daadwerkelijk aangetroffen symbolen worden als bestaand beschreven. Zie [CODE_ROADMAP.md](CODE_ROADMAP.md) voor werkstatus en [../VALUES.md](../VALUES.md) voor opslagafspraken.
 
 ## 1. Snelle wijzigingswijzer
 | Ik wil wijzigen… | Begin hier | Controleer ook / afhankelijkheid |
@@ -591,3 +591,9 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - 2026-12-02 — Wrap-upafsluiter kiest tussen twee transparante PNG-varianten via `MailContent.closingVariant`; cocktailillustratie is een aparte transparante PNG die vooraf 20° is gedraaid en iets groter wordt weergegeven (180 px breed). De lijndikte is subtiel versterkt met behoud van de oorspronkelijke illustratie; conceptvoorkeur blijft in het bestaande concept opgeslagen.
 
 - 2026-12-02 — De weergegeven breedte van de cocktailillustratie is vergroot van 140 naar 180 px.
+
+
+## Offertemailtemplate (2 december 2026)
+- `src/mail/mailModel.ts` bevat `offerTemplate`, `renderOfferMail` en de offertevelden voor voorstel, prijsopbouw, geldigheid en PDF-link.
+- `src/MailStudio.tsx` vult `event_guests` uit `EventData.guests` en beheert de offertevelden per concept.
+- Offerteassets staan in `public/email-assets/offerte/`. Geen wijziging aan localStorage-keys of Firestore-contract.

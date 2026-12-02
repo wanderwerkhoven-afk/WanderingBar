@@ -651,3 +651,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ## Keuzelijst afsluitgroeten in mailtemplate (2 december 2026)
 - `src/mail/mailModel.ts` exporteert `ClosingVariant`, `closingOptions` en `closingLabel`. Mail Studio biedt zeven afsluiters voor offerte en wrap-up: ‘Tot de volgende proost!’, ‘Tot de volgende hit!’, ‘Tot de volgende ronde!’, ‘Tot snel aan de bar!’, ‘Op naar het volgende feestje!’, ‘Op nog veel meer mooie herinneringen!’ en ‘Op nog veel meer gezelligheid!’.
 - De bestaande proost- en hit-illustraties blijven behouden; de vijf nieuwe teksten worden als goudkleurige Georgia-afsluiter gerenderd. De keuze wordt op het bestaande `MailContent.closingVariant` in het concept opgeslagen. Geen nieuwe opslagkey of Firestore-veld.
+
+
+## Twee geïllustreerde afsluitgroeten toegevoegd (3 december 2026)
+- `public/email-assets/wrap-up/closing-contact.png` en `closing-next-time.png` zijn nieuwe transparante antiekgouden PNG-afsluiters. `MailImageAssets`, `wrapUpImages`, `ClosingVariant` en `closingOptions` bevatten de twee varianten ‘We houden contact!’ en ‘Graag tot de volgende keer!’.
+- Wrap-up- en offerte-rendering tonen voor deze twee keuzes de PNG; de overige niet-geïllustreerde nieuwe afsluiters blijven als gestileerde tekst werken. Oude concepten kunnen de assets via de bestaande fallback gebruiken. Geen nieuwe opslagkey of Firestore-veld.

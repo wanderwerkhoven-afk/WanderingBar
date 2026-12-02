@@ -647,3 +647,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 ## Meerdere afsluitgroeten voor mails (2 december 2026)
 - De offerte- en wrap-upeditor biedt zeven afsluiters. De bestaande geïllustreerde opties ‘Tot de volgende proost!’ en ‘Tot de volgende hit!’ blijven beschikbaar; vijf nieuwe groeten verschijnen als gestileerde tekst in de voorbeeldmail.
 - De keuze gebruikt het bestaande conceptveld `closingVariant`. Build en e-mailclientweergave zijn niet afzonderlijk gecontroleerd.
+
+
+## Afsluitgroeten als transparante PNG toegevoegd (3 december 2026)
+- Twee nieuwe antiekgouden afsluitafbeeldingen zijn toegevoegd: ‘We houden contact!’ en ‘Graag tot de volgende keer!’. Beide zijn beschikbaar als keuze in de offerte- en wrap-upmail en worden als beeld getoond.
+- De overige extra afsluiters blijven tekstueel gerenderd. Build, deployment en documentatiecontrole lopen via GitHub Actions; rendering in externe e-mailclients moet nog apart bekeken worden.

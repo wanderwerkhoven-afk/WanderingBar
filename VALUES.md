@@ -561,3 +561,7 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 
 ## Offerteblokken visuele opmaak (2 december 2026)
 - De offertemail gebruikt licht getinte kaarten met korte verticale scheidingslijnen naast iconen. De lijn loopt niet langer over de volledige hoogte van elke kaart. Dit is alleen e-mailpresentatie; opslag, conceptvelden en verzending veranderen niet.
+
+
+Mobiele opmaak offertemail (2 december 2026)
+- De offertekaarten geven op smalle schermen meer ruimte aan de tekstkolom. De label- en waardekolommen zijn 40/60 verdeeld en eurobedragen blijven bij elkaar.

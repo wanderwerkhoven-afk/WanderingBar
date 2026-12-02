@@ -587,3 +587,8 @@ Correctie voorstelkaart (2 december 2026)
 
 ## Offertemail illustraties (2 december 2026)
 - Het voorstelblok heeft geen omringende kaartachtergrond of -rand. De klinkende cocktailglazen zijn 136 px breed op brede schermen en 108 px mobiel; andere offerteblokillustraties zijn 88 px breed (70 px mobiel). Dit wijzigt alleen de HTML-presentatie, niet de opslag- of verzendcontracten.
+
+
+## Offertevoorstelkaart – correctie (2 december 2026)
+- ‘Jullie voorstel’ gebruikt tekst links en illustratie rechts, zonder kaartachtergrond of rand. De klinkende glazen zijn 176 px breed; de illustratiekolom krijgt 40% van de desktopblokbreedte. Op mobiel stapelen tekst en illustratie zoals in de bestaande mailopmaak.
+- Overige offerteblokillustraties zijn 88 px breed op desktop en 70 px mobiel. Alleen presentatie gewijzigd; gegevensopslag en EmailJS-verzending blijven ongewijzigd.

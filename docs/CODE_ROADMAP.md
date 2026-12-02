@@ -627,3 +627,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 ## Offertevoorstel opgemaakt als open blok (2 december 2026)
 - ‘Jullie voorstel’ heeft geen gekleurde container of rand. De klinkende cocktailglazen zijn verdubbeld naar 136 px op brede schermen en 108 px mobiel. De andere blokillustraties zijn vergroot naar 88 px breed (70 px mobiel).
 - De HTML-/e-mailclientweergave en build zijn na deze wijziging niet geverifieerd.
+
+
+## Correctie voorstelkaartindeling en schaal (2 december 2026)
+- De kaart ‘Jullie voorstel’ toont tekst links en de illustratie rechts, zonder containerachtergrond of -rand. De klinkende glazen zijn vergroot naar 176 px breed, met 40% van de desktopblokbreedte voor de illustratiekolom. Op mobiel blijft de bestaande stapeling actief.
+- Overige offerteblokillustraties zijn 88 px breed op desktop en 70 px mobiel. Build en weergave in e-mailclients zijn na deze wijziging niet geverifieerd.

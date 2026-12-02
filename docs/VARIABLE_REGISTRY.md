@@ -629,3 +629,9 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - `renderOfferMail` rendert ‘Jullie voorstel’ zonder achtergrondvlak, rand of afgeronde container. De klinkende cocktailglazen zijn 136 px breed op brede schermen en 108 px op mobiel (voorheen respectievelijk 68 px en 54 px).
 - De overige offerteblokillustraties zijn vergroot van 68/64 px naar 88 px op brede schermen; mobiele illustraties van deze blokken zijn 70 px.
 - Alleen HTML-presentatie aangepast; voorstel-/prijsvelden, conceptopslag en EmailJS-verzending zijn ongewijzigd. E-mailclientweergave niet gecontroleerd.
+
+
+## Correctie voorstelkaart: tekst links, grote illustratie rechts (2 december 2026)
+- `renderOfferMail` zet de tekstkolom links en de illustratiekolom rechts voor ‘Jullie voorstel’. Dit blok heeft geen achtergrondvlak, rand of omlijsting.
+- De afbeelding ‘klinkende cocktailglazen’ is 176 px breed in de HTML en krijgt op desktop 40% van de blokbreedte; daarmee is zij 2× de 88 px van de eerdere weergave. Op mobiel stapelt het blok volgens de bestaande layout, met de illustratie op 176 px waar de beschikbare breedte dit toelaat.
+- Andere offerteblokillustraties zijn 88 px breed op desktop en 70 px op mobiel. Alleen HTML-presentatie aangepast; opslag- en verzendcontracten zijn ongewijzigd. Build en e-mailclientweergave zijn niet gecontroleerd.

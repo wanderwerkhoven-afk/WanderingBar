@@ -619,3 +619,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - De rechts geplaatste illustratie van ‘Jullie voorstel’ wordt door de richting op de kaarttabel zelf weergegeven; de mobielweergave stapelt de illustratie bovenaan.
 
 - De illustratiekolom neemt op desktop een derde van de kaartbreedte in; de tekstkolom neemt twee derde in.
+
+
+## Voorstelkaart: illustratie links (2 december 2026)
+- `renderOfferMail` rendert de illustratie van ‘Jullie voorstel’ links en de voorsteltekst rechts, in dezelfde volgorde als de andere brede offertekaarten. Op mobiel blijft de bestaande stapeling behouden. Alleen de mailpresentatie verandert; gegevens- en opslagcontracten blijven gelijk.

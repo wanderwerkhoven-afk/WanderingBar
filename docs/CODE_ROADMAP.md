@@ -618,3 +618,7 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - De spiegeling van de kaart ‘Jullie voorstel’ wordt toegepast op de tabel, zodat de illustratie rechts en de tekst links staat op brede schermen. Op mobiel blijft de illustratie bovenaan.
 
 - Op desktop wordt de kaartruimte verdeeld in een derde voor illustratie en twee derde voor tekst; op mobiel blijven beide kolommen gestapeld.
+
+
+## Voorstelkaart omgewisseld (2 december 2026)
+- De kaart ‘Jullie voorstel’ toont op brede schermen de illustratie links en tekst rechts. Mobiele stapeling blijft behouden. Deze presentatiewijziging is niet afzonderlijk in e-mailclients geverifieerd.

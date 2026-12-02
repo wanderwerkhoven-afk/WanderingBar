@@ -601,3 +601,7 @@ Correctie voorstelkaart (2 december 2026)
 
 ## Prijsopbouw in offertemail (2 december 2026)
 - De prijsregels gebruiken een 50/50-verdeling voor omschrijving en bedrag om meer horizontale ruimte tussen beide te geven. Dit geldt alleen voor prijsregels; voorstelregels en opslag-/verzendcontracten veranderen niet.
+
+
+## Afsluitgroeten in Mail Studio (2 december 2026)
+- Wrap-up- en offerteconcepten bewaren de geselecteerde groet in het bestaande veld `closingVariant`. Twee bestaande afsluiters blijven als PNG beschikbaar; extra afsluiters worden als tekst in de mail gerenderd. Er zijn geen nieuwe opslagkeys of Firestore-velden.

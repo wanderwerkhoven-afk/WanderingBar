@@ -646,3 +646,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ## Meer ruimte tussen prijspost en bedrag (2 december 2026)
 - `renderOfferMail` ondersteunt een aparte labelkolombreedte in de offerteregels. Alleen `offerPriceRows` gebruikt nu 50/50 in plaats van 40/60, waardoor bedragen verder rechts beginnen; voorstelregels behouden 40/60.
 - Alleen HTML-presentatie aangepast; opslag- en verzendcontracten zijn ongewijzigd. E-mailclientweergave niet gecontroleerd.
+
+
+## Keuzelijst afsluitgroeten in mailtemplate (2 december 2026)
+- `src/mail/mailModel.ts` exporteert `ClosingVariant`, `closingOptions` en `closingLabel`. Mail Studio biedt zeven afsluiters voor offerte en wrap-up: ‘Tot de volgende proost!’, ‘Tot de volgende hit!’, ‘Tot de volgende ronde!’, ‘Tot snel aan de bar!’, ‘Op naar het volgende feestje!’, ‘Op nog veel meer mooie herinneringen!’ en ‘Op nog veel meer gezelligheid!’.
+- De bestaande proost- en hit-illustraties blijven behouden; de vijf nieuwe teksten worden als goudkleurige Georgia-afsluiter gerenderd. De keuze wordt op het bestaande `MailContent.closingVariant` in het concept opgeslagen. Geen nieuwe opslagkey of Firestore-veld.

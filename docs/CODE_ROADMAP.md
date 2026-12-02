@@ -642,3 +642,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 
 ## Prijsopbouwkolommen aangepast (2 december 2026)
 - In de offertemail begint de bedragkolom verder rechts door de omschrijvingskolom in ‘Prijsopbouw’ van 40% naar 50% te verbreden. De kolommen in ‘Jullie voorstel’ zijn ongewijzigd. E-mailclientweergave is niet geverifieerd.
+
+
+## Meerdere afsluitgroeten voor mails (2 december 2026)
+- De offerte- en wrap-upeditor biedt zeven afsluiters. De bestaande geïllustreerde opties ‘Tot de volgende proost!’ en ‘Tot de volgende hit!’ blijven beschikbaar; vijf nieuwe groeten verschijnen als gestileerde tekst in de voorbeeldmail.
+- De keuze gebruikt het bestaande conceptveld `closingVariant`. Build en e-mailclientweergave zijn niet afzonderlijk gecontroleerd.

@@ -617,3 +617,5 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Correctie volgorde voorstelkaart (2 december 2026)
 - De rechts geplaatste illustratie van ‘Jullie voorstel’ wordt door de richting op de kaarttabel zelf weergegeven; de mobielweergave stapelt de illustratie bovenaan.
+
+- De illustratiekolom neemt op desktop een derde van de kaartbreedte in; de tekstkolom neemt twee derde in.

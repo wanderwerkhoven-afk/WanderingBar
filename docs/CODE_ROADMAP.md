@@ -595,4 +595,4 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 ## Offertemailtemplate toegevoegd (2 december 2026)
 - Vijf aangeleverde PNG's staan onder `public/email-assets/offerte/` met beschrijvende namen.
 - Mail Studio biedt naast Wrap up de template Offerte. De lichte HTML-mail is opgebouwd uit afzonderlijke eventgegevens-, voorstel-, prijs-, CTA- en contactblokken; illustraties staan naast hun eigen tekstblok.
-- Bewerkbaar: event/contactvariabelen, voorstelregels, prijsregels, PDF-link, geldigheid en afsluiter. Conceptopslag blijft ongewijzigd. Build en e-mailclientweergave zijn niet geverifieerd.
+- Bewerkbaar: event/contactvariabelen, voorstelregels, prijsregels, PDF-link, geldigheid en afsluiter. Conceptopslag blijft ongewijzigd. Productiebuild geslaagd op 2 december 2026; weergave in verschillende e-mailclients is niet geverifieerd.

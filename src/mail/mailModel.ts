@@ -1,6 +1,6 @@
 export type MailLink={label:string;url:string};
 export type MailRow={label:string;value:string};
-export type MailImageAssets={emblem:string;wordmark:string;headline:string;orangeSlice:string;giftHeading:string;giftMicIcon:string;giftNotesIcon:string;closingHit:string;closingProost:string;closingCocktail:string;offerTitle:string;offerCocktailClink:string;offerMailIcon:string;offerCalendarIcon:string;offerCalculatorIcon:string};
+export type MailImageAssets={emblem:string;wordmark:string;headline:string;orangeSlice:string;giftHeading:string;giftMicIcon:string;giftNotesIcon:string;closingHit:string;closingProost:string;closingCocktail:string;offerTitle?:string;offerCocktailClink?:string;offerMailIcon?:string;offerCalendarIcon?:string;offerCalculatorIcon?:string};
 export type MailContent={subject:string;eyebrow:string;headline:string;subtitle:string;greeting:string;body:string;closing:string;closingVariant?:'hit'|'proost';accent:string;giftTitle:string;giftText:string;giftDeadline:string;giftDisclaimer:string;invoiceIntro:string;invoiceOutro:string;links:MailLink[];showGift:boolean;showDetails:boolean;details:MailRow[];offerProposalRows?:MailRow[];offerPriceRows?:MailRow[];offerValidUntil?:string;offerFollowup?:string;offerCtaLabel?:string;offerCtaUrl?:string;layout?:'standard'|'wrap-up'|'offerte';images?:Partial<MailImageAssets>};
 export type MailTemplate={id:string;name:string;content:MailContent};
 export type MailDraft={id:string;templateId:string;eventId:string;to:string;cc:string;bcc:string;content:MailContent;updatedAt:string};
@@ -51,7 +51,7 @@ return intro+panel+outro;
 
 function renderWrapUpMail(c:MailContent,b:MailBrand,vars:Record<string,string>):string{
 const e=(s:string)=>escapeHtml(interpolate(s,vars));
-const img=(key:keyof MailImageAssets,alt:string,style:string)=>{const src=safeLink(c.images?.[key]||wrapUpImages[key]);return src?'<img src="'+escapeHtml(src)+'" alt="'+escapeHtml(alt)+'" style="'+style+'">':''};
+const img=(key:keyof MailImageAssets,alt:string,style:string)=>{const src=safeLink(c.images?.[key]||wrapUpImages[key]||'');return src?'<img src="'+escapeHtml(src)+'" alt="'+escapeHtml(alt)+'" style="'+style+'">':''};
 const emblem=img('emblem','Wandering Bar embleem','display:block;width:58px;height:auto');
 const wordmark=img('wordmark','Wandering Bar','display:block;width:100%;max-width:190px;height:32px;object-fit:cover;object-position:center center;margin:0 auto');
 const heading=img('headline','THAT’S A WRAP!','display:block;width:100%;max-width:520px;height:auto;margin:0 auto');

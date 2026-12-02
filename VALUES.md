@@ -556,3 +556,4 @@ Added an event location/date pill below the Pubquiz arrangement label, positione
 ## Offertemailtemplate (2 december 2026)
 - De offertemail gebruikt de bestaande Mail Studio-opslag en EmailJS-flow. Offertevelden staan in het bestaande conceptobject; er zijn geen nieuwe opslagkeys of Firestore-velden.
 - De standaard templatekeuze bevat voortaan Wrap up en Offerte; bestaande conceptrecords blijven behouden.
+- De productiebuild van de Offerte-template is geslaagd op 2 december 2026. De e-mailclientweergave is niet geverifieerd; er zijn geen nieuwe opslagkeys of Firestore-velden.

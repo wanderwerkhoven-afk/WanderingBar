@@ -597,3 +597,4 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - `src/mail/mailModel.ts` bevat `offerTemplate`, `renderOfferMail` en de offertevelden voor voorstel, prijsopbouw, geldigheid en PDF-link.
 - `src/MailStudio.tsx` vult `event_guests` uit `EventData.guests` en beheert de offertevelden per concept.
 - Offerteassets staan in `public/email-assets/offerte/`. Geen wijziging aan localStorage-keys of Firestore-contract.
+- `npm run build` is geslaagd na het optioneel maken van alleen de offerte-afbeeldingsvelden; de bestaande Wrap up-assets blijven verplicht. E-mailclientweergave is nog niet nagekeken.

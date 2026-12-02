@@ -602,3 +602,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Offerteblokken: subtiel vlak en korte scheidingslijn (2 december 2026)
 - `renderOfferMail` geeft de informatiekaarten een zachte crèmevulling (`#fff6e8`) met een fijne goudbeige rand. De verticale scheidingslijn zit alleen in de iconencel met boven- en onderruimte, niet langs de volledige kaart.
+
+## Mobiele offertemailkolommen (2 december 2026)
+- In offertemailkaarten is de iconenkolom versmald tot 20%, zodat de tekst meer ruimte krijgt. Rijen verdelen de resterende ruimte in 40% label en 60% waarde; waarden met een euroteken blijven op één regel.

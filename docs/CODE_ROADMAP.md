@@ -600,3 +600,7 @@ Added a compact location/date capsule beneath the Pubquiz arrangement label, wit
 
 ## Offertekaarten afgestemd op mockup (2 december 2026)
 - De kaartachtergrond is subtiel getint ten opzichte van de hoofdpagina. De icoonkolom krijgt een ingekorte verticale scheidingslijn met ruimte boven en onder; de tekstkolom blijft verticaal gecentreerd. Dezelfde opmaak geldt voor evenementgegevens, voorstel, prijsopbouw en contact.
+
+
+Offerte mobiele leesbaarheid (2 december 2026)
+- De offertemail gebruikt een smallere icoonkolom (20%) en een 40/60-verdeling voor labels en waarden. Geldbedragen worden niet afgebroken tussen het euroteken en het bedrag.

@@ -26,8 +26,8 @@ giftMicIcon:wrapUpImageBase+'gift-microphone-icon.png',
 giftNotesIcon:wrapUpImageBase+'gift-notepad-icon.png',
 closingHit:wrapUpImageBase+'closing-hit.png',
 closingProost:wrapUpImageBase+'closing-proost.png',
-closingContact:wrapUpImageBase+'closing-contact.png',
-closingNextTime:wrapUpImageBase+'closing-next-time.png',
+closingContact:'https://raw.githubusercontent.com/wanderwerkhoven-afk/WanderingBar/main/37A3F7F6-6129-4247-AC38-3ECB2678F60A.png',
+closingNextTime:'https://raw.githubusercontent.com/wanderwerkhoven-afk/WanderingBar/main/D31F20C5-5075-4566-B64F-F69145FD24B3.png',
 closingCocktail:wrapUpImageBase+'closing-cocktail.png'
 };
 const wrapUpTemplate=template('wrap','Wrap up','That’s a wrap! | Pubquizarrangement','THAT’S A WRAP!','Bedankt voor het vertrouwen en de gezellige samenwerking. We hopen dat jullie hebben genoten van het pubquizarrangement.',{eyebrow:'PUBQUIZARRANGEMENT',subtitle:'26 NOVEMBER 2026',greeting:'Hoi {{contact_firstname}},',closing:'Tot de volgende proost!',closingVariant:'proost',accent:'#a87816',layout:'wrap-up',images:wrapUpImages,giftText:'Omdat de beste hits altijd een encore verdienen, krijgen jullie de quizpresentatie én het antwoordenblad van ons cadeau. Zo kunnen jullie de quiz later nog eens uit de kast halen en zelf de quizmaster uithangen.',giftDeadline:'Beschikbaar t/m 30 januari 2027',giftDisclaimer:'Maak uiterlijk op deze datum van beide bestanden een eigen kopie in jullie Canva-account. Daarna werken de links niet meer. Jullie opgeslagen kopieën kunnen jullie gewoon blijven gebruiken.',links:[{label:'Open de quizpresentatie in Canva',url:''},{label:'Open het antwoordenblad in Canva',url:''}],showGift:true,showDetails:true,details:[{label:'Factuurnummer',value:'2026-003'},{label:'Kostenplaats',value:'230104'},{label:'Op naam van',value:'Rhea Schimmel'},{label:'Contactpersoon',value:'Aaron Bakker'},{label:'Vervaldatum',value:'12-12-2026'},{label:'Totaal incl. btw',value:'€ 338,80'}]});

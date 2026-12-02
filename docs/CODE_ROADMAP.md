@@ -652,3 +652,7 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 ## Afsluitgroeten als transparante PNG toegevoegd (3 december 2026)
 - Twee nieuwe antiekgouden afsluitafbeeldingen zijn toegevoegd: ‘We houden contact!’ en ‘Graag tot de volgende keer!’. Beide zijn beschikbaar als keuze in de offerte- en wrap-upmail en worden als beeld getoond.
 - De overige extra afsluiters blijven tekstueel gerenderd. Build, deployment en documentatiecontrole lopen via GitHub Actions; rendering in externe e-mailclients moet nog apart bekeken worden.
+
+
+## Bestaande afsluitafbeeldingen gekoppeld (3 december 2026)
+- De afsluitformulieren en mailweergave verwijzen naar de bestaande repo-assets met codes `37A3F7F6` en `D31F20C5`; beide zijn geïntegreerd als beeldopties.

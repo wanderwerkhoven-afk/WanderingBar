@@ -656,3 +656,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 ## Twee geïllustreerde afsluitgroeten toegevoegd (3 december 2026)
 - `public/email-assets/wrap-up/closing-contact.png` en `closing-next-time.png` zijn nieuwe transparante antiekgouden PNG-afsluiters. `MailImageAssets`, `wrapUpImages`, `ClosingVariant` en `closingOptions` bevatten de twee varianten ‘We houden contact!’ en ‘Graag tot de volgende keer!’.
 - Wrap-up- en offerte-rendering tonen voor deze twee keuzes de PNG; de overige niet-geïllustreerde nieuwe afsluiters blijven als gestileerde tekst werken. Oude concepten kunnen de assets via de bestaande fallback gebruiken. Geen nieuwe opslagkey of Firestore-veld.
+
+
+## Bestaande afsluitafbeeldingen gekoppeld (3 december 2026)
+- De twee afsluitopties gebruiken nu de bestaande repo-assets `37A3F7F6-6129-4247-AC38-3ECB2678F60A.png` (‘We houden contact!’) en `D31F20C5-5075-4566-B64F-F69145FD24B3.png` (‘Graag tot de volgende keer!’).

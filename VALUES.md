@@ -609,3 +609,7 @@ Correctie voorstelkaart (2 december 2026)
 
 ## Geïllustreerde mailafsluitingen (3 december 2026)
 - ‘We houden contact!’ en ‘Graag tot de volgende keer!’ gebruiken transparante antiekgouden PNG-assets in offerte- en wrap-upmails. De keuze blijft opgeslagen in het bestaande `closingVariant`-veld; er zijn geen nieuwe opslagkeys of Firestore-velden.
+
+
+## Bestaande afsluitafbeeldingen gekoppeld (3 december 2026)
+- De afsluitopties ‘We houden contact!’ en ‘Graag tot de volgende keer!’ verwijzen naar de bijbehorende bestaande PNG-assets in de repo.

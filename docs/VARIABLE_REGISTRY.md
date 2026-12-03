@@ -100,6 +100,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - 2026-12-01 — EmailJS-template-ID bijgewerkt naar `template_qigfafu` in `src/mail/emailjs.ts`; service-ID en publieke key blijven gelijk.
 - 2026-11-11 — Repositorybrede documentatieplicht toegevoegd in `AGENTS.md`; automatische bestandscontrole in `.github/workflows/documentation-contract.yml`. De check vereist bij code-/configuratiewijzigingen updates aan dit register, `CODE_ROADMAP.md` en `VALUES.md`. Geen wijziging aan runtime-variabelen of datarelaties.
 - 2026-12-01 — CI-herstel in Mail Studio: de verzendstatus-JSX is afgesloten en de actieknop heet nu “E-mail versturen”. De eerste herstelcommit miste dit document in de diff; deze update brengt de code en documentatie weer samen.
+- 2026-12-03 — Evenement- en offertemailvariabelen gecentraliseerd; geldigheid standaard 14 dagen, zichtbare tokenlijst uit variabelendefinities en verzenden controleert ontbrekende evenementvelden. `src/mail/mailModel.ts`, `src/MailStudio.tsx`. Geen wijziging aan data- of opslagcontracten.
 
 ## Firestore v3 — nieuwe codekoppelingen (nog niet live)
 - `src/cloud/firestoreV3.ts`: `WORKSPACE_COLLECTION='WanderingBar'`, `WORKSPACE_DOCUMENT='main'`, `WORKSPACE_ROOT`; `CATALOG_CATEGORIES`, `INVENTORY_CATEGORIES`, `v3Paths.workspace/catalogProduct/inventoryItem/event/eventItem/deletedEvent/customer/setting`; `newRecordId(prefix)` genereert naam-onafhankelijke UUID's. **Geen runtime-consumenten**: de bestaande synchronisatie blijft legacy.
@@ -660,3 +661,10 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Bestaande afsluitafbeeldingen gekoppeld (3 december 2026)
 - De twee afsluitopties gebruiken nu de bestaande repo-assets `37A3F7F6-6129-4247-AC38-3ECB2678F60A.png` (‘We houden contact!’) en `D31F20C5-5075-4566-B64F-F69145FD24B3.png` (‘Graag tot de volgende keer!’).
+
+
+## Offertevariabelen voor evenementmails (3 december 2026)
+- `src/mail/mailModel.ts` is de bron voor `mailVariableDefinitions`, `buildMailVariables(event, content)`, `defaultOfferValidityDate`, `formatMailDate` en `findUnresolvedMailVariables`. De gekozen `EventData` levert `event_name`, `event_date`, `event_location`, `event_guests`, `contact_firstname` en `contact_name`; datums worden als Nederlandse leesbare datums weergegeven.
+- Offertegeldigheid wordt bij het aanmaken van een nieuw offertemailconcept standaard op 14 dagen na de aanmaakdatum gezet en is bewerkbaar als datumveld. `offer_valid_until` is het zichtbare token; `valid_until` blijft als alias ondersteund voor bestaande mailinhoud.
+- De tokenchips in `src/MailStudio.tsx` worden uit `mailVariableDefinitions` opgebouwd. Voor verzenden wordt de gekozen evenementkoppeling voor offertes vereist en worden resterende dubbele-accoladevelden geblokkeerd met een foutmelding.
+- De offertemail is nog niet gekoppeld aan een opgeslagen catering-, workshop- of aangepaste offerte uit het evenement. De voorstel- en prijsregels blijven handmatige mailvelden totdat die koppeling als vervolgstap wordt gebouwd. Geen wijzigingen aan `EventData`, Firebase, Firestore of de conceptopslagstructuur.

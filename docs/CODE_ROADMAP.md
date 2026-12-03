@@ -669,3 +669,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - De offertepreview in EventDetail biedt ‘Offerte-mail opstellen’ voor catering, workshop en maatwerk. Het nieuwe concept neemt de bewaarde voorstelregels, prijsregels, btw-samenvatting, geldigheid en offertenummer over en koppelt de draft terug aan evenement en offerte.
 - Contact e-mail is optioneel toegevoegd aan eventdetails; een bestaand e-mailadres vult het concept vooraf in. De gebruiker beoordeelt en verstuurt de mail handmatig vanuit de editor.
 - EmailJS verstuurt nog geen PDF-bijlage; er is ook geen gepubliceerde offerte-URL. De mail toont daarom de offertegegevens direct en verbergt de CTA zolang er geen veilige URL is.
+
+
+## Laatst opgeslagen offerte automatisch koppelen in Mail Studio (3 december 2026)
+- De evenementkeuze in een offertemail vult de laatst opgeslagen offerte uit het geselecteerde event in, inclusief bedragen en btw. Het concept toont ook het gekoppelde offertenummer.
+- Als voor het event geen offerte is opgeslagen, meldt de editor dat expliciet.

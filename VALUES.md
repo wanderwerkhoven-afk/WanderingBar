@@ -620,3 +620,7 @@ Correctie voorstelkaart (2 december 2026)
 - De opgeslagen catering-, workshop- en maatwerkofferte is nu de bron voor het nieuwe offertemailconcept; voorstel, prijzen, btw, geldig-tot, offertenummer en klantnaam worden overgenomen.
 - Vanuit de offertepreview opent de editor met eventuele contactpersoon en e-mailadres vooraf ingevuld. De gebruiker kan het concept aanpassen, opslaan en daarna zelf verzenden.
 - Bestaande evenementen blijven compatibel: het contact e-mailadres is optioneel. De mail bevat de offertegegevens zelf; een PDF-bijlage of gepubliceerde offerte-URL wordt niet ondersteund door de huidige verzending.
+
+
+## Dynamische offertemail op evenementselectie (3 december 2026)
+- Het kiezen van een evenement in de offertemail koppelt voortaan automatisch de laatst opgeslagen catering-, workshop- of maatwerkofferte van dat event en neemt bedragen, voorstelregels en btw over.

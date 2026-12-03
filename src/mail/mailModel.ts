@@ -7,9 +7,10 @@ export type ClosingVariant='hit'|'proost'|'contact'|'next-time'|'ronde'|'bar'|'f
 export const closingOptions:{value:ClosingVariant;label:string}[]=[{value:'proost',label:'Tot de volgende proost!'},{value:'hit',label:'Tot de volgende hit!'},{value:'contact',label:'We houden contact!'},{value:'next-time',label:'Graag tot de volgende keer!'},{value:'ronde',label:'Tot de volgende ronde!'},{value:'bar',label:'Tot snel aan de bar!'},{value:'feest',label:'Op naar het volgende feestje!'},{value:'herinneringen',label:'Op nog veel meer mooie herinneringen!'},{value:'gezelligheid',label:'Op nog veel meer gezelligheid!'}];
 const closingLabel=(variant?:ClosingVariant)=>closingOptions.find(option=>option.value===variant)?.label||closingOptions[0].label;
 const closingImageKey:Partial<Record<ClosingVariant,keyof MailImageAssets>>={hit:'closingHit',proost:'closingProost',contact:'closingContact','next-time':'closingNextTime'};
-export type MailContent={subject:string;eyebrow:string;headline:string;subtitle:string;greeting:string;body:string;closing:string;closingVariant?:ClosingVariant;accent:string;giftTitle:string;giftText:string;giftDeadline:string;giftDisclaimer:string;invoiceIntro:string;invoiceOutro:string;links:MailLink[];showGift:boolean;showDetails:boolean;details:MailRow[];offerProposalRows?:MailRow[];offerPriceRows?:MailRow[];offerValidUntil?:string;offerFollowup?:string;offerCtaLabel?:string;offerCtaUrl?:string;layout?:'standard'|'wrap-up'|'offerte';images?:Partial<MailImageAssets>};
+export type MailOfferContext={eventId:string;kind:'catering'|'workshop'|'custom';quoteId:string;client:string;validUntil:string;proposalRows:MailRow[];priceRows:MailRow[];contactName?:string;recipientEmail?:string};
+export type MailContent={subject:string;eyebrow:string;headline:string;subtitle:string;greeting:string;body:string;closing:string;closingVariant?:ClosingVariant;accent:string;giftTitle:string;giftText:string;giftDeadline:string;giftDisclaimer:string;invoiceIntro:string;invoiceOutro:string;links:MailLink[];showGift:boolean;showDetails:boolean;details:MailRow[];offerProposalRows?:MailRow[];offerPriceRows?:MailRow[];offerValidUntil?:string;offerNumber?:string;offerClient?:string;offerFollowup?:string;offerCtaLabel?:string;offerCtaUrl?:string;layout?:'standard'|'wrap-up'|'offerte';images?:Partial<MailImageAssets>};
 export type MailTemplate={id:string;name:string;content:MailContent};
-export type MailDraft={id:string;templateId:string;eventId:string;to:string;cc:string;bcc:string;content:MailContent;updatedAt:string};
+export type MailDraft={id:string;templateId:string;eventId:string;to:string;cc:string;bcc:string;content:MailContent;updatedAt:string;offerRef?:{kind:MailOfferContext['kind'];quoteId:string}};
 export type MailBrand={name:string;person:string;phone:string;email:string;slogan:string;primary:string};
 export const defaultBrand:MailBrand={name:'Wandering Bar',person:'Wander Werkhoven',phone:'06-10332492',email:'info@wanderinbar.nl',slogan:'~ Events that wander, memories that stay ~',primary:'#4b2c1d'};
 
@@ -20,9 +21,11 @@ export const mailVariableDefinitions=[
 {key:'event_guests',label:'Aantal gasten'},
 {key:'contact_firstname',label:'Voornaam contactpersoon'},
 {key:'contact_name',label:'Naam contactpersoon'},
-{key:'offer_valid_until',label:'Offerte geldig t/m'}
+{key:'offer_valid_until',label:'Offerte geldig t/m'},
+{key:'offer_number',label:'Offertenummer'},
+{key:'offer_client',label:'Opdrachtgever offerte'}
 ] as const;
-export const sampleMailVariables:Record<string,string>={event_name:'Bedrijfsevent',event_date:'12 december 2026',event_location:'Amsterdam',event_guests:'80',contact_firstname:'Rhea',contact_name:'Rhea Schimmel',offer_valid_until:'17 december 2026',valid_until:'17 december 2026'};
+export const sampleMailVariables:Record<string,string>={event_name:'Bedrijfsevent',event_date:'12 december 2026',event_location:'Amsterdam',event_guests:'80',contact_firstname:'Rhea',contact_name:'Rhea Schimmel',offer_valid_until:'17 december 2026',valid_until:'17 december 2026',offer_number:'WB-OFF-20261203-123456',offer_client:'Rhea Schimmel'};
 export function formatMailDate(value:string):string{
 const match=value.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
 if(!match)return value;
@@ -35,12 +38,26 @@ const date=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 date.setDate(date.getDate()+14);
 return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
 }
-export function buildMailVariables(event?:EventData|null,content?:Pick<MailContent,'offerValidUntil'>|null):Record<string,string>{
+export function buildMailVariables(event?:EventData|null,content?:Pick<MailContent,'offerValidUntil'|'offerNumber'|'offerClient'>|null):Record<string,string>{
 const contact=(event?.contact||'').trim();
 const enteredValidity=(content?.offerValidUntil||'').trim();
 const validUntil=enteredValidity&&!/^\{\{(?:offer_)?valid_until\}\}$/.test(enteredValidity)?enteredValidity:defaultOfferValidityDate();
 const offerValidity=formatMailDate(validUntil);
-return {event_name:event?.title||'',event_date:formatMailDate(event?.date||''),event_location:event?.city||'',event_guests:event?String(event.guests):'',contact_firstname:contact.split(/\s+/)[0]||'',contact_name:contact,offer_valid_until:offerValidity,valid_until:offerValidity};
+return {event_name:event?.title||'',event_date:formatMailDate(event?.date||''),event_location:event?.city||'',event_guests:event?String(event.guests):'',contact_firstname:contact.split(/\s+/)[0]||'',contact_name:contact,offer_valid_until:offerValidity,valid_until:offerValidity,offer_number:content?.offerNumber||'',offer_client:content?.offerClient||''};
+}
+export function createOfferMailDraft(offer:MailOfferContext):MailDraft{
+const template=defaultTemplates.find(item=>item.id==='offerte')||defaultTemplates[0];
+const content=structuredClone(template.content);
+content.subject='Jullie offerte voor {{event_name}}';
+content.greeting=offer.contactName?.trim()?'Hoi {{contact_firstname}},':'Beste,';
+content.body='Wat leuk dat jullie aan Wandering Bar denken. Hieronder vinden jullie ons voorstel voor {{event_name}}.\n\nOffertenummer: {{offer_number}}\nOpdrachtgever: {{offer_client}}';
+content.offerValidUntil=offer.validUntil;
+content.offerNumber=offer.quoteId;
+content.offerClient=offer.client;
+content.offerProposalRows=[...offer.proposalRows];
+content.offerPriceRows=[...offer.priceRows];
+content.offerCtaUrl='';
+return {id:'draft-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),templateId:template.id,eventId:offer.eventId,to:offer.recipientEmail||'',cc:'',bcc:'',content,updatedAt:new Date().toISOString(),offerRef:{kind:offer.kind,quoteId:offer.quoteId}};
 }
 export function findUnresolvedMailVariables(value:string):string[]{
 const matches=value.match(/\{\{[^{}]+\}\}/g)||[];return Array.from(new Set(matches.map(token=>token.slice(2,-2).trim())));
@@ -131,7 +148,7 @@ const block=(icon:string,title:string,content:string,iconRight=false,plain=false
 const copy=(c.body||'').split(/\n\s*\n/).map(x=>'<p style="margin:0 0 12px;font:15px/1.55 Arial,sans-serif;color:#321b13">'+e(x).replace(/\n/g,'<br>')+'</p>').join('');
 const eventRows=rows([{label:'Event',value:vars.event_name||'{{event_name}}'},{label:'Datum',value:vars.event_date||'{{event_date}}'},{label:'Locatie',value:vars.event_location||'{{event_location}}'},{label:'Aantal gasten',value:vars.event_guests||'{{event_guests}}'}]);
 const href=safeLink(interpolate(c.offerCtaUrl||'',vars)), label=e(c.offerCtaLabel||'Bekijk jullie offerte');
-const cta=href?'<a href="'+escapeHtml(href)+'" style="display:inline-block;background:#4b2c1d;color:#fffaf2;text-decoration:none;padding:13px 28px;border-radius:28px;font:bold 16px Arial,sans-serif">'+label+' →</a>':'<span style="display:inline-block;background:#4b2c1d;color:#fffaf2;padding:13px 28px;border-radius:28px;font:bold 16px Arial,sans-serif">'+label+' →</span>';
+const cta=href?'<a href="'+escapeHtml(href)+'" style="display:inline-block;background:#4b2c1d;color:#fffaf2;text-decoration:none;padding:13px 28px;border-radius:28px;font:bold 16px Arial,sans-serif">'+label+' →</a>':'';
 const validitySource=c.offerValidUntil&&!/^\{\{(?:offer_)?valid_until\}\}$/.test(c.offerValidUntil.trim())?c.offerValidUntil:'{{offer_valid_until}}';const validityText=formatMailDate(interpolate(validitySource,vars));const valid=validityText?'<p style="margin:12px 0 0;font:13px Arial,sans-serif;color:#60402c">Deze offerte is geldig t/m <strong>'+escapeHtml(validityText)+'</strong>.</p>':'';
 const endingKey=closingImageKey[c.closingVariant||'proost'];
 const ending=endingKey?img(endingKey,closingLabel(c.closingVariant),420):'<p style="display:block;max-width:420px;margin:0 0 8px;color:#94690f;font:700 25px/1.15 Georgia,serif">'+e(closingLabel(c.closingVariant))+'</p>';

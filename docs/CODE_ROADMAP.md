@@ -661,5 +661,11 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 ## Offertevariabelen voor evenementmails voorbereid (3 december 2026)
 - Evenementvelden in de offertemail komen via één resolver uit het geselecteerde evenement; datumwaarden worden leesbaar geformatteerd.
 - De offertetermijn krijgt standaard 14 dagen en kan in de editor met een datumkiezer worden aangepast. Onopgeloste templatevelden en offertes zonder gekozen evenement worden bij verzenden tegengehouden.
-- De offertevelden zijn nog niet automatisch gevuld vanuit de opgeslagen catering-, workshop- of aangepaste offerte van het evenement. De vervolgstap is de mail aan de geselecteerde evenementofferte koppelen en prijs-/voorstelregels uit die offerte overnemen.
+- De opgeslagen catering-, workshop- en maatwerkofferte kan vanuit EventDetail een nieuw offertemailconcept starten; de bewaarde voorstel- en prijsregels, btw-samenvatting, vervaldatum en offerte-identiteit worden meegegeven. De ontvanger kan het concept aanpassen, opslaan en daarna zelf verzenden.
 - Geen build-, browser- of EmailJS-liveverificatie uitgevoerd voor deze wijziging.
+
+
+## Offertemail gestart vanuit opgeslagen evenementofferte (3 december 2026)
+- De offertepreview in EventDetail biedt ‘Offerte-mail opstellen’ voor catering, workshop en maatwerk. Het nieuwe concept neemt de bewaarde voorstelregels, prijsregels, btw-samenvatting, geldigheid en offertenummer over en koppelt de draft terug aan evenement en offerte.
+- Contact e-mail is optioneel toegevoegd aan eventdetails; een bestaand e-mailadres vult het concept vooraf in. De gebruiker beoordeelt en verstuurt de mail handmatig vanuit de editor.
+- EmailJS verstuurt nog geen PDF-bijlage; er is ook geen gepubliceerde offerte-URL. De mail toont daarom de offertegegevens direct en verbergt de CTA zolang er geen veilige URL is.

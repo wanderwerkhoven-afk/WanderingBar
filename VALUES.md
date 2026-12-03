@@ -614,3 +614,9 @@ Correctie voorstelkaart (2 december 2026)
 
 ## Bestaande afsluitafbeeldingen gekoppeld (3 december 2026)
 - De afsluitopties ‘We houden contact!’ en ‘Graag tot de volgende keer!’ verwijzen naar de bijbehorende bestaande PNG-assets in de repo.
+
+
+## Offertemail gekoppeld aan evenementofferte (3 december 2026)
+- De opgeslagen catering-, workshop- en maatwerkofferte is nu de bron voor het nieuwe offertemailconcept; voorstel, prijzen, btw, geldig-tot, offertenummer en klantnaam worden overgenomen.
+- Vanuit de offertepreview opent de editor met eventuele contactpersoon en e-mailadres vooraf ingevuld. De gebruiker kan het concept aanpassen, opslaan en daarna zelf verzenden.
+- Bestaande evenementen blijven compatibel: het contact e-mailadres is optioneel. De mail bevat de offertegegevens zelf; een PDF-bijlage of gepubliceerde offerte-URL wordt niet ondersteund door de huidige verzending.

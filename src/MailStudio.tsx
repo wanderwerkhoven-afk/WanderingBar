@@ -1,14 +1,14 @@
 import {useState,useEffect} from 'react';
 import {auth} from './firebase';
 import type {EventData} from './types/event';
-import {defaultBrand,defaultTemplates,migrateDefaultTemplates,newDraft,renderMail,interpolate,accents,defaultInvoiceIntro,defaultInvoiceOutro,closingOptions,buildMailVariables,defaultOfferValidityDate,findUnresolvedMailVariables,mailVariableDefinitions,sampleMailVariables,type MailBrand,type MailContent,type MailDraft,type MailTemplate} from './mail/mailModel';
+import {defaultBrand,defaultTemplates,migrateDefaultTemplates,newDraft,renderMail,interpolate,accents,defaultInvoiceIntro,defaultInvoiceOutro,closingOptions,buildMailVariables,defaultOfferValidityDate,createOfferMailDraft,findUnresolvedMailVariables,mailVariableDefinitions,sampleMailVariables,type MailBrand,type MailContent,type MailDraft,type MailTemplate,type MailOfferContext} from './mail/mailModel';
 import {sendEmailJsMail} from './mail/emailjs';
 import './MailStudio.css';
 type Workspace={drafts:MailDraft[];templates:MailTemplate[];brand:MailBrand};
 const initial=():Workspace=>({drafts:[],templates:structuredClone(defaultTemplates),brand:{...defaultBrand}});
 const storageKey=()=> 'wandering-barback-mail-studio-v1:'+auth.currentUser?.uid;
 function readWorkspace():Workspace{try{const raw=localStorage.getItem(storageKey());if(raw){const w=JSON.parse(raw);if(Array.isArray(w.drafts)&&Array.isArray(w.templates)&&w.brand){const next={...w,templates:migrateDefaultTemplates(w.templates)};if(JSON.stringify(next.templates)!==JSON.stringify(w.templates)){try{localStorage.setItem(storageKey(),JSON.stringify(next))}catch{/* preserve the readable workspace if cleanup cannot be written */}}return next}}}catch{/* keep original storage untouched */}return initial()}
-export default function MailStudio({events}:{events:EventData[]}){
+export default function MailStudio({events,initialOffer}:{events:EventData[];initialOffer?:MailOfferContext|null;onClose?:()=>void}){
 const [workspace,setWorkspace]=useState(readWorkspace);
 const [page,setPage]=useState<'home'|'editor'|'brand'>('home');
 const [draft,setDraft]=useState<MailDraft|null>(null);
@@ -25,6 +25,7 @@ const [savePulse,setSavePulse]=useState(0);
 const [sendState,setSendState]=useState<'idle'|'sending'|'sent'|'error'>('idle');
 const [sendMessage,setSendMessage]=useState('');
 const [sendPulse,setSendPulse]=useState(0);
+useEffect(()=>{if(!initialOffer)return;const next=createOfferMailDraft(initialOffer);setDraft(next);setAttachments([]);setPreview(false);setDirty(false);setSaveState('idle');setSendState('idle');setSendMessage('');setPage('editor');setMessage('')},[initialOffer]);
 useEffect(()=>{const guard=(e:BeforeUnloadEvent)=>{if(dirty){e.preventDefault();e.returnValue=''}};window.addEventListener('beforeunload',guard);return()=>window.removeEventListener('beforeunload',guard)},[dirty]);
 function persist(next:Workspace){try{if(!auth.currentUser)throw Error('Geen actief account');localStorage.setItem(storageKey(),JSON.stringify(next));setWorkspace(next);setMessage('Lokaal opgeslagen.');setDirty(false);return true}catch{setMessage('Opslaan mislukt. Controleer de browseropslag.');return false}}
 function leave(next:typeof page){if(dirty&&!window.confirm('Niet-opgeslagen wijzigingen verlaten?'))return;setDirty(false);setPage(next);setMessage('')}

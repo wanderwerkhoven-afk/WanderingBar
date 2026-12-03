@@ -656,3 +656,10 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 
 ## Bestaande afsluitafbeeldingen gekoppeld (3 december 2026)
 - De afsluitformulieren en mailweergave verwijzen naar de bestaande repo-assets met codes `37A3F7F6` en `D31F20C5`; beide zijn geïntegreerd als beeldopties.
+
+
+## Offertevariabelen voor evenementmails voorbereid (3 december 2026)
+- Evenementvelden in de offertemail komen via één resolver uit het geselecteerde evenement; datumwaarden worden leesbaar geformatteerd.
+- De offertetermijn krijgt standaard 14 dagen en kan in de editor met een datumkiezer worden aangepast. Onopgeloste templatevelden en offertes zonder gekozen evenement worden bij verzenden tegengehouden.
+- De offertevelden zijn nog niet automatisch gevuld vanuit de opgeslagen catering-, workshop- of aangepaste offerte van het evenement. De vervolgstap is de mail aan de geselecteerde evenementofferte koppelen en prijs-/voorstelregels uit die offerte overnemen.
+- Geen build-, browser- of EmailJS-liveverificatie uitgevoerd voor deze wijziging.

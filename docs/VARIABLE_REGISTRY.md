@@ -675,3 +675,8 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - Nieuwe variabelen: `offer_number` en `offer_client`; `offer_valid_until` blijft de bewerkbare geldigheidsdatum. Evenementen hebben optioneel `contactEmail`; het adres wordt in het concept ingevuld als het bekend is en blijft bewerkbaar.
 - Een offerte-PDF wordt lokaal gedownload en er is geen gehoste offertelink of PDF-bijlage in EmailJS beschikbaar. Daarom verschijnt de knop ‘Bekijk jullie offerte’ alleen als er een geldige URL is; de mail bevat de overgenomen offertegegevens zelf.
 - Bestaande evenementrecords blijven geldig doordat `contactEmail` optioneel is. Er wordt geen oud mailconcept of evenementdocument overschreven.
+
+
+## Mail Studio koppelt offerte op evenementselectie (3 december 2026)
+- Wanneer in een offertemail een evenement wordt geselecteerd, kiest Mail Studio de laatst opgeslagen offerte uit de catering-, workshop- en maatwerkoffertes van dat event. Offertenummer, opdrachtgever, geldigheid, voorstelregels en prijs-/btw-regels worden direct in het mailconcept gezet.
+- Bij ontbrekende offerte blijft de evenementkoppeling bestaan en verschijnt een melding. De gebruiker kan daarna vanuit de evenementenpagina eerst een offerte opslaan.

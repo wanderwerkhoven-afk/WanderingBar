@@ -672,3 +672,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 
 ## Menukaartvolgorde voor alle evenementen
 - 2026-12-05 — Gereed in code: menukaart herordenen voor alle evenementtypen bij twee of meer geselecteerde dranken (`src/EventDetail.tsx`, `src/types/event.ts`). Herstellen en PDF volgen dezelfde volgorde; bestaande bier- en wijnvolgordes blijven behouden. Lokale `npm test` (8/8), `npm run build` en gerichte volgordecontroles (algemeen, bier en wijn; wisselen, herstellen, nieuwe/verwijderde dranken) geslaagd. Browser- en live-cloudverificatie staan nog open.
+
+## Inkoopregels consolideren (5 december 2026)
+- [x] Losse recept- en bierbehoeften consolideren op opgeloste inventaris-ID of genormaliseerde naam en compatibele eenheid, vóór marge, voorraad, verpakkingsafronding en kosten.
+- [x] Hoofdletter-/spatieverschillen, gekoppelde versus ongekoppelde ingrediënten, bekende volume-/gewichtsconversies en productverpakkingen met bekende inhoud ondersteund; afwijkende expliciete IDs en niet-converteerbare eenheden niet automatisch samengevoegd.
+- [x] Lokale tests (15/15) en productiebuild geslaagd; gerichte regressietests voor Dry-ice, Honingstroop, Soya licithine, Appelsap, marge/voorraad en ambigue koppelingen.
+- [ ] Echte evenementgegevens en browserweergave controleren; bestaande recepten en inventaris zijn niet gemigreerd of gewijzigd.

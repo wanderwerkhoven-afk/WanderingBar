@@ -409,3 +409,13 @@
 @media(max-width:540px){.ed-packing-row{gap:6px}.ed-packing-amount{padding:3px 6px;max-width:110px}.ed-packing-amount input{width:3em}.ed-packing-actions .ed-edit-button{width:36px;min-height:36px}}
 
 .ed-recipe-production{display:grid;gap:3px;margin:6px 0;padding:9px 11px;border-left:2px solid #d7b99f;background:#f7eee4;border-radius:0 8px 8px 0}.ed-recipe-production small{font-weight:700}.ed-recipe-production span{font-size:.875rem}
+
+.ed-production-panel{margin-top:20px;padding-top:16px}
+.ed-production-count{font-size:.85rem;color:#715946;background:#f2e7da;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.ed-production-heading{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.ed-production-status{font-size:.75rem;color:#44604d;background:#e8efe7;padding:4px 8px;border-radius:999px;font-weight:700}
+.ed-production-status.is-check{color:#835529;background:#f6e7d5}
+.ed-production-amount{color:#795135}
+.ed-production-instructions{margin-top:6px;border-top:1px solid #ecdfd3;padding-top:8px;font-size:.875rem}
+.ed-production-instructions summary{cursor:pointer;color:#68452e;font-weight:700}
+.ed-production-instructions div{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;line-height:1.5}

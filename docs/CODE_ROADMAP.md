@@ -373,7 +373,7 @@
 
 ## Firebase leidend — synchronisatie en ingrediëntkoppelingen (15 november 2026)
 - `storageSync.ts` leest de actuele Firestore-rijen opnieuw vóór synchronisatie, vergelijkt per record de laatst bekende basis en lokale wijzigingen en blokkeert tegenstrijdige wijzigingen zonder lokale data te wissen. Niet-overlappende wijzigingen worden per dataset samengevoegd; Firestore blijft de autoriteit bij aanmelden.
-- Catalogus ondersteunt expliciete `ingredientInventoryIds` voor ingrediënten van cocktails en mocktails. Event-inkoop gebruikt gekoppelde voorraad-ID's voor ingrediënten en bier, met naammatching uitsluitend als terugval voor oudere recepten. Batchboekingen gebruiken nu de inventarisrepository zodat de Firebase-sync wordt getriggerd.
+- Catalogus ondersteunt expliciete `ingredientInventoryIds` voor ingrediënten van cocktails en mocktails. Event-inkoop gebruikt gekoppelde voorraad-ID's voor ingrediënten en bier, met naammatching uitsluitend als terugval voor oudere recepten. De oude hardcoded batchboekingen zijn verwijderd; eventvoorbereiding is uitsluitend een leesbare berekening.
 - Alleen wijn en speciaalbier krijgen een voorraadproductkoppeling in de cataloguseditor; recepten zijn geen fysieke voorraadproducten. Gedeelde afbeelding blijft aan het gekoppelde inventarisartikel hangen.
 - Grote catalogusafbeeldingen worden niet dubbel als uitgeklapte Firestore-velden opgeslagen. Bestaande opslagkeys en producthoeveelheden blijven behouden.
 - **Open verificatie:** GitHub Actions build, live Firebase-regels, twee-apparatenconcurrentie en transactieve multi-dataset-updates zijn nog niet end-to-end getest. De browsercache is een offline werkbuffer, niet een onafhankelijke bron van waarheid.
@@ -768,3 +768,11 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [ ] Live controle met ingelogde gegevens.
 
 - [x] 53/53 tests en productiebuild geslaagd.
+
+## Eventgericht productieoverzicht (5 december 2026)
+- [x] Vervang oude vaste siroopcalculator door Zelf te bereiden, uitsluitend bij actuele productie-/controlebehoefte.
+- [x] Geen dubbele weergave in gewone inkoop; subrecepten eerst, hoeveelheden en bereidingswijze per product. Bestaande vrije recepten krijgen handmatige status.
+- [x] Verwijder de oude hardcoded voorraadboekingsactie; PDF en inkoopberekening blijven intact.
+- [ ] Ingelogde visuele controle op desktop en mobiel.
+
+- [x] 56/56 tests en productiebuild geslaagd, inclusief scheiding inkoop/productie, volgorde subrecepten en controle/handmatige status.

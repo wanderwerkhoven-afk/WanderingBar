@@ -392,9 +392,13 @@
 .ed-packing-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid #ecdfd3}
 .ed-packing-name{min-width:0;overflow-wrap:anywhere}
 .ed-packing-name small{display:block;color:#715946;margin-top:3px}
-.ed-packing-amount,.ed-packing-actions{display:flex;align-items:center;gap:5px}
-.ed-packing-amount input{width:5.5em;max-width:100%}
-.ed-packing-amount span{font-size:.875rem}
+.ed-packing-amount{display:flex;align-items:center;gap:6px;min-height:42px;box-sizing:border-box;padding:3px 9px;border:1px solid #e4d1c0;border-radius:11px;background:#fffaf4;color:#68452e}
+.ed-packing-amount:focus-within{outline:3px solid #d7a878;outline-offset:2px}
+.ed-packing-amount input{width:3.5em;min-width:0;max-width:100%;box-sizing:border-box;border:0;background:transparent;color:#4b2c1d;font:inherit;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;padding:4px 2px;outline:0;appearance:textfield;-moz-appearance:textfield}
+.ed-packing-amount input::-webkit-inner-spin-button,.ed-packing-amount input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ed-packing-amount span{font-size:.875rem;overflow-wrap:anywhere}
+.ed-packing-actions{display:flex;align-items:center}
+.ed-packing-actions .ed-edit-button{justify-content:center;width:40px;min-height:40px;padding:0}
 .ed-packing-picker{margin-top:20px;padding:12px;border:1px solid #e6d5c4;border-radius:12px}
 .ed-packing-picker h3{margin:0 0 12px;scroll-margin-top:155px}
 .ed-packing-picker-footer{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -402,4 +406,4 @@
 .ed-panel .ed-packing-save{background:#4b2c1d;color:#fff7eb;border:1px solid #4b2c1d;border-radius:10px;min-height:42px;padding:8px 12px;font-weight:700;cursor:pointer}
 .ed-panel .ed-packing-save:disabled{opacity:.5;cursor:not-allowed}
 .ed-packing-picker .ed-packing-stock{font-size:.875rem;margin:8px 0 0}
-@media(max-width:540px){.ed-packing-row{grid-template-columns:auto minmax(0,1fr) auto}.ed-packing-actions{grid-column:2/-1;justify-self:end}}
+@media(max-width:540px){.ed-packing-row{gap:6px}.ed-packing-amount{padding:3px 6px;max-width:110px}.ed-packing-amount input{width:3em}.ed-packing-actions .ed-edit-button{width:36px;min-height:36px}}

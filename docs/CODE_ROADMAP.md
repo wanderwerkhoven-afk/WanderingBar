@@ -699,7 +699,7 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 
 ## Paklijst vanuit inventaris
 - [x] Zoek en kies een bestaand inventarisartikel, vul een hoeveelheid in en gebruik de eenheid van het artikel.
-- [x] Bewaar de inventaris-ID op de paklijstregel. Bestaande regels blijven leesbaar en zijn bewust te koppelen; geen stille conversie bij een gewijzigde eenheid.
+- [x] Bewaar de inventaris-ID op de paklijstregel. Bestaande regels blijven leesbaar met hun bestaande koppeling; geen stille conversie bij een gewijzigde eenheid.
 - [x] Reguliere tests voor stabiele ID, dubbele ID, verwijderen, hernoemen, gewijzigde eenheid, ongeldige aantallen en bestaande regels. Geen voorraadmutaties of automatische koppelingen.
 - [x] 33 tests en de productiebuild geslaagd. De selectie, koppeling en gewijzigde eenheid zijn ook in een lokale DOM-test met voorbeeldartikelen gecontroleerd.
 - [ ] Standaardset voor cocktailworkshops samenstellen uit de gewenste inventarisartikelen.
@@ -715,3 +715,10 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Gedeelde zoekbalk met klikbare resultaten en bediening via toetsenbord; de paklijst toont het aantal pas na selectie.
 - [x] Catalogus behoudt de handmatige optie en zijn drank-/garneringfilter. Paklijst behoudt de koppeling op inventaris-ID en de uitsluiting van al geselecteerde artikelen.
 - [ ] Visueel nalopen in de ingelogde live app op desktop en mobiel na publicatie.
+
+## Paklijstregel vereenvoudigen (5 december 2026)
+- [x] Aantal en eenheid in één afgerond invoerveld in de huisstijl; afvinken, hoeveelheid aanpassen en verwijderen blijven beschikbaar.
+- [x] Koppelen/wijzigen-knoppen uit bestaande regels verwijderd; nieuwe artikelen blijven via de inventariszoeker toe te voegen.
+- [ ] Visuele controle met ingelogde evenementgegevens op desktop en mobiel.
+
+- [x] 37/37 tests, productiebuild en lokale markupcontrole (gekoppelde en ongekoppelde regels) geslaagd.

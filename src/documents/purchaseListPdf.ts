@@ -7,7 +7,7 @@ import {esc,wrap,serializePdf} from './pdfPrimitives.ts';
 
 type PurchaseListEvent={title:string;date:string;purchaseMargin?:number};
 type PurchaseListRow={name:string;amount:string;recipe:string};
-const quantityFormat=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1});
+const quantityFormat=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:6});
 
 /** Use the exact computed event requirement (not the package count or shortage).
  * Recipes come only from the resolved inventory item, not a guessed recipe. */
@@ -15,10 +15,21 @@ export function purchaseListRows(lines:PurchaseLine[],items:Item[]):PurchaseList
  return lines.filter(line=>Number.isFinite(line.amount)&&line.amount>0).map(line=>({
   name:line.name,
   amount:quantityFormat.format(line.amount)+' '+line.unit,
-  recipe:inventoryRecipeText(matchItem(line.name,items,line.inventoryItemId),items),
+  recipe:purchaseRecipeText(line,items),
  }));
 }
 
+function purchaseRecipeText(line:PurchaseLine,items:Item[]):string{
+ const item=matchItem(line.name,items,line.inventoryItemId);
+ if(line.recipeProduction){
+  const ingredients=line.recipeProduction.ingredients.map(row=>row.name+' – '+quantityFormat.format(row.amount)+' '+row.unit);
+  return ['Zelf maken: '+quantityFormat.format(line.shortage!)+' '+line.unit,...ingredients,item?.recipe?.trim()?'Bereiding / opgeslagen recepttekst (receptbasis):\n'+item.recipe.trim():''].filter(Boolean).join('\n');
+ }
+ const basis=inventoryRecipeText(item,items);
+ if(line.recipeIssue)return [line.recipeIssue,basis].filter(Boolean).join('\n');
+ if(item?.recipeIngredients?.length&&line.shortage===0)return 'Voldoende voorraad; geen productie nodig.';
+ return basis;
+}
 const bottom=53;
 // Compact, printable A4 checklist: keep a full-size pen-friendly checkbox,
 // but use tighter text leading and just a small gap between product groups.

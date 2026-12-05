@@ -86,3 +86,5 @@
 .inventory-modal .inventory-recipe-ingredient input{width:100%;box-sizing:border-box}
 .inventory-modal .inventory-recipe-remove{height:38px;display:grid;place-items:center;border:1px solid #dfcebc;background:#fff7eb;border-radius:10px;color:#704d35;padding:4px;cursor:pointer}
 .inventory-recipe-editor textarea{width:100%;box-sizing:border-box;resize:vertical;line-height:1.45}
+
+.inventory-recipe-yield{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.inventory-recipe-yield input{width:100%}

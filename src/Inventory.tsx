@@ -8,7 +8,7 @@ import {readInventoryImage,writeInventoryImage,deleteInventoryImage,cachedInvent
 
 import type {Category,Item} from './types/inventory';
 import InventoryRecipeEditor from './InventoryRecipeEditor';
-import {inventoryRecipeText,validInventoryRecipeIngredients} from './data/inventoryRecipes';
+import {inventoryRecipeText,validInventoryRecipeIngredients,validRecipeYield} from './data/inventoryRecipes';
 import {INVENTORY_STORAGE_KEY} from './repositories/storageKeys';
 import {readStoredInventory,writeStoredInventory} from './repositories/inventoryRepository';
 import {readMenuCatalog,writeMenuCatalog} from './data/menuCatalog';
@@ -105,6 +105,7 @@ function persistItem(item:Item, successMessage:string):boolean{
 }
 async function save(){
  if(imageBusy||!draft||!draft.name.trim())return;
+ if(draft.recipeYield&&!validRecipeYield(draft.recipeYield)){setImageError('Vul een positieve receptopbrengst en eenheid in.');return;}
  if(!validInventoryRecipeIngredients(draft.recipeIngredients??[])){setImageError('Vul bij alle receptingrediënten een positieve hoeveelheid en eenheid in.');return;}
  if(draft.packageVolumeMl!=null&&(!Number.isFinite(draft.packageVolumeMl)||draft.packageVolumeMl<=0)){setImageError('Vul een positieve verpakkingsinhoud in.');return;}
  setImageBusy(true);

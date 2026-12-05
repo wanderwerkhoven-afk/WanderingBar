@@ -17,13 +17,16 @@ export function inventoryRecipeIngredientName(row:InventoryRecipeIngredient,item
  const matches=items.filter(item=>item.id===row.inventoryItemId);
  return matches.length===1&&matches[0].name.trim()?matches[0].name.trim():row.name;
 }
+export function validRecipeYield(value:Item['recipeYield']):boolean{
+ return !!value&&Number.isFinite(value.amount)&&value.amount>0&&!!value.unit.trim();
+}
 const numberFormat=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:6});
 
 /** A read-only view of the recorded recipe. Do not infer yield or scale to event needs. */
 export function inventoryRecipeText(item:Item|undefined,items:readonly Item[]=[]):string{
  if(!item)return '';
  const rows=(item.recipeIngredients??[]).filter(row=>validInventoryRecipeIngredients([row]));
- const ingredients=rows.length?['Ingrediënten (per recept):',...rows.map(row=>
+ const ingredients=rows.length?[validRecipeYield(item.recipeYield)?'Ingrediënten (voor '+numberFormat.format(item.recipeYield!.amount)+' '+item.recipeYield!.unit+'):':'Ingrediënten (per recept):',...rows.map(row=>
   inventoryRecipeIngredientName(row,items)+' – '+numberFormat.format(row.amount)+' '+row.unit)].join('\n'):'';
  return [ingredients,item.recipe?.trim()||''].filter(Boolean).join('\n\n');
 }

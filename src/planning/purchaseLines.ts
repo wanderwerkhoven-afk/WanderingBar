@@ -1,8 +1,9 @@
 import type {Item} from '../types/inventory';
+import {inventoryRecipeIngredientName,validInventoryRecipeIngredients,validRecipeYield} from '../data/inventoryRecipes.ts';
 import {findStock} from '../data/stockLookup.ts';
 
 export type Need={name:string;unit:string;amount:number;inventoryItemId?:string};
-export type PurchaseLine=Need&{stock:number|null;shortage:number|null;supplier:string;price:number|null;cost:number|null;inventoryName:string|null;purchaseQuantity:number|null;purchaseUnit:string|null};
+export type PurchaseLine=Need&{stock:number|null;shortage:number|null;supplier:string;price:number|null;cost:number|null;inventoryName:string|null;purchaseQuantity:number|null;purchaseUnit:string|null;recipeProduction?:{ingredients:Need[]};recipeIssue?:string};
 const normalizeText=(value:string)=>value.trim().replace(/\s+/g,' ').toLocaleLowerCase('nl');
 const aliases:Record<string,string>={'honingsiroop':'Honingstroop','verse bramen':'Bramen','verse salie':'Salie','munt':'Verse munt'};
 const lookup=<T>(values:Record<string,T>,key:string):T|undefined=>Object.prototype.hasOwnProperty.call(values,key)?values[key]:undefined;
@@ -72,7 +73,7 @@ export function aggregateNeeds(needs:Need[],items:Item[]):Need[]{
  }
  return [...groups.values()].map(({need,factor,total})=>({...need,amount:total/factor})).sort((a,b)=>a.name.localeCompare(b.name,'nl')||a.unit.localeCompare(b.unit,'nl'));
 }
-export function purchaseLines(needs:Need[],items:Item[],margin:number):PurchaseLine[]{return aggregateNeeds(needs,items).map(n=>{
+function basePurchaseLines(needs:Need[],items:Item[],margin:number):PurchaseLine[]{return aggregateNeeds(needs,items).map(n=>{
  const item=matchItem(n.name,items,n.inventoryItemId),amount=n.amount*(1+margin/100);
  const factor=item?unitsPerStockUnit(item,n.unit):null;
  const stock=item?.quantity!=null&&factor!=null?item.quantity*factor:null;
@@ -81,3 +82,55 @@ export function purchaseLines(needs:Need[],items:Item[],margin:number):PurchaseL
  const cost=item?.price!=null&&purchaseQuantity!=null?purchaseQuantity*item.price:null;
  return {...n,amount,stock,shortage,purchaseQuantity,purchaseUnit:item?.unit??null,supplier:item?.supplier||'Niet ingesteld',price:item?.price??null,cost,inventoryName:item?.name||null}
 })}
+
+
+// Recipe parents must be processed before ingredients, so stock for shared
+// ingredients (including sub-recipes) is subtracted once from consolidated needs.
+export function purchaseLines(needs:Need[],items:Item[],margin:number):PurchaseLine[]{
+ const counts=new Map<string,number>();
+ for(const item of items)counts.set(item.id,(counts.get(item.id)||0)+1);
+ const recipes=new Map<string,Item>();
+ for(const item of items)if((item.category==='Dranken'||item.category==='Garneringen')&&item.recipeIngredients?.length&&counts.get(item.id)===1)recipes.set(item.id,item);
+ if(!recipes.size)return basePurchaseLines(needs,items,margin);
+ const valid=new Map([...recipes].filter(([,item])=>validRecipeYield(item.recipeYield)&&validInventoryRecipeIngredients(item.recipeIngredients!)));
+ const edges=new Map<string,string[]>(),indegree=new Map<string,number>();
+ for(const [id,item] of valid){
+  const children=[...new Set(item.recipeIngredients!.map(row=>row.inventoryItemId).filter(id=>valid.has(id)))];
+  edges.set(id,children);indegree.set(id,indegree.get(id)||0);
+  for(const child of children)indegree.set(child,(indegree.get(child)||0)+1);
+ }
+ const order=[...valid.keys()].filter(id=>indegree.get(id)===0);
+ for(let i=0;i<order.length;i++)for(const child of edges.get(order[i])??[]){
+  const n=indegree.get(child)!-1;indegree.set(child,n);if(n===0)order.push(child);
+ }
+ const completed=new Set(order);
+ const adjusted=needs.map(n=>({...n,amount:n.amount*(1+margin/100)}));
+ const key=(line:Need)=>JSON.stringify([line.inventoryItemId,line.unit]);
+ const planned=new Map<string,Need[]>();
+ const issues=new Map<string,string>();
+ for(const id of order){
+  const item=valid.get(id)!;
+  const yieldValue=item.recipeYield!;
+  for(const line of basePurchaseLines(adjusted,items,0).filter(line=>line.inventoryItemId===id&&line.amount>0)){
+   if(line.shortage===0)continue;
+   if(line.shortage==null){issues.set(key(line),'Controleer voorraad/eenheid voor recept');continue}
+   if(item.recipeIngredients!.some(row=>counts.get(row.inventoryItemId)!==1)){issues.set(key(line),'Controleer ontbrekende of dubbele receptkoppelingen');continue}
+   const from=unitGroup(normalizeUnit(yieldValue.unit),item),to=unitGroup(normalizeUnit(line.unit),item);
+   if(from.dimension!==to.dimension){issues.set(key(line),'Controleer eenheid van receptopbrengst');continue}
+   const factor=line.shortage*to.factor/(yieldValue.amount*from.factor);
+   const children=item.recipeIngredients!.map(row=>({name:inventoryRecipeIngredientName(row,items),amount:row.amount*factor,unit:row.unit,inventoryItemId:row.inventoryItemId}));
+   if(!children.every(row=>Number.isFinite(row.amount)&&row.amount>0)){issues.set(key(line),'Controleer recepthoeveelheden');continue}
+   planned.set(key(line),children);
+   adjusted.push(...children);
+  }
+ }
+ return basePurchaseLines(adjusted,items,0).map(line=>{
+  const item=line.inventoryItemId?recipes.get(line.inventoryItemId):undefined;
+  if(!item||line.amount<=0||line.shortage===0)return line;
+  const production=planned.get(key(line));
+  const issue=issues.get(key(line))??(!valid.has(item.id)?'Vul receptopbrengst en ingrediënten in':!completed.has(item.id)?'Controleer receptkoppelingen (kringverwijzing)':undefined);
+  if(production)return {...line,purchaseQuantity:null,cost:null,recipeProduction:{ingredients:production}};
+  if(issue)return {...line,purchaseQuantity:null,cost:null,recipeIssue:issue};
+  return line;
+ });
+}

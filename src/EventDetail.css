@@ -407,3 +407,5 @@
 .ed-panel .ed-packing-save:disabled{opacity:.5;cursor:not-allowed}
 .ed-packing-picker .ed-packing-stock{font-size:.875rem;margin:8px 0 0}
 @media(max-width:540px){.ed-packing-row{gap:6px}.ed-packing-amount{padding:3px 6px;max-width:110px}.ed-packing-amount input{width:3em}.ed-packing-actions .ed-edit-button{width:36px;min-height:36px}}
+
+.ed-recipe-production{display:grid;gap:3px;margin:6px 0;padding:9px 11px;border-left:2px solid #d7b99f;background:#f7eee4;border-radius:0 8px 8px 0}.ed-recipe-production small{font-weight:700}.ed-recipe-production span{font-size:.875rem}

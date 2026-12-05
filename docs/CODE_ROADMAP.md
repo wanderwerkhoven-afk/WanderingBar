@@ -748,7 +748,15 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 
 ## Gestructureerde inventarisrecepten (5 december 2026)
 - [x] Uitklapbare Recept toevoegen/bewerken-sectie in de artikelpopup voor Dranken en Garneringen, met gedeelde inventariszoeker, verwijderactie, positieve hoeveelheid en bewerkbare eenheid.
-- [x] Optionele gestructureerde ingrediënten naast bestaande vrije recepttekst; geen automatische conversie van oude recepten. Receptweergave en inkoop-PDF tonen de vastgelegde receptbasis zonder schaling of voorraadafboeking.
+- [x] Optionele gestructureerde ingrediënten naast bestaande vrije recepttekst; geen automatische conversie van oude recepten. Receptweergave en inkoop-PDF tonen de vastgelegde receptbasis zonder voorraadafboeking; automatische schaling is toegevoegd in de volgende mijlpaal.
 - [ ] Ingelogde visuele controle, opslaan en synchronisatie met een tweede apparaat.
 
 - [x] 44/44 tests en productiebuild geslaagd, inclusief gestructureerde opslag, unieke inventaris-ID’s, behoud oorspronkelijke eenheid en inkoop-PDF.
+
+## Automatische schaling inventarisrecepten bij evenementen (5 december 2026)
+- [x] Expliciete receptopbrengst (hoeveelheid en eenheid); oudere recepten zonder opbrengst blijven leesbaar en vragen controle.
+- [x] Marge eenmaal op directe behoefte, tekort na eindproductvoorraad bepaalt de receptfactor. Subrecepten en directe ingrediënten worden geconsolideerd vóór voorraad/inkoopberekening. Zelfgemaakte producten worden niet ook als bestelling begroot.
+- [x] Inkoop en PDF tonen zelfmaakhoeveelheid en geschaalde ingrediënten; ontbrekende opbrengst/voorraad, incompatibele eenheid, ontbrekende/dubbele koppeling en kringverwijzing leiden tot controle, niet gokken.
+- [ ] Ingelogde end-to-end controle met echte event- en inventarisgegevens.
+
+- [x] 50/50 tests en productiebuild geslaagd, inclusief marge/voorraad, gedeelde ingrediënten, subrecepten, eenheidsconversie, onzekere koppelingen en PDF.

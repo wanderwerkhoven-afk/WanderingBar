@@ -19,6 +19,12 @@ export default function InventoryRecipeEditor({draft,items,onChange}:Props){
   </button>
   {open&&<div className="inventory-recipe-editor-body">
    <p className="inventory-recipe-hint">Voeg ingrediënten uit de inventaris toe en geef de hoeveelheid en eenheid voor dit recept op.</p>
+   <h3>Opbrengst van het recept</h3>
+   <div className="inventory-recipe-yield">
+    <label>Hoeveelheid eindproduct<input type="number" min="0" step="any" placeholder="Bijv. 1000" value={draft.recipeYield?.amount||''} onChange={e=>onChange({...draft,recipeYield:e.target.value===''?undefined:{amount:Number(e.target.value),unit:draft.recipeYield?.unit??draft.unit}})}/></label>
+    <label>Eenheid<input value={draft.recipeYield?.unit??draft.unit} onChange={e=>onChange({...draft,recipeYield:{amount:draft.recipeYield?.amount??0,unit:e.target.value}})}/></label>
+   </div>
+   <p className="inventory-recipe-hint">Bijvoorbeeld 1000 ml eindproduct. Met deze opbrengst worden ingrediënten voor evenementen automatisch omgerekend.</p>
    <h3>Ingrediënten</h3>
    {rows.map((row,index)=>{
     const name=inventoryRecipeIngredientName(row,items);

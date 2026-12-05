@@ -2,39 +2,27 @@ import {useMemo,useState} from 'react';
 import {canSelectForPacking,indexPackingInventory,makeLinkedPackingItem,packingInventoryItem,packingItemName} from './planning/inventoryPacking';
 import type {PackingItem} from './types/event';
 import type {Item} from './types/inventory';
+import InventoryItemSearch from './InventoryItemSearch';
 
-const searchable=(s:string)=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').trim().toLocaleLowerCase('nl');
-const optionLabel=(item:Item)=>[item.name,item.brand,item.location,item.unit].filter(Boolean).join(' · ');
 type Props={packing:PackingItem[];items:Item[];onChange:(packing:PackingItem[])=>void};
 
 export default function InventoryPackingList({packing,items,onChange}:Props){
- const [query,setQuery]=useState('');
  const [selectedId,setSelectedId]=useState('');
  const [quantity,setQuantity]=useState('');
  const [replacingId,setReplacingId]=useState<number>();
  const inventory=useMemo(()=>indexPackingInventory(items),[items]);
  const editing=packing.find(row=>row.id===replacingId);
  const selected=inventory.get(selectedId);
- const options=[...inventory.values()]
-  .filter(item=>canSelectForPacking(packing,item.id,replacingId))
-  .filter(item=>item.id===selectedId||searchable([optionLabel(item),item.category,item.subcategory].join(' ')).includes(searchable(query)))
-  .sort((a,b)=>(a.category??'').localeCompare(b.category??'','nl')||optionLabel(a).localeCompare(optionLabel(b),'nl'));
- const groups=new Map<string,Item[]>();
- for(const item of options){
-  const key=item.category||'Overig';
-  const group=groups.get(key);
-  if(group)group.push(item);else groups.set(key,[item]);
- }
- const reset=()=>{setReplacingId(undefined);setSelectedId('');setQuery('');setQuantity('')};
+ const options=[...inventory.values()].filter(item=>canSelectForPacking(packing,item.id,replacingId));
+ const reset=()=>{setReplacingId(undefined);setSelectedId('');setQuantity('')};
  const beginLink=(row:PackingItem)=>{
   const item=packingInventoryItem(row,inventory);
-  setReplacingId(row.id);setQuery('');setSelectedId(item?.id??'');
+  setReplacingId(row.id);setSelectedId(item?.id??'');
   setQuantity(item?.unit.trim()===row.unit?String(row.quantity):'');
   document.getElementById('packing-inventory-title')?.focus();
  };
- const changeSelection=(id:string)=>{
-  setSelectedId(id);
-  const item=inventory.get(id);
+ const changeSelection=(item:Item|null)=>{
+  setSelectedId(item?.id??'');
   setQuantity(!item?'':!editing?'1':item.unit.trim()===editing.unit?String(editing.quantity):'');
  };
  const replacement=makeLinkedPackingItem(packing,inventory,selectedId,Number(quantity),replacingId);
@@ -70,19 +58,19 @@ export default function InventoryPackingList({packing,items,onChange}:Props){
   <section className="ed-packing-picker" aria-labelledby="packing-inventory-title">
    <h3 id="packing-inventory-title" tabIndex={-1}>{editing?'Inventarisartikel koppelen aan '+editing.name:'Toevoegen vanuit inventaris'}</h3>
    {inventory.size===0?<p className="ed-muted">Voeg eerst een artikel met een eenheid toe onder Inventaris.</p>:<>
-    <div className="ed-fields">
-     <label className="ed-field">Zoek in inventaris<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Bijv. shaker, glazen of servetten"/></label>
-     <label className="ed-field">Inventarisartikel<select value={options.some(item=>item.id===selectedId)?selectedId:''} onChange={e=>changeSelection(e.target.value)}>
-      <option value="">{options.length?'Kies een artikel':'Geen artikelen gevonden'}</option>
-      {[...groups].map(([category,group])=><optgroup key={category} label={category}>{group.map(item=><option key={item.id} value={item.id}>{optionLabel(item)}</option>)}</optgroup>)}
-     </select></label>
-     {selected&&<label className="ed-field">Aantal ({selected.unit})<input type="number" min="0" step="any" value={quantity} onChange={e=>setQuantity(e.target.value)}/></label>}
-    </div>
-    {selected&&<p className="ed-muted">Voorraad: {selected.quantity==null?'onbekend':selected.quantity.toLocaleString('nl-NL')+' '+selected.unit}. Toevoegen of afvinken wijzigt de voorraad niet.</p>}
-    <div className="ed-inline-tools">
-     <button type="button" disabled={!replacement} onClick={save}>{editing?'Koppeling opslaan':'+ Toevoegen aan paklijst'}</button>
+    <InventoryItemSearch items={options} selectedId={selectedId} onSelect={changeSelection}
+     label="Zoek in inventaris" placeholder="Zoek een artikel, bijv. shaker of glazen…"
+     details={item=>[item.category,item.subcategory,item.brand,item.location,item.unit].filter(Boolean).join(' · ')}
+     searchText={item=>[item.name,item.category,item.subcategory,item.brand,item.location,item.unit].filter(Boolean).join(' ')}
+     emptyLabel={options.length?'Geen artikelen gevonden.':'Alle beschikbare artikelen staan al op de paklijst.'}/>
+    {(selected||editing)&&<div className="ed-packing-picker-footer">
+     {selected&&<label className="ed-field ed-packing-picker-quantity">Aantal ({selected.unit})
+      <input type="number" min="0" step="any" value={quantity} onChange={e=>setQuantity(e.target.value)}/>
+     </label>}
+     {selected&&<button type="button" className="ed-packing-save" disabled={!replacement} onClick={save}>{editing?'Koppeling opslaan':'+ Toevoegen aan paklijst'}</button>}
      {editing&&<button type="button" className="ed-edit-button" onClick={reset}>Annuleren</button>}
-    </div>
+    </div>}
+    {selected&&<p className="ed-muted ed-packing-stock">Voorraad: {selected.quantity==null?'onbekend':selected.quantity.toLocaleString('nl-NL')+' '+selected.unit}.</p>}
    </>}
   </section>
  </>;

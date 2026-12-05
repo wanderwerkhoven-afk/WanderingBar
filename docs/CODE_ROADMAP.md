@@ -710,3 +710,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Compact A4 met gekozen menuvolgorde en opgeslagen ingrediënten/hoeveelheden per glas; ontbrekende recepten expliciet gemeld, langere recepten krijgen vervolgpagina’s.
 - [x] 37/37 tests en productiebuild geslaagd; voorbeeld-PDF met zes recepten en zes ingrediënten per recept visueel gecontroleerd op één A4. Inkoop-PDF-regressietests blijven geslaagd.
 - [ ] Klik/download met echte ingelogde evenementgegevens en afdruk op fysieke printer nog te verifiëren.
+
+## Artikelzoeker in catalogus en paklijst
+- [x] Gedeelde zoekbalk met klikbare resultaten en bediening via toetsenbord; de paklijst toont het aantal pas na selectie.
+- [x] Catalogus behoudt de handmatige optie en zijn drank-/garneringfilter. Paklijst behoudt de koppeling op inventaris-ID en de uitsluiting van al geselecteerde artikelen.
+- [ ] Visueel nalopen in de ingelogde live app op desktop en mobiel na publicatie.

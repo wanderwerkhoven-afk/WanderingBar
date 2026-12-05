@@ -397,5 +397,9 @@
 .ed-packing-amount span{font-size:.875rem}
 .ed-packing-picker{margin-top:20px;padding:12px;border:1px solid #e6d5c4;border-radius:12px}
 .ed-packing-picker h3{margin:0 0 12px;scroll-margin-top:155px}
-.ed-packing-picker select{width:100%;min-width:0}
+.ed-packing-picker-footer{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ed-packing-picker-quantity{max-width:11rem}
+.ed-panel .ed-packing-save{background:#4b2c1d;color:#fff7eb;border:1px solid #4b2c1d;border-radius:10px;min-height:42px;padding:8px 12px;font-weight:700;cursor:pointer}
+.ed-panel .ed-packing-save:disabled{opacity:.5;cursor:not-allowed}
+.ed-packing-picker .ed-packing-stock{font-size:.875rem;margin:8px 0 0}
 @media(max-width:540px){.ed-packing-row{grid-template-columns:auto minmax(0,1fr) auto}.ed-packing-actions{grid-column:2/-1;justify-self:end}}

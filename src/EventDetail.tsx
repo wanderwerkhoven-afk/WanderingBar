@@ -8,6 +8,7 @@ import {flushSync} from 'react-dom';
 import {Beer,Download} from 'lucide-react';
 import {downloadPurchaseListPdf} from './documents/purchaseListPdf';
 import {downloadRecipePdf,selectRecipeEntries} from './documents/recipePdf';
+import {inventoryRecipeText} from './data/inventoryRecipes';
 import {getServiceConcept} from './planning/serviceConcepts';
 import {getPreparationChecks,type PreparationTarget} from './planning/preparationChecks';
 import {generatedPacking,pruneGeneratedPackingChecks,suggestedSchedule} from './planning/preparationPresets';
@@ -239,7 +240,7 @@ const lines=purchaseLines([...ingredients,...beerIngredients],stockItems,margin)
 const purchaseRows=lines.flatMap<{category:'buy'|'make'|'check'}>(line=>{
  if(!Number.isFinite(line.amount)||line.amount<=0||line.shortage===0)return [];
  if(line.shortage==null)return [{category:'check'}];
- const recipe=matchItem(line.name,stockItems,line.inventoryItemId)?.recipe?.trim();
+ const recipe=inventoryRecipeText(matchItem(line.name,stockItems,line.inventoryItemId),stockItems);
  return [{category:recipe?'make':'buy'}];
 });
 const packingAuto=generatedPacking(event);

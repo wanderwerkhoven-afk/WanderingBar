@@ -745,3 +745,10 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [ ] Ingelogde browsercontrole van de vier categorieën.
 
 - [x] 41/41 tests en productiebuild geslaagd.
+
+## Gestructureerde inventarisrecepten (5 december 2026)
+- [x] Uitklapbare Recept toevoegen/bewerken-sectie in de artikelpopup voor Dranken en Garneringen, met gedeelde inventariszoeker, verwijderactie, positieve hoeveelheid en bewerkbare eenheid.
+- [x] Optionele gestructureerde ingrediënten naast bestaande vrije recepttekst; geen automatische conversie van oude recepten. Receptweergave en inkoop-PDF tonen de vastgelegde receptbasis zonder schaling of voorraadafboeking.
+- [ ] Ingelogde visuele controle, opslaan en synchronisatie met een tweede apparaat.
+
+- [x] 44/44 tests en productiebuild geslaagd, inclusief gestructureerde opslag, unieke inventaris-ID’s, behoud oorspronkelijke eenheid en inkoop-PDF.

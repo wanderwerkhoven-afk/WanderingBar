@@ -55,6 +55,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 **Status:** documentatie gebaseerd op gecontroleerde GitHub-code; daadwerkelijke cloudinhoud en browsergedrag moeten afzonderlijk worden geverifieerd.
 
 ## Wijzigingscontrole
+- 2026-12-05 — `Item.recipeIngredients` is een optionele array van objecten met `inventoryItemId`, `name`, `amount`, `unit`, opgeslagen op hetzelfde inventarisrecord. `Item.recipe` blijft ongewijzigd als vrije tekst/bereiding; geen migratie of nieuwe opslagkey. Inventariskoppeling gebruikt unieke ID’s, de opgeslagen naam is terugval en de eenheid wordt niet automatisch geïnterpreteerd. Inkoop toont de receptbasis, zonder automatische opschaling, recursieve inkoop of voorraadmutaties.
 - 2026-12-05 — `src/Inventory.tsx`: het receptveld wordt alleen getoond voor Dranken en Garneringen; verborgen `Item.recipe`-waarden blijven bewaard. Geen inhoudelijke wijziging aan dit contract.
 - 2026-12-05 — Automatische hoogte van catalogustekstvelden (`src/CatalogTextarea.tsx`, `src/catalogTextareaSizing.ts`, `src/Catalog.tsx`, `src/Catalog.css`) wijzigt uitsluitend de presentatie van bestaande waarden. Geen inhoudelijke wijziging aan dit contract.
 - 2026-12-05 — `src/Catalog.css`: uniforme visuele styling van cataloguseditorvelden en menukaartteksten. Geen inhoudelijke wijziging aan dit contract; opgeslagen waarden en Firebase-sync blijven identiek.

@@ -1,4 +1,5 @@
 import type {Item} from '../types/inventory';
+import {inventoryRecipeText} from '../data/inventoryRecipes.ts';
 import type {PurchaseLine} from '../planning/purchaseLines';
 import {matchItem} from '../planning/purchaseLines.ts';
 import {formatEventDate} from '../eventDates.ts';
@@ -14,7 +15,7 @@ export function purchaseListRows(lines:PurchaseLine[],items:Item[]):PurchaseList
  return lines.filter(line=>Number.isFinite(line.amount)&&line.amount>0).map(line=>({
   name:line.name,
   amount:quantityFormat.format(line.amount)+' '+line.unit,
-  recipe:matchItem(line.name,items,line.inventoryItemId)?.recipe?.trim()||'',
+  recipe:inventoryRecipeText(matchItem(line.name,items,line.inventoryItemId),items),
  }));
 }
 

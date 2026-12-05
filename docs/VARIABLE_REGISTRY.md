@@ -10,7 +10,7 @@
 | Voorraad koppelen aan recept of inkoop | `src/inventoryPlanning.ts` | `src/EventDetail.tsx`, `src/data/menuCatalog.ts`, `src/Inventory.tsx` |
 | Bierkeuze voor evenement / tap / fles | `src/EventDetail.tsx` | `src/planning/beerBar.ts`, `src/data/menuCatalog.ts`, `src/types/event.ts` |
 | Wijnkaart, cocktailkaart of menukaartselectie | `src/EventDetail.tsx` | `src/data/menuCatalog.ts`, `src/data/menuTemplates.ts`, `src/EventDetail.css`, `src/documents/menuHtmlPrint.ts` |
-| Inkooplijst (A4 PDF) downloaden | `src/documents/purchaseListPdf.ts` | `src/EventDetail.tsx`, `src/EventDetail.css`, `src/planning/purchaseLines.ts`, `Item.recipe` uit de inventaris |
+| Inkooplijst (A4 PDF) downloaden | `src/documents/purchaseListPdf.ts` | `src/EventDetail.tsx`, `src/EventDetail.css`, `src/planning/purchaseLines.ts`, `Item.recipe` / `Item.recipeIngredients` uit de inventaris |
 | Menukaart afdrukken A4/A5 | `src/documents/menuHtmlPrint.ts` | `src/EventDetail.tsx`, `src/EventDetail.css`, `src/data/menuTemplates.ts` |
 | Evenement aanmaken/bewerken/verwijderen | `src/main.tsx` | `src/types/event.ts`, `src/repositories/eventRepository.ts`, `src/EventDetail.tsx`, `src/cloud/storageSync.ts` |
 | Evenementplanning, paklijst, taken | `src/EventDetail.tsx` | `src/planning/eventTasks.ts`, `src/planning/beerBar.ts`, `src/inventoryPlanning.ts`, `src/types/event.ts` |
@@ -72,7 +72,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 | `defaultBeerBarPlan()`, `normalizeBeerBarPlan()`, `beerBarRequirements()`, `beerBarPacking()` | `src/planning/beerBar.ts` | Geen vaste biermerken als tapdefaults; vaste BLADE-materiaalnaam en paklijstbenodigdheden bestaan nog |
 | `MENU_TEMPLATES`, `MENU_PRINT_SIZES` | `src/data/menuTemplates.ts` | Vaste **ontwerppresets**, geen producten |
 | `printMenuHtml()` | `src/documents/menuHtmlPrint.ts` | HTML-menukaartprint A4/A5 |
-| `purchaseListRows()`, `buildPurchaseListPdf()`, `downloadPurchaseListPdf()` | `src/documents/purchaseListPdf.ts` | Lokale PDF-checklist uit actuele `PurchaseLine.amount` en `unit`, met `Item.recipe` via `matchItem()`; automatische paginering, PDF-download via Blob |
+| `purchaseListRows()`, `buildPurchaseListPdf()`, `downloadPurchaseListPdf()` | `src/documents/purchaseListPdf.ts` | Lokale PDF-checklist uit actuele `PurchaseLine.amount` en `unit`, met `inventoryRecipeText()` via `matchItem()`; automatische paginering, PDF-download via Blob |
 | `downloadQuotePdf()` | `src/documents/quotePdf.ts` | PDF-output voor offertes/documenten |
 | `getPreparationChecks()` | `src/planning/preparationChecks.ts` | Open punten per onderdeel voor de eventdetailpagina; gebruikt feiten over selectie, inkoop, paklijst en draaiboek |
 | `getEventTasks()` | `src/planning/eventTasks.ts` | Dashboard en voorbereiding |
@@ -102,6 +102,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 **Geen automatische Firestore-only migratie en geen gegarandeerde referentiële integriteit:** evenementmenu's bewaren productnamen, niet stabiele product-ID's. Hernoemen/verwijderen van catalogusproducten kan daardoor bestaande menuverwijzingen raken.
 
 ## Wijzigingscontrole
+- 2026-12-05 — `InventoryRecipeEditor` (`src/InventoryRecipeEditor.tsx`) toont een optioneel uitklapbaar recept voor Dranken/Garneringen. `Item.recipeIngredients?: InventoryRecipeIngredient[]` (`src/types/inventory.ts`) bewaart inventaris-ID, naam als terugval, hoeveelheid en eenheid. `inventoryRecipeOptions()`, `validInventoryRecipeIngredients()` en `inventoryRecipeText()` in `src/data/inventoryRecipes.ts` selecteren, valideren en formatteren de gegevens; de oude `Item.recipe` blijft vrije tekst. Inventariskaart, receptpopup, eventvoorbereiding en inkoop-PDF gebruiken de gecombineerde weergave zonder schaalfactor of voorraadmutatie.
 - 2026-12-05 — `src/Inventory.tsx`: het invoerveld voor `Item.recipe` verschijnt in de artikelpopup uitsluitend bij `draft.category` Dranken of Garneringen. Categorie wijzigen verbergt het veld zonder bestaande recepttekst te wissen. Geen inhoudelijke wijziging aan dit contract.
 - 2026-12-05 — `CatalogTextarea` (`src/CatalogTextarea.tsx`) vervangt alle vijf catalogustekstvakken; `fitCatalogTextarea()` (`src/catalogTextareaSizing.ts`) meet de teksthoogte en stelt de minimale hoogte in bij waardewijziging en breedtewijziging. Handmatig vergroten blijft behouden. Geen inhoudelijke wijziging aan dit contract.
 - 2026-12-05 — `src/Catalog.css`: de gedeelde cataloguseditorstijl geldt ook voor textarea’s (Bereidingswijze, Smaakprofiel en menukaartteksten); typografie, rand, padding en focus zijn consistent. Het menukaartteksten-fieldset gebruikt een afgerond kader. Geen inhoudelijke wijziging aan dit contract.

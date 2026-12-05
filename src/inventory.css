@@ -73,3 +73,16 @@
 
 /* Desktop inventory FAB belongs to the content area's lower-right corner, not the old 600px mobile column. */
 @media(min-width:900px){.inventory-fab{right:clamp(24px,4vw,70px);bottom:32px;z-index:20}}
+
+.inventory-recipe-editor{border:1px solid #dfcebc;border-radius:12px;background:#fffaf4;margin:12px 0;overflow:visible}
+.inventory-modal .inventory-recipe-editor-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:12px;background:#f6ebdd;color:#4b2c1d;border:0;border-radius:11px;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.inventory-recipe-editor-toggle span{display:flex;align-items:center;gap:7px}
+.inventory-recipe-editor-body{padding:12px;display:grid;gap:10px;min-width:0}
+.inventory-recipe-editor-body h3{font-size:14px;margin:0;color:#4b2c1d}
+.inventory-recipe-hint{font-size:12px;color:#786657;line-height:1.45;margin:0}
+.inventory-recipe-ingredient{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:6px;align-items:end;border-bottom:1px solid #ecdfd3;padding-bottom:10px}
+.inventory-recipe-ingredient strong{grid-column:1/-1;font-size:14px;overflow-wrap:anywhere}
+.inventory-modal .inventory-recipe-editor label{margin:0;min-width:0}
+.inventory-modal .inventory-recipe-ingredient input{width:100%;box-sizing:border-box}
+.inventory-modal .inventory-recipe-remove{height:38px;display:grid;place-items:center;border:1px solid #dfcebc;background:#fff7eb;border-radius:10px;color:#704d35;padding:4px;cursor:pointer}
+.inventory-recipe-editor textarea{width:100%;box-sizing:border-box;resize:vertical;line-height:1.45}

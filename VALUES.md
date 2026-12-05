@@ -39,7 +39,7 @@
 **Geen vaste drankproductlijst in de catalogusmodule** (`src/data/menuCatalog.ts`, `src/Catalog.tsx`). De evenementbierkaart leest de opgeslagen catalogus. **Wel nog aanwezig**:
 - `src/Inventory.tsx`: inventarisstartproducten, bierinventarisopties, prijsdefaults en huisgemaakte recepten/migratieaanvullingen.
 - `src/main.tsx`: demo-evenementen bij ontbrekende events-sleutel.
-- `src/EventDetail.tsx`: startpaklijst en startdraaiboek.
+- `src/planning/preparationPresets.ts`: optionele sjablonen voor paklijst en draaiboek per dienst, geen vaste eventtijden of aantallen per gast.
 - `src/planning/beerBar.ts`: materiaalnamen en aantallen voor BLADE-paklijst; geen vaste biermerken als tapdefaults.
 - `src/planning/workshopPricing.ts`, `src/planning/cateringPricing.ts`: vaste standaardtarieven/pakketten.
 - `src/data/menuTemplates.ts`: vaste visuele menukaartpresets (geen producten).
@@ -56,6 +56,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 
 ## Wijzigingscontrole
 - 2026-12-05 — Compactere typografie en witruimte in `src/documents/purchaseListPdf.ts`; alle producten, bestaande recepten en afvinkvakjes blijven behouden. Geen inhoudelijke wijziging aan dit contract.
+- Eventvoorbereiding: geen automatische wijziging aan bestaande handmatige paklijsten of draaiboeken. Het optionele `EventData.generatedPackingChecks` gebruikt het bestaande eventrecord; vinkjes tellen alleen voor de actuele hoeveelheid, en er is geen migratie of nieuwe opslagkey. Geen wijziging aan het exportcontract van de bestaande inkoop-PDF.
 - 2026-12-05 — Inkooplijst-PDF is een lokale, alleen-lezen export van de berekende behoefte en de bestaande vrije recepttekst (`src/documents/purchaseListPdf.ts`, `src/EventDetail.tsx`, `src/EventDetail.css`). Totale behoefte inclusief toegepaste marge, niet het tekort of afgeronde verpakkingen; geen verzonnen receptverhoudingen. Expliciete voorraadkoppelingen blijven leidend. Afvinkvakjes zijn bedoeld voor afdrukken; geen wijzigingen aan opslag, recepten, voorraad of Firebase.
 - 2026-12-05 — Inkoopbehoefte wordt uitsluitend tijdens berekening samengevoegd (`src/planning/purchaseLines.ts`, `src/EventDetail.tsx`, `src/data/stockLookup.ts`); catalogus-, inventaris- en evenementrecords blijven ongewijzigd. Expliciete voorraad-ID’s blijven leidend; alleen unieke naamkoppelingen of compatibele genormaliseerde eenheden worden gecombineerd. Geen conversie van pellets of lepels naar gewicht zonder betrouwbare factor; onbekende voorraad blijft onbekend. Voorraad en bestelkosten worden eenmaal per samengevoegde behoefte berekend. Geen nieuwe opslagkeys of Firestore-migratie.
 - 2026-12-05 — Menukaartvolgorde is per evenement een presentatievoorkeur (`src/EventDetail.tsx`, `src/types/event.ts`): `beerMenuOrder` en `wineMenuOrder` blijven behouden; overige diensten gebruiken het optionele `menuOrder`. Bestaande evenementen zonder dit veld behouden hun oorspronkelijke selectievolgorde. Herordenen wijzigt geen geselecteerde dranken, aantallen of inkoopgegevens. Geen nieuwe opslagkey of migratie; bestaande JSON-/Firestore-eventopslag blijft leidend.

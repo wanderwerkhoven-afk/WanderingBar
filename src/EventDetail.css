@@ -378,3 +378,13 @@
 .ed-purchase-download{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid #e1cfc0;border-radius:11px;background:#fff7ee;color:#68452e;cursor:pointer}
 .ed-purchase-download:hover:not(:disabled){background:#f1e1cf;border-color:#b38b6b}
 .ed-purchase-download:disabled{opacity:.5;cursor:not-allowed}
+
+/* Openstaande voorbereiding links directly to the applicable event section. */
+.ed-preparation-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.ed-preparation-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;text-align:left;background:#fff7ee;border:1px solid #e6d5c4;border-radius:10px;padding:8px 12px;color:#533321}
+.ed-preparation-list small{display:block;color:#715946;margin-top:3px}
+.ed-page [id^="ed-prep-"]{scroll-margin-top:155px}
+.ed-page [id^="ed-prep-"]:focus{outline:2px solid #966844;outline-offset:3px}
+.ed-generated-packing label{display:flex;align-items:center;gap:8px;min-height:38px;cursor:pointer}
+.ed-generated-packing input{flex:0 0 auto;accent-color:#795135}
+.ed-inline-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

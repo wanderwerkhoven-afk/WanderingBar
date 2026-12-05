@@ -18,7 +18,7 @@
 | Biertap en flesplanning | Gereed in code | `src/planning/beerBar.ts` | Maximaal 3 taps; geen hardcoded tapmerken; BLADE-paklijstmateriaal wel vast |
 | Inventarisbeheer | Gereed in code | `src/Inventory.tsx` | **Bevat nog hardcoded startproducten, prijsdefaults en migratie-aanvullingen** |
 | Evenementen / verwijderd / herstel | Gereed in code | `src/main.tsx` | **Bevat nog hardcoded demo-evenementen bij ontbrekende lokale sleutel** |
-| Evenementdetail: menu, inkoop, paklijst, planning | Gereed in code | `src/EventDetail.tsx` | **Bevat nog vaste startpaklijst en startdraaiboek** |
+| Evenementdetail: menu, inkoop, paklijst, planning | Gereed in code | `src/EventDetail.tsx` | Voorbereidingspunten en optionele dienstvoorstellen |
 | Workshop-/cateringprijzen | Gereed in code | `src/planning/workshopPricing.ts`, `src/planning/cateringPricing.ts` | Prijsdefaults zijn codeconstanten; niet automatisch catalogusproducten |
 | Offertes/facturen en menukaartprint | Gereed in code | `src/planning/*Documents.ts`, `src/planning/workshopQuotes.ts`, `src/documents/*` | Browserprint vs document-PDF onderscheiden |
 | Firestore v2-velden | Deels gereed | `src/cloud/storageSync.ts` | Alleen bij schrijven van gewijzigde/nieuwe records; legacy `value` blijft |
@@ -38,7 +38,7 @@
 - [x] Hardcoded biernamen, bier-ABV en bier-smaakprofielen uit biercatalogus-/evenementcode verwijderd.
 - [ ] **Inventarisstartdata**: `src/Inventory.tsx` bevat `seed`, `starter`, `beverageStarter`, `extraStarter`, `homemadeStarter`, `verifiedPrices` en `addBeerBarOptions()`. Eerst clouddata controleren; vervolgens veilig uitschakelen/verwijderen, zonder bestaande voorraad te wissen.
 - [ ] **Demo-evenementen**: `src/main.tsx` heeft `sampleEvents` fallback als events-sleutel ontbreekt. Na controle lege dataset expliciet ondersteunen zonder demo-injectie.
-- [ ] **Startpaklijst/draaiboek**: `src/EventDetail.tsx` heeft `DEFAULT_PACK` en `DEFAULT_SCHEDULE`. Bepaal of dit configureerbare sjablonen moeten blijven; niet verwarren met producten.
+- [x] **Startpaklijst/draaiboek**: optionele suggesties per bekende dienst in `src/planning/preparationPresets.ts`; bestaande lijsten worden niet bij openen gevuld of gewijzigd.
 - [ ] **Bierbar-materialen**: `src/planning/beerBar.ts` bevat vaste paklijstbenamingen (o.a. BLADE-biertap, ijsbak, ijsblokjes). Beslis of deze via inventarisartikelen moeten worden gekoppeld.
 - [ ] **Overige businessdefaults**: prijzen, menu-ontwerppresets en dienstopties zijn nog vaste codeconfiguratie. Alleen naar database verplaatsen als dat functioneel gewenst is.
 
@@ -689,3 +689,10 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Kop, lettergroottes en groepsruimte verkleind; afvinkvakjes en recepten behouden.
 - [x] 40 gewone producten en 26 producten met vijf tweeregelige recepten op één A4 getest; 22/22 tests en productiebuild geslaagd. Voorbeeld-PDF en 40-producten-PDF visueel gecontroleerd.
 - [ ] Download in ingelogde live-omgeving en afdruk op fysieke printer nog te verifiëren.
+
+## Inkoop en voorbereiding per evenement
+- De bestaande inkoopweergave en PDF blijven behouden; de PDF exporteert de totale behoefte.
+- [x] Overzicht toont apart wat ontbreekt in details, drankkeuze, inkoop, paklijst, draaiboek en acties; elk punt opent de juiste plek.
+- [x] Voorstellen voor draaiboek en paklijst zijn optioneel, bewerkbaar en dienstspecifiek. Automatische bierpakregels zijn los van de handmatige lijst afvinkbaar. Gewijzigde of verdwenen regels verliezen hun oude vinkje.
+- [x] Gerichte tests voor voorbereidingspunten, dienstvoorstellen en behoud van handmatige regels, plus de bestaande tests en de productiebuild.
+- [ ] Ingelogde live controle op desktop en mobiel met echte eventgegevens, waaronder synchronisatie van de nieuwe vinkjes op een tweede apparaat.

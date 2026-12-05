@@ -1,17 +1,12 @@
 import {test} from 'node:test';
 import {deepEqual,equal,ok} from 'node:assert/strict';
-import {generatedPacking,pruneGeneratedPackingChecks,suggestedPacking,suggestedSchedule} from '../src/planning/preparationPresets.ts';
+import {generatedPacking,pruneGeneratedPackingChecks,suggestedSchedule} from '../src/planning/preparationPresets.ts';
 import {SERVICE_OPTIONS} from '../src/data/menuCatalog.ts';
 
-test('each configured service has its own editable kit, with no guessed equipment counts',()=>{
- const lists=SERVICE_OPTIONS.map(service=>suggestedPacking({service}));
- equal(new Set(lists.map(list=>list.map(row=>row.name).join('|'))).size,SERVICE_OPTIONS.length);
- for(const rows of lists){
-  ok(rows.length>=3);
-  ok(rows.every((row,index)=>row.id===index+1&&row.quantity===1&&row.unit==='set'&&!row.done));
- }
- ok(!lists[4].some(row=>/biertap|ijsbak/i.test(row.name)));
- deepEqual(suggestedPacking({service:'Maatwerk'}),[]);
+test('known services retain their own schedule even without packing presets',()=>{
+ const plans=SERVICE_OPTIONS.map(service=>suggestedSchedule({service}));
+ equal(new Set(plans.map(rows=>rows[1]?.title)).size,SERVICE_OPTIONS.length);
+ ok(plans.every(rows=>rows.length===4));
 });
 
 test('schedule uses existing logistics in order, preserves overnight times and leaves unknown times blank',()=>{

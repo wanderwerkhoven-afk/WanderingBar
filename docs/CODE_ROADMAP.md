@@ -18,7 +18,7 @@
 | Biertap en flesplanning | Gereed in code | `src/planning/beerBar.ts` | Maximaal 3 taps; geen hardcoded tapmerken; BLADE-paklijstmateriaal wel vast |
 | Inventarisbeheer | Gereed in code | `src/Inventory.tsx` | **Bevat nog hardcoded startproducten, prijsdefaults en migratie-aanvullingen** |
 | Evenementen / verwijderd / herstel | Gereed in code | `src/main.tsx` | **Bevat nog hardcoded demo-evenementen bij ontbrekende lokale sleutel** |
-| Evenementdetail: menu, inkoop, paklijst, planning | Gereed in code | `src/EventDetail.tsx` | Voorbereidingspunten en optionele dienstvoorstellen |
+| Evenementdetail: menu, inkoop, paklijst, planning | Gereed in code | `src/EventDetail.tsx` | Voorbereidingspunten, inventariskeuze voor de paklijst en draaiboekvoorstellen |
 | Workshop-/cateringprijzen | Gereed in code | `src/planning/workshopPricing.ts`, `src/planning/cateringPricing.ts` | Prijsdefaults zijn codeconstanten; niet automatisch catalogusproducten |
 | Offertes/facturen en menukaartprint | Gereed in code | `src/planning/*Documents.ts`, `src/planning/workshopQuotes.ts`, `src/documents/*` | Browserprint vs document-PDF onderscheiden |
 | Firestore v2-velden | Deels gereed | `src/cloud/storageSync.ts` | Alleen bij schrijven van gewijzigde/nieuwe records; legacy `value` blijft |
@@ -38,7 +38,7 @@
 - [x] Hardcoded biernamen, bier-ABV en bier-smaakprofielen uit biercatalogus-/evenementcode verwijderd.
 - [ ] **Inventarisstartdata**: `src/Inventory.tsx` bevat `seed`, `starter`, `beverageStarter`, `extraStarter`, `homemadeStarter`, `verifiedPrices` en `addBeerBarOptions()`. Eerst clouddata controleren; vervolgens veilig uitschakelen/verwijderen, zonder bestaande voorraad te wissen.
 - [ ] **Demo-evenementen**: `src/main.tsx` heeft `sampleEvents` fallback als events-sleutel ontbreekt. Na controle lege dataset expliciet ondersteunen zonder demo-injectie.
-- [x] **Startpaklijst/draaiboek**: optionele suggesties per bekende dienst in `src/planning/preparationPresets.ts`; bestaande lijsten worden niet bij openen gevuld of gewijzigd.
+- [x] **Draaiboek**: optionele suggesties per bekende dienst in `src/planning/preparationPresets.ts`. Nieuwe paklijstregels komen uit de inventaris; bestaande lijsten worden niet bij openen gevuld of gewijzigd.
 - [ ] **Bierbar-materialen**: `src/planning/beerBar.ts` bevat vaste paklijstbenamingen (o.a. BLADE-biertap, ijsbak, ijsblokjes). Beslis of deze via inventarisartikelen moeten worden gekoppeld.
 - [ ] **Overige businessdefaults**: prijzen, menu-ontwerppresets en dienstopties zijn nog vaste codeconfiguratie. Alleen naar database verplaatsen als dat functioneel gewenst is.
 
@@ -693,6 +693,14 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 ## Inkoop en voorbereiding per evenement
 - De bestaande inkoopweergave en PDF blijven behouden; de PDF exporteert de totale behoefte.
 - [x] Overzicht toont apart wat ontbreekt in details, drankkeuze, inkoop, paklijst, draaiboek en acties; elk punt opent de juiste plek.
-- [x] Voorstellen voor draaiboek en paklijst zijn optioneel, bewerkbaar en dienstspecifiek. Automatische bierpakregels zijn los van de handmatige lijst afvinkbaar. Gewijzigde of verdwenen regels verliezen hun oude vinkje.
+- [x] Draaiboekvoorstellen zijn optioneel, bewerkbaar en dienstspecifiek. Automatische bierpakregels zijn los van de inventariskeuze afvinkbaar. Gewijzigde of verdwenen bierregels verliezen hun oude vinkje.
 - [x] Gerichte tests voor voorbereidingspunten, dienstvoorstellen en behoud van handmatige regels, plus de bestaande tests en de productiebuild.
 - [ ] Ingelogde live controle op desktop en mobiel met echte eventgegevens, waaronder synchronisatie van de nieuwe vinkjes op een tweede apparaat.
+
+## Paklijst vanuit inventaris
+- [x] Zoek en kies een bestaand inventarisartikel, vul een hoeveelheid in en gebruik de eenheid van het artikel.
+- [x] Bewaar de inventaris-ID op de paklijstregel. Bestaande regels blijven leesbaar en zijn bewust te koppelen; geen stille conversie bij een gewijzigde eenheid.
+- [x] Reguliere tests voor stabiele ID, dubbele ID, verwijderen, hernoemen, gewijzigde eenheid, ongeldige aantallen en bestaande regels. Geen voorraadmutaties of automatische koppelingen.
+- [x] 33 tests en de productiebuild geslaagd. De selectie, koppeling en gewijzigde eenheid zijn ook in een lokale DOM-test met voorbeeldartikelen gecontroleerd.
+- [ ] Standaardset voor cocktailworkshops samenstellen uit de gewenste inventarisartikelen.
+- [ ] Test met een ingelogde workspace en controleer cloudsynchronisatie op twee apparaten.

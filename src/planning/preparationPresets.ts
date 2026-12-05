@@ -3,37 +3,30 @@ import {beerBarPacking,normalizeBeerBarPlan} from './beerBar.ts';
 import type {EventData,PackingItem,ScheduleItem} from '../types/event';
 
 type ServicePreset={
- packing:readonly string[];
  startTitle:string;
  endTitle:string;
 };
 const workshop:ServicePreset={
- packing:['Workshopsets (shakers, jiggers en strainers)','Receptkaarten','Workshopglazen','Snij- en garneerset'],
  startTitle:'Start cocktailworkshop',
  endTitle:'Afronden cocktailworkshop',
 };
 const catering:ServicePreset={
- packing:['Barset (shakers, jiggers en strainers)','Cocktailglazen en serveermateriaal','Koeling voor dranken en garnering','Snij- en garneerset'],
  startTitle:'Start cocktailservice',
  endTitle:'Afronden cocktailservice',
 };
 const mobileBar:ServicePreset={
- packing:['Mobiele baropstelling','Barset (shakers, jiggers en strainers)','Cocktailglazen en serveermateriaal','Koeling voor dranken en garnering'],
  startTitle:'Mobiele cocktailbar openen',
  endTitle:'Mobiele cocktailbar sluiten',
 };
 const wine:ServicePreset={
- packing:['Wijnglazen','Openers en kurkentrekkers','Wijnkoeling en serveermateriaal'],
  startTitle:'Wijnbar openen',
  endTitle:'Wijnbar sluiten',
 };
 const beer:ServicePreset={
- packing:['Bierglazen','Flesopeners','Serveermateriaal voor bier'],
  startTitle:'Speciaalbierbar openen',
  endTitle:'Speciaalbierbar sluiten',
 };
 const gin:ServicePreset={
- packing:['G&T-glazen','Barset voor G&T','Snij- en garneerset','Koeling voor tonic en garnering'],
  startTitle:'G&T-bar openen',
  endTitle:'G&T-bar sluiten',
 };
@@ -50,13 +43,6 @@ function getPreset(service?:string):ServicePreset|undefined{
   if(kinds[0]==='G&T')return gin;
  }
  return undefined;
-}
-
-/** One checklist group per suggestion, not a calculated number of glasses or tools. */
-export function suggestedPacking(event:Pick<EventData,'service'>):PackingItem[]{
- return (getPreset(event.service)?.packing??[]).map((name,index)=>({
-  id:index+1,name,quantity:1,unit:'set',done:false,
- }));
 }
 
 type ScheduleAnchors=Pick<EventData,'service'|'arrival'|'start'|'end'|'departure'>;

@@ -39,7 +39,7 @@
 **Geen vaste drankproductlijst in de catalogusmodule** (`src/data/menuCatalog.ts`, `src/Catalog.tsx`). De evenementbierkaart leest de opgeslagen catalogus. **Wel nog aanwezig**:
 - `src/Inventory.tsx`: inventarisstartproducten, bierinventarisopties, prijsdefaults en huisgemaakte recepten/migratieaanvullingen.
 - `src/main.tsx`: demo-evenementen bij ontbrekende events-sleutel.
-- `src/planning/preparationPresets.ts`: optionele sjablonen voor paklijst en draaiboek per dienst, geen vaste eventtijden of aantallen per gast.
+- `src/planning/preparationPresets.ts`: optionele draaiboeksjablonen per dienst. Nieuwe reguliere paklijstregels gebruiken de inventaris; de aparte bierplanning berekent eigen benodigdheden.
 - `src/planning/beerBar.ts`: materiaalnamen en aantallen voor BLADE-paklijst; geen vaste biermerken als tapdefaults.
 - `src/planning/workshopPricing.ts`, `src/planning/cateringPricing.ts`: vaste standaardtarieven/pakketten.
 - `src/data/menuTemplates.ts`: vaste visuele menukaartpresets (geen producten).
@@ -55,6 +55,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 **Status:** documentatie gebaseerd op gecontroleerde GitHub-code; daadwerkelijke cloudinhoud en browsergedrag moeten afzonderlijk worden geverifieerd.
 
 ## Wijzigingscontrole
+- Inventaris in de paklijst: optioneel `PackingItem.inventoryItemId` verwijst naar de inventaris. De opgeslagen naam en eenheid blijven terugvalwaarden. Naamwijzigingen worden opgehaald via het ID; verwijderde of onduidelijke ID’s worden niet op naam hergekoppeld. De opgeslagen hoeveelheid wordt niet naar een andere eenheid geïnterpreteerd. Geen nieuwe opslagkey, automatische migratie of voorraadafboeking.
 - 2026-12-05 — Compactere typografie en witruimte in `src/documents/purchaseListPdf.ts`; alle producten, bestaande recepten en afvinkvakjes blijven behouden. Geen inhoudelijke wijziging aan dit contract.
 - Eventvoorbereiding: geen automatische wijziging aan bestaande handmatige paklijsten of draaiboeken. Het optionele `EventData.generatedPackingChecks` gebruikt het bestaande eventrecord; vinkjes tellen alleen voor de actuele hoeveelheid, en er is geen migratie of nieuwe opslagkey. Geen wijziging aan het exportcontract van de bestaande inkoop-PDF.
 - 2026-12-05 — Inkooplijst-PDF is een lokale, alleen-lezen export van de berekende behoefte en de bestaande vrije recepttekst (`src/documents/purchaseListPdf.ts`, `src/EventDetail.tsx`, `src/EventDetail.css`). Totale behoefte inclusief toegepaste marge, niet het tekort of afgeronde verpakkingen; geen verzonnen receptverhoudingen. Expliciete voorraadkoppelingen blijven leidend. Afvinkvakjes zijn bedoeld voor afdrukken; geen wijzigingen aan opslag, recepten, voorraad of Firebase.

@@ -2,10 +2,11 @@ import type {EventData} from '../types/event';
 import {parseEventDate} from '../eventDates';
 import {getServiceConcept} from './serviceConcepts';
 import {normalizeBeerBarPlan,beerBarRequirements} from './beerBar';
+import {packingItemName,type PackingInventory} from './inventoryPacking';
 export type TaskUrgency='Kritiek'|'Zeer hoog'|'Hoog'|'Gemiddeld'|'Laag'|'Datum ontbreekt';
 export type EventTask={urgency:TaskUrgency;daysUntil:number|null;key:string;eventId:number;eventTitle:string;label:string;kind:'schedule'|'packing'|'missing'|'menu'|'action';itemId?:number;priority:number;date:string;deadline?:string;action:'complete'|'open'};
 const missing=(value?:string)=>!value||!value.trim()||/^(datum|locatie) (nog invullen|onbekend)$/i.test(value.trim());
-export function getEventTasks(events:EventData[],today=new Date()):EventTask[]{
+export function getEventTasks(events:EventData[],today=new Date(),packingInventory?:PackingInventory):EventTask[]{
  const start=new Date(today.getFullYear(),today.getMonth(),today.getDate());
  const result:EventTask[]=[];
  for(const event of events){
@@ -31,7 +32,7 @@ export function getEventTasks(events:EventData[],today=new Date()):EventTask[]{
    if(concept.usesBeerPlan?!hasBeer:!(event.menu||[]).length)add('menu','menu','Drankselectie voor '+concept.name+' afronden',base+3,'open');
   }
   for(const s of event.schedule||[])if(!s.done&&s.title.trim())add('schedule','schedule:'+s.id,s.title,base+15,'complete',s.id);
-  for(const p of event.packing||[])if(!p.done&&p.quantity>0)add('packing','packing:'+p.id,p.name+' inpakken',base+12,'complete',p.id);
+  for(const p of event.packing||[])if(!p.done&&p.quantity>0)add('packing','packing:'+p.id,(packingInventory?packingItemName(p,packingInventory):p.name)+' inpakken',base+12,'complete',p.id);
  }
  return result.sort((a,b)=>a.priority-b.priority||(parseEventDate(a.date)?.getTime()??Infinity)-(parseEventDate(b.date)?.getTime()??Infinity)||a.eventTitle.localeCompare(b.eventTitle,'nl'));
 }

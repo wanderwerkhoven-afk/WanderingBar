@@ -702,7 +702,7 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Bewaar de inventaris-ID op de paklijstregel. Bestaande regels blijven leesbaar met hun bestaande koppeling; geen stille conversie bij een gewijzigde eenheid.
 - [x] Reguliere tests voor stabiele ID, dubbele ID, verwijderen, hernoemen, gewijzigde eenheid, ongeldige aantallen en bestaande regels. Geen voorraadmutaties of automatische koppelingen.
 - [x] 33 tests en de productiebuild geslaagd. De selectie, koppeling en gewijzigde eenheid zijn ook in een lokale DOM-test met voorbeeldartikelen gecontroleerd.
-- [ ] Standaardset voor cocktailworkshops samenstellen uit de gewenste inventarisartikelen.
+- [x] Standaardset voor cocktailworkshops: Bostonshaker, jigger, hawthorne strainer, barspoon en muddler per gast plus berekende workshopflesjes (zie mijlpaal Workshopvoorbereiding).
 - [ ] Test met een ingelogde workspace en controleer cloudsynchronisatie op twee apparaten.
 
 ## Recepten-PDF vanaf evenementmenukaart (5 december 2026)
@@ -788,3 +788,10 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Eén downloadicoon voor logistiek, personeelsdiensten en chronologisch draaiboek, inclusief opgeslagen omschrijvingen, voortgang en opmerkingen. Gedeelde sortering behandelt activiteiten na middernacht en zonder tijdstip.
 - [x] 63/63 tests en productiebuild geslaagd; voorbeeld-PDF lokaal visueel gecontroleerd, regressietests voor ontbrekende gegevens en paginering.
 - [ ] Ingelogde UI/downloadcontrole met echte eventgegevens en fysieke afdruk.
+
+## Workshopvoorbereiding met volle flesjes (5 december 2026)
+- [x] Automatische paklijst voor Cocktail workshop: vijf materialen per deelnemer plus dunne en dikke flesjes berekend uit de actuele drankselectie en aantallen; unieke inventariskoppeling, ontbrekende koppeling zichtbaar, handmatige regels blijven behouden.
+- [x] Dun 140 ml voor Spirits/Likeuren/Siropen; dik 100 ml voor Sappen. Deel een flesje alleen voor hele doseringen; gemengde doseringen gebruiken conservatieve best-fit. Grotere doseringen krijgen meerdere volle flesjes en een controlemelding.
+- [x] Twee wisselbare inkooplijsten en afzonderlijke PDF-bestanden: exact receptverbruik en volle flesjes. Beide zonder extra marge; voorraadaftrek en zelfmaakrecepten berekend vanuit gekozen behoefte. Andere diensten behouden hun bestaande rekenwijze.
+- [x] 69/69 tests en productiebuild geslaagd, inclusief 25 × 60 ml gin, verschillende categorieën, gedeelde ingrediënten, subrecepten, unieke inventariskoppeling en PDF’s.
+- [ ] Ingelogde controle met echte workshopartikelen, menurecepten en bestaande handmatige paklijst. Gemengde doseringen kunnen conservatief een extra flesje vragen; geen voorraadmutaties.

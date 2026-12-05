@@ -4,17 +4,17 @@ import {indexPackingInventory,packingItemName} from '../planning/inventoryPackin
 import {formatEventDate} from '../eventDates.ts';
 import {esc,wrap,serializePdf} from './pdfPrimitives.ts';
 
-type PackingListEvent={title:string;date:string};
-type PackingListRow={name:string;amount:string;done:boolean;section:'Uit de bierplanning'|'Paklijst'};
+type PackingListEvent={title:string;date:string;service?:string};
+type PackingListRow={name:string;amount:string;done:boolean;section:'Uit de bierplanning'|'Uit de workshopplanning'|'Paklijst'};
 const quantityFormat=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:6});
 
 /** Export the same names, quantities, units and order as the event tab. */
-export function packingListRows(packing:readonly PackingItem[],automatic:readonly PackingItem[],items:readonly Item[]):PackingListRow[]{
+export function packingListRows(packing:readonly PackingItem[],automatic:readonly PackingItem[],items:readonly Item[],automaticSection:Exclude<PackingListRow['section'],'Paklijst'>='Uit de bierplanning'):PackingListRow[]{
  const inventory=indexPackingInventory(items);
  const valid=(row:PackingItem)=>Number.isFinite(row.quantity)&&row.quantity>0;
  const amount=(row:PackingItem)=>[quantityFormat.format(row.quantity),row.unit].filter(Boolean).join(' ');
  return [
-  ...automatic.filter(valid).map((row):PackingListRow=>({name:row.name,amount:amount(row),done:row.done,section:'Uit de bierplanning'})),
+  ...automatic.filter(valid).map((row):PackingListRow=>({name:row.name,amount:amount(row),done:row.done,section:automaticSection})),
   ...packing.filter(valid).map((row):PackingListRow=>({name:packingItemName(row,inventory),amount:amount(row),done:row.done,section:'Paklijst'})),
  ];
 }
@@ -26,7 +26,7 @@ export function buildPackingListPdf(event:PackingListEvent,rows:readonly Packing
  const text=(s:string,x:number,baseline:number,size=10,bold=false,color='0.17 0.12 0.09')=>page.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+color+' rg 1 0 0 1 '+x+' '+baseline+' Tm ('+esc(s)+') Tj ET');
  const rule=(baseline:number)=>page.push('0.86 0.82 0.77 RG 0.5 w 42 '+baseline+' m 553 '+baseline+' l S');
  let section:PackingListRow['section']|undefined;
- const grouped=rows.some(row=>row.section==='Uit de bierplanning');
+ const grouped=rows.some(row=>row.section!=='Paklijst');
  const startPage=()=>{
   page=[];pages.push(page);section=undefined;
   text('Paklijst',42,798,19,true);

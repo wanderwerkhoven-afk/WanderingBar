@@ -419,3 +419,13 @@
 .ed-production-instructions{margin-top:6px;border-top:1px solid #ecdfd3;padding-top:8px;font-size:.875rem}
 .ed-production-instructions summary{cursor:pointer;color:#68452e;font-weight:700}
 .ed-production-instructions div{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;line-height:1.5}
+.ed-workshop-modes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.ed-workshop-modes button{border:1px solid #e2d2c1;background:#f6ede3;color:#68452e;border-radius:999px;padding:10px 15px;font-weight:700}
+.ed-workshop-modes button.active{background:#49291c;color:#fff;border-color:#49291c}
+.ed-workshop-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.ed-workshop-summary>div{display:flex;flex-direction:column;gap:5px;border:1px solid #e9d9c9;border-radius:12px;padding:12px;background:#f4e9db}
+.ed-workshop-summary small,.ed-workshop-bottle-row small{display:block;color:#816b5c}
+.ed-workshop-bottle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e9d9c9;overflow-wrap:anywhere}
+.ed-workshop-bottle-row>div:last-child{text-align:right;flex-shrink:0}
+.ed-workshop-bottles{margin:16px 0 22px}
+@media(max-width:480px){.ed-workshop-bottle-row{align-items:flex-start;flex-wrap:wrap}.ed-workshop-bottle-row>div:last-child{text-align:left}}

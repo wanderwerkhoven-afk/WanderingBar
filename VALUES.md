@@ -55,6 +55,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 **Status:** documentatie gebaseerd op gecontroleerde GitHub-code; daadwerkelijke cloudinhoud en browsergedrag moeten afzonderlijk worden geverifieerd.
 
 ## Wijzigingscontrole
+- 2026-12-05 — `src/Inventory.tsx`: het receptveld wordt alleen getoond voor Dranken en Garneringen; verborgen `Item.recipe`-waarden blijven bewaard. Geen inhoudelijke wijziging aan dit contract.
 - 2026-12-05 — Automatische hoogte van catalogustekstvelden (`src/CatalogTextarea.tsx`, `src/catalogTextareaSizing.ts`, `src/Catalog.tsx`, `src/Catalog.css`) wijzigt uitsluitend de presentatie van bestaande waarden. Geen inhoudelijke wijziging aan dit contract.
 - 2026-12-05 — `src/Catalog.css`: uniforme visuele styling van cataloguseditorvelden en menukaartteksten. Geen inhoudelijke wijziging aan dit contract; opgeslagen waarden en Firebase-sync blijven identiek.
 - 2026-12-05 — `MenuEntry.preparationMethod?: string` in `src/data/menuCatalog.ts` en `src/Catalog.tsx` bewaart optionele vrije tekst met regeleinden voor cocktail- en mocktailrecepten. Bestaande catalogusrecords zonder veld blijven geldig; geen migratie, nieuwe opslagkey of apart Firestore-pad. De bestaande catalogus-/syncflow bewaart het veld; inkoop en PDF-export blijven ongewijzigd.

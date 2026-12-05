@@ -739,3 +739,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Alle meerregelige velden passen hun minimale hoogte aan de tekst aan na typen, plakken, openen, wissen en responsieve breedtewijzigingen; handmatig vergroten blijft mogelijk.
 - [x] Gerichte sizing-regressietest, 41/41 tests en productiebuild geslaagd.
 - [ ] Visuele controle in ingelogde browser op desktop en mobiel.
+
+## Inventarisreceptveld per categorie (5 december 2026)
+- [x] Receptinvoer bij toevoegen/bewerken uitsluitend zichtbaar voor Dranken en Garneringen; bestaande recepttekst blijft behouden bij categorieomschakeling.
+- [ ] Ingelogde browsercontrole van de vier categorieën.
+
+- [x] 41/41 tests en productiebuild geslaagd.

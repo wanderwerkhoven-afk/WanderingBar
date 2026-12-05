@@ -704,3 +704,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] 33 tests en de productiebuild geslaagd. De selectie, koppeling en gewijzigde eenheid zijn ook in een lokale DOM-test met voorbeeldartikelen gecontroleerd.
 - [ ] Standaardset voor cocktailworkshops samenstellen uit de gewenste inventarisartikelen.
 - [ ] Test met een ingelogde workspace en controleer cloudsynchronisatie op twee apparaten.
+
+## Recepten-PDF vanaf evenementmenukaart (5 december 2026)
+- [x] Rechts uitgelijnd downloadicoon in beide menukaartvarianten, actief bij minimaal één geselecteerd recept met ingrediënten.
+- [x] Compact A4 met gekozen menuvolgorde en opgeslagen ingrediënten/hoeveelheden per glas; ontbrekende recepten expliciet gemeld, langere recepten krijgen vervolgpagina’s.
+- [x] 37/37 tests en productiebuild geslaagd; voorbeeld-PDF met zes recepten en zes ingrediënten per recept visueel gecontroleerd op één A4. Inkoop-PDF-regressietests blijven geslaagd.
+- [ ] Klik/download met echte ingelogde evenementgegevens en afdruk op fysieke printer nog te verifiëren.

@@ -707,7 +707,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 
 ## Recepten-PDF vanaf evenementmenukaart (5 december 2026)
 - [x] Rechts uitgelijnd downloadicoon in beide menukaartvarianten, actief bij minimaal één geselecteerd recept met ingrediënten.
-- [x] Compact A4 met gekozen menuvolgorde en opgeslagen ingrediënten/hoeveelheden per glas; ontbrekende recepten expliciet gemeld, langere recepten krijgen vervolgpagina’s.
+- [x] Compact A4 in twee kolommen (1 links, 2 rechts, volgende rij 3 en 4) met dezelfde gekozen menuvolgorde als de menukaart-PDF en opgeslagen ingrediënten/hoeveelheden per glas; ontbrekende recepten expliciet gemeld, langere recepten krijgen vervolgpagina’s.
+- [x] 39/39 tests en productiebuild geslaagd; nieuwe regressietests controleren de herordende posities in de PDF en volledige ingrediënten bij lange receptparen. Voorbeeld met zes recepten visueel gecontroleerd op één A4.
 - [x] 37/37 tests en productiebuild geslaagd; voorbeeld-PDF met zes recepten en zes ingrediënten per recept visueel gecontroleerd op één A4. Inkoop-PDF-regressietests blijven geslaagd.
 - [ ] Klik/download met echte ingelogde evenementgegevens en afdruk op fysieke printer nog te verifiëren.
 

@@ -22,9 +22,10 @@ export function buildRecipePdf(event:RecipeEvent,entries:MenuEntry[]):Uint8Array
  const rows=recipeRows(entries);
  if(!rows.some(row=>row.ingredients.length))throw new Error('Er zijn geen recepten met ingrediënten geselecteerd.');
  const pages:string[][]=[];let page:string[]=[];let y=0,top=0;
- const bottom=53;
+ const bottom=53,left=42,right=553,columnGap=21,columnWidth=(right-left-columnGap)/2;
+ const columnX=[left,left+columnWidth+columnGap],amountOffset=165;
  const text=(s:string,x:number,baseline:number,size=10,bold=false,color='0.17 0.12 0.09')=>page.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+color+' rg 1 0 0 1 '+x+' '+baseline+' Tm ('+esc(s)+') Tj ET');
- const rule=(baseline:number)=>page.push('0.86 0.82 0.77 RG 0.5 w 42 '+baseline+' m 553 '+baseline+' l S');
+ const rule=(baseline:number,x=left,end=right)=>page.push('0.86 0.82 0.77 RG 0.5 w '+x+' '+baseline+' m '+end+' '+baseline+' l S');
  const startPage=()=>{
   page=[];pages.push(page);
   text('Recepten',42,798,19,true);
@@ -36,30 +37,47 @@ export function buildRecipePdf(event:RecipeEvent,entries:MenuEntry[]):Uint8Array
   text([formatEventDate(event.date),'Hoeveelheden per glas'].filter(Boolean).join('  |  '),42,headerY-1,9,false,'0.38 0.32 0.28');
   rule(headerY-10);y=headerY-29;top=y;
  };
- const heading=(row:RecipeRow,continued=false)=>{
-  const lines=wrap(row.name+(continued?' (vervolg)':''),511,12);
-  for(const line of lines){if(y<bottom)startPage();text(line,42,y,12,true);y-=15}
- };
- startPage();
- for(const row of rows){
-  const ingredients=row.ingredients.map(item=>({names:wrap(item.name,365,10),amounts:wrap(item.amount,125,10)}));
-  const headingHeight=wrap(row.name,511,12).length*15;
-  const contentHeight=ingredients.length?ingredients.reduce((sum,item)=>sum+Math.max(item.names.length,item.amounts.length)*12,0):12;
-  const height=headingHeight+contentHeight+11;
-  if((height<=top-bottom&&y-height<bottom)||y-headingHeight-12<bottom)startPage();
-  heading(row);
-  if(!ingredients.length){text('Geen ingrediënten vastgelegd.',53,y,9,false,'0.38 0.32 0.28');y-=12}
-  for(const item of ingredients){
-   const count=Math.max(item.names.length,item.amounts.length);
-   if(count*12<=top-bottom-30&&y-count*12<bottom){startPage();heading(row,true)}
-   for(let i=0;i<count;i++){
-    if(y<bottom){startPage();heading(row,true)}
-    if(item.names[i])text(item.names[i],53,y,10);
-    if(item.amounts[i])text(item.amounts[i],428,y,10,true);
-    y-=12;
-   }
+ type Line={name?:string;amount?:string;heading?:boolean;notice?:boolean;height:number};
+ const cards=rows.map(row=>{
+  const lines:Line[]=wrap(row.name,columnWidth,12).map(name=>({name,heading:true,height:15}));
+  for(const item of row.ingredients){
+   const names=wrap(item.name,amountOffset-15,10);
+   const amounts=wrap(item.amount,columnWidth-amountOffset-4,10);
+   for(let i=0;i<Math.max(names.length,amounts.length);i++)lines.push({name:names[i],amount:amounts[i],height:12});
   }
-  rule(y+4);y-=11;
+  if(!row.ingredients.length)lines.push({name:'Geen ingrediënten vastgelegd.',notice:true,height:12});
+  return {row,lines,height:lines.reduce((sum,line)=>sum+line.height,0),position:0};
+ });
+ startPage();
+ // Match the menu grid: 1 left, 2 right, then 3 left, 4 right.
+ // Keep each pair together when it fits; unusually long cards flow onto new pages.
+ for(let index=0;index<cards.length;index+=2){
+  const pair=cards.slice(index,index+2);
+  const pairHeight=Math.max(...pair.map(card=>card.height))+15;
+  if(y<top&&y-Math.min(pairHeight,top-bottom)<bottom)startPage();
+  while(pair.some(card=>card.position<card.lines.length)){
+   const rowY=y;
+   let lowest=rowY;
+   for(const [column,card] of pair.entries()){
+    if(card.position>=card.lines.length)continue;
+    const x=columnX[column];let cursor=rowY;
+    if(card.position>0){
+     const label=wrap(card.row.name,columnWidth,11)[0];
+     const continuation=wrap(label+' (vervolg)',columnWidth,11);
+     for(const line of continuation){text(line,x,cursor,11,true);cursor-=14}
+    }
+    while(card.position<card.lines.length&&cursor>=bottom){
+     const line=card.lines[card.position++];
+     if(line.name)text(line.name,x+(line.heading?0:5),cursor,line.heading?12:line.notice?9:10,!!line.heading,line.notice?'0.38 0.32 0.28':undefined);
+     if(line.amount)text(line.amount,x+amountOffset,cursor,10,true);
+     cursor-=line.height;
+    }
+    rule(cursor+4,x,x+columnWidth);
+    lowest=Math.min(lowest,cursor);
+   }
+   y=lowest-15;
+   if(pair.some(card=>card.position<card.lines.length))startPage();
+  }
  }
  for(const [index,commands] of pages.entries()){
   page=commands;rule(43);text('Wandering Bar  |  Recepturen per glas',42,29,8,false,'0.42 0.36 0.31');

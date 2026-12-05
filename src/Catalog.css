@@ -4,7 +4,12 @@
 .catalog-back{border:1px solid #d9cec2;background:#fff8ef;color:#4b3427;border-radius:10px;padding:10px 14px;cursor:pointer}
 .catalog-editor{background:#fffaf4;border:1px solid #e8ded2;border-radius:18px;padding:clamp(16px,3vw,32px);width:100%;max-width:880px;display:grid;gap:16px}
 .catalog-editor h3{font-family:Georgia,serif;font-size:26px;margin:0 0 4px}
-.catalog-editor label{display:grid;gap:5px}.catalog-editor input,.catalog-editor select{min-width:0;width:100%;padding:10px;border:1px solid #d7c8b8;border-radius:8px;background:white}.catalog-ingredient{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 36px;gap:5px}.catalog-ingredient button{padding:5px}.catalog-actions{display:flex;justify-content:flex-end;gap:10px}.catalog-actions button:last-child{background:#4b3427;color:white}
+.catalog-editor label{display:grid;gap:5px}.catalog-editor input,.catalog-editor select,.catalog-editor textarea{min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #d7c8b8;border-radius:8px;background:white;font:inherit;color:inherit}
+.catalog-editor textarea{resize:vertical;line-height:1.45}
+.catalog-editor :is(input,select,textarea):focus-visible{outline:2px solid #d7a878;outline-offset:2px;border-color:#9c7152}
+.catalog-menu-descriptions{min-width:0;margin:0;padding:12px 14px 14px;display:grid;gap:12px;border:1px solid #e4d1c0;border-radius:12px}
+.catalog-menu-descriptions legend{padding:0 6px;color:#4a3325;font-weight:600}
+.catalog-menu-descriptions .catalog-photo-hint{margin:0;line-height:1.45}.catalog-ingredient{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 36px;gap:5px}.catalog-ingredient button{padding:5px}.catalog-actions{display:flex;justify-content:flex-end;gap:10px}.catalog-actions button:last-child{background:#4b3427;color:white}
 .catalog-wine-filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.catalog-wine-filters input,.catalog-wine-filters select{padding:10px 12px;border:1px solid #dac9b9;border-radius:8px;background:#fff;color:#493426;min-width:190px;max-width:100%}.catalog-wine-filters input{flex:1}
 
 /* Responsive product tiles: consistent heights, editorial typography, and calm spacing. */

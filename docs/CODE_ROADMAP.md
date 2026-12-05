@@ -728,3 +728,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Optioneel meerregelig invoerveld na ingrediënten per glas, ook bij bewerken; ingevulde bereiding uitklapbaar op de kaart.
 - [x] Regressietest voor behouden tekst en regeleinden via catalogusopslag en Firestore-serialisatie, wissen en compatibiliteit met bestaande records. 40/40 tests en productiebuild geslaagd.
 - [ ] Ingelogde UI- en cross-device synchronisatiecontrole; recepten-PDF is in deze wijziging niet aangepast.
+
+## Cataloguseditor — consistente invoervelden (5 december 2026)
+- [x] Input, select en textarea delen dezelfde huisstijl, focusindicatie en breedte; meerregelige tekstvelden blijven verticaal verstelbaar. Menukaartteksten krijgen een afgerond kader.
+- [ ] Ingelogde visuele controle op mobiel en desktop.
+
+- [x] 40/40 tests en productiebuild geslaagd; lokale browsercontrole niet beschikbaar.

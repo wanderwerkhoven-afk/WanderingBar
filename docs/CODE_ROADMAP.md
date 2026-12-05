@@ -782,3 +782,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Compacte A4-checklist met evenementnaam, datum, handmatige en berekende bierregels, actuele namen, aantallen, eenheden en bestaande vinkjes. Lange lijsten krijgen vervolgpagina’s.
 - [x] 60/60 tests en productiebuild geslaagd, inclusief naamkoppeling, afvinkstatus, paginering en lege export.
 - [ ] Download in een ingelogd evenement en afdruk op fysieke printer nog te verifiëren.
+
+## Gecombineerde eventplanning en draaiboek-PDF (5 december 2026)
+- [x] Draaiboek inclusief bewerking en dienstvoorstellen verplaatst van Overzicht naar Planning & logistiek; voorbereidingspunt springt naar de nieuwe locatie.
+- [x] Eén downloadicoon voor logistiek, personeelsdiensten en chronologisch draaiboek, inclusief opgeslagen omschrijvingen, voortgang en opmerkingen. Gedeelde sortering behandelt activiteiten na middernacht en zonder tijdstip.
+- [x] 63/63 tests en productiebuild geslaagd; voorbeeld-PDF lokaal visueel gecontroleerd, regressietests voor ontbrekende gegevens en paginering.
+- [ ] Ingelogde UI/downloadcontrole met echte eventgegevens en fysieke afdruk.

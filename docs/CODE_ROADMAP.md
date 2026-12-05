@@ -776,3 +776,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [ ] Ingelogde visuele controle op desktop en mobiel.
 
 - [x] 56/56 tests en productiebuild geslaagd, inclusief scheiding inkoop/productie, volgorde subrecepten en controle/handmatige status.
+
+## Paklijst-PDF (5 december 2026)
+- [x] Downloadicoon rechts naast de titel Paklijst, gelijk aan Inkoop en Menukaart; uitgeschakeld zonder positieve aantallen.
+- [x] Compacte A4-checklist met evenementnaam, datum, handmatige en berekende bierregels, actuele namen, aantallen, eenheden en bestaande vinkjes. Lange lijsten krijgen vervolgpagina’s.
+- [x] 60/60 tests en productiebuild geslaagd, inclusief naamkoppeling, afvinkstatus, paginering en lege export.
+- [ ] Download in een ingelogd evenement en afdruk op fysieke printer nog te verifiëren.

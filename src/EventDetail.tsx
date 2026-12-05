@@ -7,6 +7,7 @@ import {useEffect,useMemo,useState,useRef} from 'react';
 import {flushSync} from 'react-dom';
 import {Beer,Download} from 'lucide-react';
 import {downloadPurchaseListPdf} from './documents/purchaseListPdf';
+import {downloadPackingListPdf,packingListRows} from './documents/packingListPdf';
 import {downloadRecipePdf,selectRecipeEntries} from './documents/recipePdf';
 import {eventProductionSections} from './planning/eventProduction';
 import {getServiceConcept} from './planning/serviceConcepts';
@@ -243,6 +244,7 @@ const purchaseRows=[
  ...productionSections.production.map(({kind})=>({category:kind==='check'?'check' as const:'make' as const})),
 ];
 const packingAuto=generatedPacking(event);
+const packingPdfRows=packingListRows(packing,packingAuto,stockItems);
 const packingCount=packing.filter(item=>item.quantity>0).length+packingAuto.length;
 const packedCount=packing.filter(item=>item.quantity>0&&item.done).length+packingAuto.filter(item=>item.done).length;
 const existingName=(text:string)=>text.trim().replace(/\s+/g,' ').toLocaleLowerCase('nl');
@@ -317,7 +319,7 @@ return <section className="ed-page">
   {instructions&&<details className="ed-production-instructions"><summary>{kind==='automatic'?'Bereidingswijze':'Receptbasis / instructies'}</summary><div>{instructions}</div></details>}
  </article>)}
  </section>}
-{tab==='Paklijst'&&<div className="ed-panel"><h2 id="ed-prep-packing" tabIndex={-1}>Paklijst</h2>
+{tab==='Paklijst'&&<div className="ed-panel"><div className="ed-purchase-heading"><h2 id="ed-prep-packing" tabIndex={-1}>Paklijst</h2><button type="button" className="ed-purchase-download" aria-label="Download paklijst als PDF" title="Download paklijst als PDF" disabled={!packingPdfRows.length} onClick={()=>{try{downloadPackingListPdf(event,packingPdfRows)}catch(error){window.alert(error instanceof Error?error.message:'Paklijst genereren mislukt.')}}}><Download size={21} aria-hidden="true"/></button></div>
 {packingAuto.length>0&&<div className="ed-stock-line ed-generated-packing"><h3>Uit de bierplanning</h3>{packingAuto.map(item=><label key={item.key}><input type="checkbox" checked={item.done} onChange={e=>toggleGenerated(item.key,item.quantity,e.target.checked)}/>{item.quantity} {item.unit} · {item.name}</label>)}<p className="ed-muted">Wijzigt de hoeveelheid, dan moet je de regel opnieuw afvinken. Handmatige regels blijven ongewijzigd.</p></div>}
 <p>{packedCount} van {packingCount} ingepakt</p><progress max={Math.max(1,packingCount)} value={packedCount}/>
 <InventoryPackingList packing={packing} items={stockItems} onChange={next=>patch({packing:next})}/></div>}

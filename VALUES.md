@@ -55,6 +55,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 **Status:** documentatie gebaseerd op gecontroleerde GitHub-code; daadwerkelijke cloudinhoud en browsergedrag moeten afzonderlijk worden geverifieerd.
 
 ## Wijzigingscontrole
+- 2026-12-05 — Menukaartvolgorde is per evenement een presentatievoorkeur (`src/EventDetail.tsx`, `src/types/event.ts`): `beerMenuOrder` en `wineMenuOrder` blijven behouden; overige diensten gebruiken het optionele `menuOrder`. Bestaande evenementen zonder dit veld behouden hun oorspronkelijke selectievolgorde. Herordenen wijzigt geen geselecteerde dranken, aantallen of inkoopgegevens. Geen nieuwe opslagkey of migratie; bestaande JSON-/Firestore-eventopslag blijft leidend.
 - 2026-12-01 — Mail Studio-editorvelden visueel gegroepeerd en responsief uitgelijnd. Geen wijziging aan lokale opslag, Firebase, Firestore, mailverzendflow of gegevenscontracten.
 - 2026-12-01 — De EmailJS-verzendknop gebruikt een eigen laad-, succes- en foutanimatie. Foutdetails blijven zichtbaar als melding; succes staat op de knop. Geen wijziging aan data- of opslagcontracten.
 - 2026-12-01 — EmailJS gebruikt nu template-ID `template_qigfafu`; SMTP-inloggegevens en serviceconfiguratie blijven in EmailJS. Geen wijziging aan de mail- of opslagarchitectuur.

@@ -669,3 +669,6 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - De offertepreview in EventDetail biedt ‘Offerte-mail opstellen’ voor catering, workshop en maatwerk. Het nieuwe concept neemt de bewaarde voorstelregels, prijsregels, btw-samenvatting, geldigheid en offertenummer over en koppelt de draft terug aan evenement en offerte.
 - Contact e-mail is optioneel toegevoegd aan eventdetails; een bestaand e-mailadres vult het concept vooraf in. De gebruiker beoordeelt en verstuurt de mail handmatig vanuit de editor.
 - EmailJS verstuurt nog geen PDF-bijlage; er is ook geen gepubliceerde offerte-URL. De mail toont daarom de offertegegevens direct en verbergt de CTA zolang er geen veilige URL is.
+
+## Menukaartvolgorde voor alle evenementen
+- 2026-12-05 — Gereed in code: menukaart herordenen voor alle evenementtypen bij twee of meer geselecteerde dranken (`src/EventDetail.tsx`, `src/types/event.ts`). Herstellen en PDF volgen dezelfde volgorde; bestaande bier- en wijnvolgordes blijven behouden. Lokale `npm test` (8/8), `npm run build` en gerichte volgordecontroles (algemeen, bier en wijn; wisselen, herstellen, nieuwe/verwijderde dranken) geslaagd. Browser- en live-cloudverificatie staan nog open.

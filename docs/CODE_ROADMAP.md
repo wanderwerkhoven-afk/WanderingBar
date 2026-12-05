@@ -678,3 +678,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Hoofdletter-/spatieverschillen, gekoppelde versus ongekoppelde ingrediënten, bekende volume-/gewichtsconversies en productverpakkingen met bekende inhoud ondersteund; afwijkende expliciete IDs en niet-converteerbare eenheden niet automatisch samengevoegd.
 - [x] Lokale tests (15/15) en productiebuild geslaagd; gerichte regressietests voor Dry-ice, Honingstroop, Soya licithine, Appelsap, marge/voorraad en ambigue koppelingen.
 - [ ] Echte evenementgegevens en browserweergave controleren; bestaande recepten en inventaris zijn niet gemigreerd of gewijzigd.
+
+## Inkooplijst als PDF (5 december 2026)
+- [x] Downloadicoon rechts van ‘Voorraad & automatische inkoop’ in EventDetail; uitgeschakeld als er geen positieve behoefte is.
+- [x] Directe A4 PDF-download uit de geconsolideerde inkooplijst, met afdrukbare checkbox per product, totale benodigde hoeveelheid in bestaande eenheid, en het opgeslagen inventarisrecept onder het product. Lange lijsten/recepten lopen door op vervolgpagina’s.
+- [x] 20/20 lokale tests en productiebuild geslaagd; voorbeeld-PDF met recepten geopend, tekst geëxtraheerd en visueel gecontroleerd. Geen nieuwe afhankelijkheden.
+- [ ] Live klik/download op desktop en mobiel met echte evenementdata nog te verifiëren.

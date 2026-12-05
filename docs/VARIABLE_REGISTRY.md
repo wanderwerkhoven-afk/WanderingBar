@@ -10,6 +10,7 @@
 | Voorraad koppelen aan recept of inkoop | `src/inventoryPlanning.ts` | `src/EventDetail.tsx`, `src/data/menuCatalog.ts`, `src/Inventory.tsx` |
 | Bierkeuze voor evenement / tap / fles | `src/EventDetail.tsx` | `src/planning/beerBar.ts`, `src/data/menuCatalog.ts`, `src/types/event.ts` |
 | Wijnkaart, cocktailkaart of menukaartselectie | `src/EventDetail.tsx` | `src/data/menuCatalog.ts`, `src/data/menuTemplates.ts`, `src/EventDetail.css`, `src/documents/menuHtmlPrint.ts` |
+| Inkooplijst (A4 PDF) downloaden | `src/documents/purchaseListPdf.ts` | `src/EventDetail.tsx`, `src/EventDetail.css`, `src/planning/purchaseLines.ts`, `Item.recipe` uit de inventaris |
 | Menukaart afdrukken A4/A5 | `src/documents/menuHtmlPrint.ts` | `src/EventDetail.tsx`, `src/EventDetail.css`, `src/data/menuTemplates.ts` |
 | Evenement aanmaken/bewerken/verwijderen | `src/main.tsx` | `src/types/event.ts`, `src/repositories/eventRepository.ts`, `src/EventDetail.tsx`, `src/cloud/storageSync.ts` |
 | Evenementplanning, paklijst, taken | `src/EventDetail.tsx` | `src/planning/eventTasks.ts`, `src/planning/beerBar.ts`, `src/inventoryPlanning.ts`, `src/types/event.ts` |
@@ -68,6 +69,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 | `defaultBeerBarPlan()`, `normalizeBeerBarPlan()`, `beerBarRequirements()`, `beerBarPacking()` | `src/planning/beerBar.ts` | Geen vaste biermerken als tapdefaults; vaste BLADE-materiaalnaam en paklijstbenodigdheden bestaan nog |
 | `MENU_TEMPLATES`, `MENU_PRINT_SIZES` | `src/data/menuTemplates.ts` | Vaste **ontwerppresets**, geen producten |
 | `printMenuHtml()` | `src/documents/menuHtmlPrint.ts` | HTML-menukaartprint A4/A5 |
+| `purchaseListRows()`, `buildPurchaseListPdf()`, `downloadPurchaseListPdf()` | `src/documents/purchaseListPdf.ts` | Lokale PDF-checklist uit actuele `PurchaseLine.amount` en `unit`, met `Item.recipe` via `matchItem()`; automatische paginering, PDF-download via Blob |
 | `downloadQuotePdf()` | `src/documents/quotePdf.ts` | PDF-output voor offertes/documenten |
 | `getEventTasks()` | `src/planning/eventTasks.ts` | Dashboard en voorbereiding |
 | `parseEventDate()`, `formatEventDate()`, `nextUpcomingEvent()` | `src/eventDates.ts` | Datumweergave en eerstvolgende evenement |
@@ -96,6 +98,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 **Geen automatische Firestore-only migratie en geen gegarandeerde referentiële integriteit:** evenementmenu's bewaren productnamen, niet stabiele product-ID's. Hernoemen/verwijderen van catalogusproducten kan daardoor bestaande menuverwijzingen raken.
 
 ## Wijzigingscontrole
+- 2026-12-05 — Inkooplijst-PDF: `EventDetail.tsx` toont een rechts uitgelijnd downloadicoon naast de titel, uitgeschakeld zonder positieve behoefte. `downloadPurchaseListPdf(event,lines,stockItems)` gebruikt de reeds geconsolideerde inkoopregels en het actuele inventarisrecept. `purchaseListRows()` bewaart totale benodigde hoeveelheid (incl. toegepaste marge, vóór voorraadaftrek) in de oorspronkelijke eenheid; `buildPurchaseListPdf()` maakt A4-pagina’s met afvinkvakjes, receptregels en paginanummering. Geen hardcoded recepten of nieuwe opslagvelden.
 - 2026-12-05 — Inkoop: `EventDetail.tsx` levert losse receptbehoeften aan `purchaseLines()` (via `inventoryPlanning.ts`); `aggregateNeeds()` in `src/planning/purchaseLines.ts` lost voorraad-ID/naam op, normaliseert hoofdletters/spaties en eenheden, en telt compatibele hoeveelheden per product op voordat marge, voorraad, verpakking en kosten worden berekend. `findStock()` normaliseert ook interne spaties; expliciete ID’s blijven leidend, ongeldige of ambigue verwijzingen blijven onbekend. React-sleutels bevatten ook de voorraad-ID. `tests/purchaseLines.test.mjs` test de inkoopberekening; batchboekingen blijven in `inventoryPlanning.ts`.
 - 2026-12-05 — Menukaartvolgorde bij alle diensten: `src/EventDetail.tsx` toont de bestaande sleep- en herstelbediening bij minimaal twee afdrukbare dranken. `currentMenuOrder` / `setMenuOrder()` gebruiken `EventData.wineMenuOrder` voor wijn, `beerMenuOrder` voor speciaalbier en het nieuwe optionele `menuOrder?: string[]` voor overige diensten (`src/types/event.ts`). `orderedBeerNames` behoudt actuele opgeslagen namen en voegt nieuwe selecties achteraan toe; `arrangedMenuItems` bepaalt voor alle diensten de kaartpreview en PDF-afdruk. `patch()` bewaart de volgorde via de bestaande eventrepository en JSON-/Firestore-sync; selectie, aantallen en inkoop blijven ongewijzigd.
 - 2026-12-01 — Mail Studio-velden gegroepeerd onder Ontvangers, Berichtinhoud, Huisstijl en Extra onderdelen; styling voor brede en smalle schermen bijgewerkt. `src/MailStudio.tsx`, `src/MailStudio.css`. Geen wijziging aan data- of opslagcontracten.

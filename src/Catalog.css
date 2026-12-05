@@ -5,7 +5,7 @@
 .catalog-editor{background:#fffaf4;border:1px solid #e8ded2;border-radius:18px;padding:clamp(16px,3vw,32px);width:100%;max-width:880px;display:grid;gap:16px}
 .catalog-editor h3{font-family:Georgia,serif;font-size:26px;margin:0 0 4px}
 .catalog-editor label{display:grid;gap:5px}.catalog-editor input,.catalog-editor select,.catalog-editor textarea{min-width:0;width:100%;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #d7c8b8;border-radius:8px;background:white;font:inherit;color:inherit}
-.catalog-editor textarea{resize:vertical;line-height:1.45}
+.catalog-editor textarea{resize:vertical;line-height:1.45;overflow-y:auto}
 .catalog-editor :is(input,select,textarea):focus-visible{outline:2px solid #d7a878;outline-offset:2px;border-color:#9c7152}
 .catalog-menu-descriptions{min-width:0;margin:0;padding:12px 14px 14px;display:grid;gap:12px;border:1px solid #e4d1c0;border-radius:12px}
 .catalog-menu-descriptions legend{padding:0 6px;color:#4a3325;font-weight:600}

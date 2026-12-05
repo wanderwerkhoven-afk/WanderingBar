@@ -734,3 +734,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [ ] Ingelogde visuele controle op mobiel en desktop.
 
 - [x] 40/40 tests en productiebuild geslaagd; lokale browsercontrole niet beschikbaar.
+
+## Automatische hoogte catalogustekstvelden (5 december 2026)
+- [x] Alle meerregelige velden passen hun minimale hoogte aan de tekst aan na typen, plakken, openen, wissen en responsieve breedtewijzigingen; handmatig vergroten blijft mogelijk.
+- [x] Gerichte sizing-regressietest, 41/41 tests en productiebuild geslaagd.
+- [ ] Visuele controle in ingelogde browser op desktop en mobiel.

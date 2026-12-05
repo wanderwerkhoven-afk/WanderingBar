@@ -92,3 +92,8 @@
 .catalog-save-toast span{font-size:18px;color:#e6c69c}
 
 .catalog-stock-status{font-size:12px;font-weight:600;color:#684c37;padding:7px 12px;background:#f4e9db;border-radius:10px;margin:8px 0}
+
+.catalog-preparation{margin:4px 0 8px;padding:9px 10px;border:1px solid #e4d1c0;border-radius:10px;background:#fffaf4;color:#68452e;font-size:.875rem}
+.catalog-preparation summary{font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.catalog-preparation summary:focus-visible{outline:2px solid #d7a878;outline-offset:3px;border-radius:3px}
+.catalog-product-card .catalog-preparation p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;display:block;max-height:none;overflow:visible;-webkit-line-clamp:unset}

@@ -38,6 +38,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 | `MenuKind`, `MenuEntry` | `src/data/menuCatalog.ts` | Catalog, EventDetail, storageSync; types: Cocktail, Mocktail, Wijn, Speciaalbier, G&T |
 | `MenuEntry.name` | `src/data/menuCatalog.ts` | Huidige catalogus-Firestore-document-ID via `encodeURIComponent(name)`; hernoemen kan dus documentidentiteit veranderen |
 | `MenuEntry.ingredients` | `src/data/menuCatalog.ts` | Recepten, menukaart, berekening benodigdheden |
+| `MenuEntry.preparationMethod?: string` | `src/data/menuCatalog.ts`, `src/Catalog.tsx` | Optionele vrije, meerregelige bereidingswijze voor cocktails/mocktails; editor en uitklapbare cataloguskaart, via bestaande catalogusopslag en sync |
 | `tasteProfile`, `alcoholPercentage`, `wineCategory`, `grapes`, `country`, `region` | `src/data/menuCatalog.ts` | Productweergave, filters, wijn-/bierkaart |
 | `sourceUrl`, `imageUrl`, `image` | `src/data/menuCatalog.ts` | Productpagina, directe afbeeldingslink, geüploade base64-foto; upload heeft voorrang |
 | `SERVICE_OPTIONS`, `serviceMenuKinds()` | `src/data/menuCatalog.ts` | Diensten en toegestane cataloguscategorieën |

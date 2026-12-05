@@ -723,3 +723,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [ ] Visuele controle met ingelogde evenementgegevens op desktop en mobiel.
 
 - [x] 37/37 tests, productiebuild en lokale markupcontrole (gekoppelde en ongekoppelde regels) geslaagd.
+
+## Bereidingswijze in cocktail-/mocktailcatalogus (5 december 2026)
+- [x] Optioneel meerregelig invoerveld na ingrediënten per glas, ook bij bewerken; ingevulde bereiding uitklapbaar op de kaart.
+- [x] Regressietest voor behouden tekst en regeleinden via catalogusopslag en Firestore-serialisatie, wissen en compatibiliteit met bestaande records. 40/40 tests en productiebuild geslaagd.
+- [ ] Ingelogde UI- en cross-device synchronisatiecontrole; recepten-PDF is in deze wijziging niet aangepast.

@@ -88,3 +88,7 @@
 .inventory-recipe-editor textarea{width:100%;box-sizing:border-box;resize:vertical;line-height:1.45}
 
 .inventory-recipe-yield{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.inventory-recipe-yield input{width:100%}
+
+.inventory-recipe-basis{display:grid;gap:6px;background:#f7eee4;border:1px solid #e4d1c0;border-radius:10px;padding:10px;color:#4b2c1d}
+.inventory-recipe-basis-confirm{display:grid;gap:6px;font-size:12px;line-height:1.45}.inventory-recipe-basis-confirm p{margin:0}
+.inventory-modal .inventory-recipe-basis-confirm-button{border:1px solid #cdb8a3;background:#fffaf4;color:#4b2c1d;border-radius:8px;padding:8px;font:inherit;font-weight:700;cursor:pointer}

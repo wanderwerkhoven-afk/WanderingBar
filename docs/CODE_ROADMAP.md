@@ -760,3 +760,11 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [ ] Ingelogde end-to-end controle met echte event- en inventarisgegevens.
 
 - [x] 50/50 tests en productiebuild geslaagd, inclusief marge/voorraad, gedeelde ingrediënten, subrecepten, eenheidsconversie, onzekere koppelingen en PDF.
+
+## Gestandaardiseerde literbasis (5 december 2026)
+- [x] Vloeibare recepten hebben vaste referentie 1.000 ml bereid eindproduct; niet-vloeibare garneringen behouden passende opbrengsteenheid.
+- [x] Bekende volumetrische recepten worden bij openen van de editor proportioneel omgerekend; bestaande onzekere opbrengsten moeten bevestigd worden, geen automatische migratie.
+- [x] Regressietests voor standaardisatie, compatibiliteit en identieke eventberekening voor oude/nieuwe basis.
+- [ ] Live controle met ingelogde gegevens.
+
+- [x] 53/53 tests en productiebuild geslaagd.

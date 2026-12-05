@@ -30,3 +30,35 @@ export function inventoryRecipeText(item:Item|undefined,items:readonly Item[]=[]
   inventoryRecipeIngredientName(row,items)+' – '+numberFormat.format(row.amount)+' '+row.unit)].join('\n'):'';
  return [ingredients,item.recipe?.trim()||''].filter(Boolean).join('\n\n');
 }
+
+const volumeMlFactor=(unit:string|undefined):number|undefined=>{
+ const normalized=(unit??'').trim().toLocaleLowerCase('nl');
+ if(['ml','milliliter','milliliters'].includes(normalized))return 1;
+ if(['cl','centiliter','centiliters'].includes(normalized))return 10;
+ if(['l','liter','liters'].includes(normalized))return 1000;
+ return undefined;
+};
+const packageUnits=['fles','flessen','blik','blikken','fust','fusten','pak','pakken','stuk','stuks','krat','kratten'];
+export const LITER_RECIPE_YIELD={amount:1000,unit:'ml'} as const;
+
+/** Keep solid garnishes in their own dimension; do not assume a mass/volume density. */
+export function usesLiterRecipeBasis(item:Item):boolean{
+ const unit=(item.unit??'').trim().toLocaleLowerCase('nl');
+ return !!volumeMlFactor(item.unit)||(validRecipeYield(item.recipeYield)&&!!volumeMlFactor(item.recipeYield?.unit))||
+  (item.packageVolumeMl!=null&&Number.isFinite(item.packageVolumeMl)&&item.packageVolumeMl>0)||
+  (item.category==='Dranken'&&(!unit||packageUnits.includes(unit)));
+}
+export function isLiterRecipeBasis(item:Item):boolean{
+ return item.recipeYield?.amount===1000&&item.recipeYield.unit==='ml';
+}
+/** Existing explicit liquid yields can be converted exactly; never assume unknown yields. */
+export function normalizeRecipeToLiter(item:Item):Item|undefined{
+ if(!usesLiterRecipeBasis(item)||!validRecipeYield(item.recipeYield))return;
+ const yieldValue=item.recipeYield!;
+ const factor=volumeMlFactor(yieldValue.unit);
+ if(!factor)return;
+ const scale=1000/(yieldValue.amount*factor);
+ const rows=(item.recipeIngredients??[]).map(row=>({...row,amount:row.amount*scale}));
+ if(!validInventoryRecipeIngredients(rows))return;
+ return {...item,recipeYield:{...LITER_RECIPE_YIELD},recipeIngredients:rows};
+}

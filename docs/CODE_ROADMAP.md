@@ -684,3 +684,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Directe A4 PDF-download uit de geconsolideerde inkooplijst, met afdrukbare checkbox per product, totale benodigde hoeveelheid in bestaande eenheid, en het opgeslagen inventarisrecept onder het product. Lange lijsten/recepten lopen door op vervolgpagina’s.
 - [x] 20/20 lokale tests en productiebuild geslaagd; voorbeeld-PDF met recepten geopend, tekst geëxtraheerd en visueel gecontroleerd. Geen nieuwe afhankelijkheden.
 - [ ] Live klik/download op desktop en mobiel met echte evenementdata nog te verifiëren.
+
+## Compacte inkooplijst-PDF (5 december 2026)
+- [x] Kop, lettergroottes en groepsruimte verkleind; afvinkvakjes en recepten behouden.
+- [x] 40 gewone producten en 26 producten met vijf tweeregelige recepten op één A4 getest; 22/22 tests en productiebuild geslaagd. Voorbeeld-PDF en 40-producten-PDF visueel gecontroleerd.
+- [ ] Download in ingelogde live-omgeving en afdruk op fysieke printer nog te verifiëren.

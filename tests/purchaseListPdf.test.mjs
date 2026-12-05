@@ -53,3 +53,18 @@ test('zero needs are excluded and empty PDF is blocked',()=>{
  deepEqual(purchaseListRows(lines,[]),[]);
  throws(()=>buildPurchaseListPdf(event,lines,[]),/geen producten/);
 });
+
+test('compact A4 fits 40 ordinary product rows on one page',()=>{
+ const needs=Array.from({length:40},(_,i)=>need('Product '+(i+1),100,'ml'));
+ const pdf=Buffer.from(buildPurchaseListPdf(event,purchaseLines(needs,[],0),[])).toString('latin1');
+ match(pdf,/\/Count 1 /);
+ equal((pdf.match(/11 11 re S/g)||[]).length,40);
+});
+test('compact A4 fits a typical 26-product event with multi-line recipes on one page',()=>{
+ const items=Array.from({length:5},(_,i)=>item('recipe-'+i,'Siroop '+i,0,'ml','Honing (60%)\nWater (40%)'));
+ const needs=[...items.map(i=>need(i.name,200,'ml',i.id)),...Array.from({length:21},(_,i)=>need('Product '+i,100,'ml'))];
+ const pdf=Buffer.from(buildPurchaseListPdf(event,purchaseLines(needs,items,0),items)).toString('latin1');
+ match(pdf,/\/Count 1 /);
+ equal((pdf.match(/11 11 re S/g)||[]).length,26);
+ equal((pdf.match(/Water \\\(40%\\\)/g)||[]).length,5);
+});

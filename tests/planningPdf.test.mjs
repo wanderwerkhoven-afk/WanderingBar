@@ -28,3 +28,25 @@ test('missing staff and schedules are explicit, and long text paginates',()=>{
  match(long,/Omschrijving 119/);match(long,/Draaiboek \\\(vervolg\\\)/);
  equal((long.match(/\(Activiteit \d+\)/g)||[]).length,120);
 });
+
+test('compact summary uses three distinct columns on the same baseline above the unchanged runbook',()=>{
+ const content=pdf(event);
+ const position=label=>{
+  const result=content.match(new RegExp('1 0 0 1 ([\\d.]+) ([\\d.]+) Tm \\('+label+'\\)'));
+  return result.slice(1).map(Number);
+ };
+ const info=position('Eventgegevens'),timing=position('Planning'),staff=position('Personeel'),schedule=position('Draaiboek');
+ equal(info[1],timing[1]);equal(info[1],staff[1]);
+ equal(info[0]<timing[0]&&timing[0]<staff[0],true);
+ equal(schedule[0],info[0]);equal(schedule[1]<info[1],true);
+ equal(info[1]-schedule[1]<190,true);
+ equal(position('Opbouw')[0],190);
+ equal(position('Ingang achter')[0],42);
+});
+test('large staff lists fall back to paginated full-width layout without dropping entries',()=>{
+ const staff=Array.from({length:90},(_,i)=>({id:i,name:'Medewerker '+i,role:'Bartender',start:'18:00',end:'02:00'}));
+ const content=pdf({...event,staff});
+ equal(Number(content.match(/\/Count (\d+)/)[1])>1,true);
+ equal((content.match(/\(Medewerker \d+\)/g)||[]).length,90);
+ match(content,/Glazen tellen/);
+});

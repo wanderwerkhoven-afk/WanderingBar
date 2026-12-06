@@ -83,10 +83,9 @@ export function buildPlanningPdf(event:PlanningEvent):Uint8Array{
   for(const row of [sections[0].rows[0],sections[0].rows[1],sections[0].rows[6],sections[0].rows[7]]){
    add(info,row.label,9,true,muted);add(info,row.value);info.offset+=3;
   }
-  const timeLabels=['Aankomst','Start evenement','Einde evenement','Vertrek'];
-  for(const [i,row] of sections[0].rows.slice(2,6).entries()){
+  for(const row of sections[0].rows.slice(2,6)){
    const offset=timing.offset;
-   add(timing,timeLabels[i],9,true,muted,0,columnWidth-58);
+   add(timing,row.label,9,true,muted,0,columnWidth-58);
    const labelEnd=timing.offset;timing.offset=offset;
    add(timing,row.value,10,false,ink,columnWidth-53,53);
    timing.offset=Math.max(labelEnd,timing.offset)+5;

@@ -795,3 +795,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Twee wisselbare inkooplijsten en afzonderlijke PDF-bestanden: exact receptverbruik en volle flesjes. Beide zonder extra marge; voorraadaftrek en zelfmaakrecepten berekend vanuit gekozen behoefte. Andere diensten behouden hun bestaande rekenwijze.
 - [x] 69/69 tests en productiebuild geslaagd, inclusief 25 × 60 ml gin, verschillende categorieën, gedeelde ingrediënten, subrecepten, unieke inventariskoppeling en PDF’s.
 - [ ] Ingelogde controle met echte workshopartikelen, menurecepten en bestaande handmatige paklijst. Gemengde doseringen kunnen conservatief een extra flesje vragen; geen voorraadmutaties.
+
+## Compacte eventplanning-PDF (6 december 2026)
+- [x] Drie kolommen voor eventgegevens, tijden en personeel; logistieke opmerkingen over volle breedte en draaiboek ongewijzigd.
+- [x] Regressietests toegevoegd voor kolomposities, compacte hoogte en lange personeelslijsten.
+- [ ] Ingelogde PDF-download en fysieke afdruk controleren.

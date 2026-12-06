@@ -63,8 +63,60 @@ export function buildPlanningPdf(event:PlanningEvent):Uint8Array{
   const mainCount=Math.max(labels.length,values.length),count=mainCount+details.length;
   return {labels,values,details,mainCount,count,height:count*step+gap};
  };
+ // A compact three-column summary; unusually long data uses the existing
+ // full-width paginated renderer instead of shrinking or clipping text.
+ const compactSummary=()=>{
+  type SummaryLine={value:string;x:number;offset:number;size:number;bold:boolean;color:string};
+  const ink='0.17 0.12 0.09',muted='0.38 0.32 0.28',accent='0.42 0.27 0.17';
+  const columnGap=15,columnWidth=(right-left-2*columnGap)/3;
+  const columns=[0,1,2].map(i=>({x:left+i*(columnWidth+columnGap),offset:0,items:[] as SummaryLine[]}));
+  const add=(column:typeof columns[number],value:string,size=10,bold=false,color=ink,indent=0,width=columnWidth-indent)=>{
+   for(const line of lines(value,width,size)){
+    column.items.push({value:line,x:column.x+indent,offset:column.offset,size,bold,color});
+    column.offset+=size+2;
+   }
+  };
+  const [info,timing,staff]=columns;
+  for(const [column,title] of [[info,'Eventgegevens'],[timing,'Planning'],[staff,'Personeel']] as const){
+   add(column,title,13,true,accent);column.offset+=4;
+  }
+  for(const row of [sections[0].rows[0],sections[0].rows[1],sections[0].rows[6],sections[0].rows[7]]){
+   add(info,row.label,9,true,muted);add(info,row.value);info.offset+=3;
+  }
+  const timeLabels=['Aankomst','Start evenement','Einde evenement','Vertrek'];
+  for(const [i,row] of sections[0].rows.slice(2,6).entries()){
+   const offset=timing.offset;
+   add(timing,timeLabels[i],9,true,muted,0,columnWidth-58);
+   const labelEnd=timing.offset;timing.offset=offset;
+   add(timing,row.value,10,false,ink,columnWidth-53,53);
+   timing.offset=Math.max(labelEnd,timing.offset)+5;
+  }
+  if(!sections[1].rows.length)add(staff,'Nog geen personeel ingepland.',9,false,muted);
+  for(const person of sections[1].rows){
+   add(staff,person.value,10,true);
+   if(person.detail)add(staff,person.detail,9,false,muted);
+   add(staff,person.label,9,false,muted);staff.offset+=6;
+  }
+  const height=Math.max(...columns.map(column=>column.offset));
+  const notes=event.logisticsNotes?.trim();
+  const noteLines=notes?lines(notes,right-left,10):[];
+  const noteHeight=notes?16+noteLines.length*step+4:0;
+  if(y-height-noteHeight-24<bottom+19+step)return false;
+  const start=y;
+  for(const column of columns)for(const item of column.items)
+   text(item.value,item.x,start-item.offset,item.size,item.bold,item.color);
+  y=start-height-4;
+  if(notes){
+   text('Logistieke opmerkingen',left,y,9,true,muted);y-=14;
+   for(const line of noteLines){text(line,left,y);y-=step}
+   y-=4;
+  }
+  rule(y+4);y-=13;
+  return true;
+ };
  startPage();
- for(const section of sections){
+ const compact=compactSummary();
+ for(const section of compact?sections.slice(2):sections){
   const layouts=section.rows.map(rowLayout);
   const firstHeight=layouts[0]?.height??step+gap;
   if(y<top&&y-bottom<Math.min(19+firstHeight,top-bottom))startPage();

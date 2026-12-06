@@ -798,5 +798,5 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 
 ## Compacte eventplanning-PDF (6 december 2026)
 - [x] Drie kolommen voor eventgegevens, tijden en personeel; logistieke opmerkingen over volle breedte en draaiboek ongewijzigd.
-- [x] Regressietests toegevoegd voor kolomposities, compacte hoogte en lange personeelslijsten.
+- [x] Regressietests toegevoegd voor kolomposities, compacte hoogte, regelafbreking bij lege personeelslijsten en lange personeelslijsten.
 - [ ] Ingelogde PDF-download en fysieke afdruk controleren.

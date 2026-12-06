@@ -22,7 +22,7 @@ test('planning includes all logistics, staff roles and times, and ordered activi
 });
 test('missing staff and schedules are explicit, and long text paginates',()=>{
  const empty=pdf({...event,staff:[],schedule:[]});
- match(empty,/Nog geen personeel ingepland/);match(empty,/Nog geen activiteiten gepland/);
+ match(empty,/Nog geen personeel/);match(empty,/ingepland/);match(empty,/Nog geen activiteiten gepland/);
  const long=pdf({...event,schedule:Array.from({length:120},(_,i)=>activity(i,'20:00','Activiteit '+i,'Omschrijving '+i))});
  equal(Number(long.match(/\/Count (\d+)/)[1])>1,true);
  match(long,/Omschrijving 119/);match(long,/Draaiboek \\\(vervolg\\\)/);

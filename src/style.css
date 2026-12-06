@@ -202,7 +202,7 @@
  .shell>main:has(> .event){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,.8fr);gap:22px 26px;align-items:start}
  .shell>main:has(> .event)> .event{grid-column:1;grid-row:1;margin:0}
  .shell>main:has(> .event)> .tasks{grid-column:2;grid-row:1 / span 2;margin:0}
- .shell>main:has(> .event)> .new-event{grid-column:1;grid-row:2;margin:0;max-width:100%;align-self:start}
+ .shell>main:has(> .event)> .dashboard-documents{grid-column:1;grid-row:2;margin:0;max-width:100%;align-self:start}
  .section-title{font-size:15px;padding:15px 20px}
  .section-title svg{width:20px;height:20px}
  .event-content{padding:20px;gap:20px;align-items:flex-start}
@@ -249,7 +249,7 @@
  .shell{padding-left:198px}
  .bottom-nav{width:198px}
  .shell>main:has(> .event){grid-template-columns:minmax(0,1fr)}
- .shell>main:has(> .event)> .event,.shell>main:has(> .event)> .tasks,.shell>main:has(> .event)> .new-event{grid-column:1;grid-row:auto}
+ .shell>main:has(> .event)> .event,.shell>main:has(> .event)> .tasks,.shell>main:has(> .event)> .dashboard-documents{grid-column:1;grid-row:auto}
  .event-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
@@ -284,3 +284,12 @@
 .permanent-delete-event:focus-visible{outline:3px solid #a83c32;outline-offset:2px}
 
 .event-filters{flex-wrap:wrap;}
+
+.dashboard-documents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.dashboard-document{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:100px;padding:12px 6px;border:1px solid #e6d8c9;background:#fffaf4;color:#4b2c1d;text-align:center;border-radius:16px}
+.dashboard-document strong{font-size:13px;overflow-wrap:anywhere}
+.dashboard-document span{display:flex;align-items:center;gap:5px;font-size:11px;color:#79583e}
+.dashboard-document:hover:not(:disabled){background:#f3e7db}
+.dashboard-document:focus-visible{outline:2px solid #a87855;outline-offset:2px}
+.dashboard-document:disabled{opacity:.5;cursor:default}
+@media(min-width:900px){.dashboard-documents{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}

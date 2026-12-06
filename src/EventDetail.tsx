@@ -6,16 +6,17 @@ import {downloadQuotePdf} from './documents/quotePdf';
 import {useEffect,useMemo,useState,useRef} from 'react';
 import {flushSync} from 'react-dom';
 import {Beer,Download} from 'lucide-react';
-import {downloadPurchaseListPdf,type PurchaseListPdfOptions} from './documents/purchaseListPdf';
+import {downloadPurchaseListPdf} from './documents/purchaseListPdf';
 import {workshopPreparation,workshopPacking,WORKSHOP_BOTTLES} from './planning/workshopPreparation';
-import {downloadPackingListPdf,packingListRows} from './documents/packingListPdf';
+import {downloadPackingListPdf} from './documents/packingListPdf';
 import {downloadPlanningPdf} from './documents/planningPdf';
 import {orderedEventSchedule} from './planning/eventSchedule';
-import {downloadRecipePdf,selectRecipeEntries} from './documents/recipePdf';
+import {downloadRecipePdf} from './documents/recipePdf';
+import {eventDocumentData} from './documents/eventDocumentData';
 import {eventProductionSections} from './planning/eventProduction';
 import {getServiceConcept} from './planning/serviceConcepts';
 import {getPreparationChecks,type PreparationTarget} from './planning/preparationChecks';
-import {generatedPacking,pruneGeneratedPackingChecks,suggestedSchedule} from './planning/preparationPresets';
+import {pruneGeneratedPackingChecks,suggestedSchedule} from './planning/preparationPresets';
 import MailStudio from './MailStudio';
 import InventoryPackingList from './InventoryPackingList';
 import type {MailOfferContext,MailRow} from './mail/mailModel';
@@ -23,7 +24,7 @@ import './EventDetail.css';
 import {MENU_TEMPLATES,MENU_PRINT_SIZES,type MenuTemplateId,type MenuFrameStyle,type MenuPrintSize} from './data/menuTemplates';
 import {imageToBase64} from './eventImage';
 import {formatEventDate,parseEventDate} from './eventDates';
-import {inventoryItems,purchaseLines} from './inventoryPlanning';
+import {inventoryItems} from './inventoryPlanning';
 
 import type {EventData} from './types/event';
 import {calculateCatering,normalizeCateringPlan,CATERING_MIN_COCKTAILS,type CateringPriceEndpoints} from './planning/cateringPricing';
@@ -208,7 +209,7 @@ const currentMenuOrder=(isWineBar?event.wineMenuOrder:isBeerBar?event.beerMenuOr
  const setMenuOrder=(next:string[])=>patch(isWineBar?{wineMenuOrder:next}:isBeerBar?{beerMenuOrder:next}:{menuOrder:next});
 const orderedBeerNames=[...currentMenuOrder.filter(name=>beerNames.includes(name)),...beerNames.filter(name=>!currentMenuOrder.includes(name))];
 const arrangedMenuItems=[...printMenuItems].sort((a,b)=>orderedBeerNames.indexOf(a.name)-orderedBeerNames.indexOf(b.name));
-const recipeEntries=selectRecipeEntries(isBeerBar?arrangedMenuItems.flatMap(item=>item.beerType==='tap'?beerPlan.taps.filter(t=>t.glasses>0&&t.beer.replace(/ BLADE 8 L$/,'')===item.name).map(t=>t.beer):[item.name]):arrangedMenuItems.map(item=>item.name),catalogEntries);
+const {recipeEntries,lines,workshopFilledLines,workshopPlan,workshopPdfOptions,packingAuto,packingPdfRows}=useMemo(()=>eventDocumentData(event,catalog,stockItems,workshopPurchaseMode),[event,catalog,stockItems,workshopPurchaseMode]);
 const hasRecipes=recipeEntries.some(entry=>entry.ingredients?.length>0);
 const recipeDownloadButton=<button type="button" className="ed-purchase-download" aria-label="Download recepten als PDF" title={hasRecipes?'Download recepten als PDF':'Selecteer eerst een drank met recept'} disabled={!hasRecipes} onClick={()=>{try{downloadRecipePdf(event,recipeEntries)}catch(error){window.alert(error instanceof Error?error.message:'Recepten genereren mislukt.')}}}><Download size={21} aria-hidden="true"/></button>;
 const swapBeerPositions=(source:string,target:string)=>{
@@ -227,18 +228,8 @@ const packing=event.packing||[];
 const staff=event.staff||[];
 const orderedSchedule=orderedEventSchedule(event);
 
-const ingredients=useMemo(()=>{const needs:{name:string;unit:string;amount:number;inventoryItemId?:string}[]=[];for(const name of activeMenu){const recipe=catalogEntries.find(entry=>entry.name===name);if(!recipe)continue;const count=Math.max(0,quantities[name]??event.guests);for(const [ingredient,amount,unit] of recipe.ingredients)needs.push({name:ingredient,unit,amount:amount*count,inventoryItemId:recipe.ingredientInventoryIds?.[ingredient]})}return needs},[activeMenu.join('|'),quantities,event.guests,catalogEntries]);
-const beerIngredients=isBeerBar?[...beerNeeds.tapped.filter(t=>t.kegs>0).map(t=>({name:t.beer,unit:'fusten',amount:t.kegs,inventoryItemId:catalogEntries.find(entry=>entry.name===t.beer)?.inventoryItemId})),...beerNeeds.bottles.map(b=>({name:b.name,unit:'flessen',amount:b.amount,inventoryItemId:catalogEntries.find(entry=>entry.name===b.name)?.inventoryItemId})),...(beerNeeds.iceKg>0?[{name:'IJsblokjes voor flesbier',unit:'kg',amount:beerNeeds.iceKg}]:[])]:[];
-const workshopPlan=useMemo(()=>workshopPreparation(event,catalog,stockItems),[event.service,event.guests,event.menu,event.quantities,catalog,stockItems]);
-const workshopExactLines=isWorkshop?purchaseLines(workshopPlan.exactNeeds,stockItems,0):[];
-const workshopFilledLines=isWorkshop?purchaseLines(workshopPlan.filledNeeds,stockItems,0):[];
-const lines=isWorkshop?(workshopPurchaseMode==='exact'?workshopExactLines:workshopFilledLines):purchaseLines([...ingredients,...beerIngredients],stockItems,margin);
 const productionSections=eventProductionSections(lines,stockItems);
 const actualProductionSections=isWorkshop?eventProductionSections(workshopFilledLines,stockItems):productionSections;
-const workshopPdfOptions:PurchaseListPdfOptions=workshopPurchaseMode==='exact'?{title:'Exacte hoeveelheden',subtitle:'Receptbehoefte zonder flesjesafronding of marge',fileLabel:'Exacte-hoeveelheden'}:{title:'Inkooplijst - volle flesjes',subtitle:workshopPlan.issues.length?'Volle flesjes; controleer meldingen in de app':'Volle workshopflesjes, zonder extra inkoopmarge',fileLabel:'Inkooplijst-Volle-flesjes',noteForLine:line=>{
- const bottle=workshopPlan.bottles.find(row=>row.inventoryItemId===line.inventoryItemId);
- return [bottle&&line.unit==='ml'?bottle.bottles+' × '+bottle.capacity+' ml ('+WORKSHOP_BOTTLES[bottle.kind].name+'); receptbehoefte '+bottle.exactMl.toLocaleString('nl-NL')+' ml':'',...workshopPlan.issues.filter(issue=>issue.startsWith(line.name+':'))].filter(Boolean).join('\n');
-}};
 const bottleTotal=(kind:'thin'|'thick')=>workshopPlan.bottles.filter(row=>row.kind===kind).reduce((sum,row)=>sum+row.bottles,0);
 const purchaseRows=[
  ...actualProductionSections.purchase.flatMap<{category:'buy'|'make'|'check'}>(line=>{
@@ -247,8 +238,6 @@ const purchaseRows=[
  }),
  ...actualProductionSections.production.map(({kind})=>({category:kind==='check'?'check' as const:'make' as const})),
 ];
-const packingAuto=isWorkshop?workshopPacking(event,workshopPlan,stockItems):generatedPacking(event);
-const packingPdfRows=packingListRows(packing,packingAuto,stockItems,isWorkshop?'Uit de workshopplanning':'Uit de bierplanning');
 const packingCount=packing.filter(item=>item.quantity>0).length+packingAuto.length;
 const packedCount=packing.filter(item=>item.quantity>0&&item.done).length+packingAuto.filter(item=>item.done).length;
 const existingName=(text:string)=>text.trim().replace(/\s+/g,' ').toLocaleLowerCase('nl');

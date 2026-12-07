@@ -6,6 +6,9 @@ export const COLOR_THEMES = [
   { id: 'aperitivo', label: 'Retro Aperitivo', description: 'Crème, olijf en roestoranje', swatches: ['#f9f5d7', '#282828', '#79740e', '#af3a03'] },
   { id: 'midnight', label: 'Midnight & Gold', description: 'Nachtblauw, ijsblauw en goud', swatches: ['#2e3440', '#eceff4', '#88c0d0', '#ebcb8b'] },
   { id: 'rose', label: 'Rosé Spritz', description: 'Roomwit, bordeaux en zachtroze', swatches: ['#fcf5ee', '#850e35', '#ffc4c4', '#ee6983'] },
+  { id: 'verde', label: 'Verde Amaro', description: 'Vanille, diepgroen en honinggoud', swatches: ['#f7f2d9', '#165a4c', '#fbb954', '#4c3e24'] },
+  { id: 'copper', label: 'Koper & Petrol', description: 'Zand, petrolblauw en koper', swatches: ['#fff0de', '#0b5e65', '#cd683d', '#313638'] },
+  { id: 'golden-hour', label: 'Golden Hour', description: 'Zacht mosterdgeel, pruim en amber', swatches: ['#f9edc9', '#45293f', '#e6904e', '#4c3e24'] },
 ] as const;
 export type ColorTheme = typeof COLOR_THEMES[number]['id'];
 export const DEFAULT_COLOR_THEME: ColorTheme = 'coffee';

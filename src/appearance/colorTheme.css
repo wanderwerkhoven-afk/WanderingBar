@@ -115,8 +115,75 @@
   --bar-on-brand:#fcf5ee;
 }
 
+/* Warm cream variations inspired by Kerrie Lake's Resurrect 64.
+   Saturated honey, copper and amber are reserved for decorative fills. */
+:root[data-barback-theme="verde"] {
+  --bar-canvas:#f7f2d9;
+  --bar-shell-top:#fffbee;
+  --bar-shell-bottom:#f0ebd0;
+  --bar-header-top:#fbf6e5;
+  --bar-header-bottom:#e2e8bc;
+  --bar-surface:#fffdf1;
+  --bar-panel:#f6f2de;
+  --bar-soft:#ebedcf;
+  --bar-highlight:#e0e7bb;
+  --bar-line:#d8dcc1;
+  --bar-line-strong:#a9b88c;
+  --bar-ink:#26392c;
+  --bar-muted:#465a42;
+  --bar-brand:#165a4c;
+  --bar-brand-mid:#244c38;
+  --bar-accent:#7b501e;
+  --bar-accent-soft:#fbb954;
+  --bar-on-brand:#fffbee;
+}
+
+:root[data-barback-theme="copper"] {
+  --bar-canvas:#fff0de;
+  --bar-shell-top:#fff9ef;
+  --bar-shell-bottom:#f6e8d8;
+  --bar-header-top:#fff8ee;
+  --bar-header-bottom:#d6e5df;
+  --bar-surface:#fffcf6;
+  --bar-panel:#f9f1e7;
+  --bar-soft:#ebeee4;
+  --bar-highlight:#d5e5dd;
+  --bar-line:#d9dbcc;
+  --bar-line-strong:#aebfb7;
+  --bar-ink:#313638;
+  --bar-muted:#45575b;
+  --bar-brand:#0b5e65;
+  --bar-brand-mid:#184b51;
+  --bar-accent:#923c23;
+  --bar-accent-soft:#e69a72;
+  --bar-on-brand:#fff9ef;
+}
+
+:root[data-barback-theme="golden-hour"] {
+  --bar-canvas:#f9edc9;
+  --bar-shell-top:#fff8e6;
+  --bar-shell-bottom:#f5e7cc;
+  --bar-header-top:#fff4d8;
+  --bar-header-bottom:#efcba1;
+  --bar-surface:#fffbef;
+  --bar-panel:#fbf0d9;
+  --bar-soft:#f4e3cc;
+  --bar-highlight:#efd3ae;
+  --bar-line:#e0cba9;
+  --bar-line-strong:#c6a889;
+  --bar-ink:#392739;
+  --bar-muted:#624659;
+  --bar-brand:#45293f;
+  --bar-brand-mid:#65364c;
+  --bar-accent:#8c431b;
+  --bar-accent-soft:#e6904e;
+  --bar-on-brand:#fff8e6;
+}
+
 .cloud-profile-card .bar-theme-help{margin:-7px 0 12px}
-.bar-theme-options{display:grid;gap:8px}
+.bar-theme-options,.bar-theme-group{display:grid;gap:8px}
+.bar-theme-group+.bar-theme-group{margin-top:7px}
+.bar-theme-group h3{margin:2px 0 0;font-size:12px;color:var(--bar-muted,#715e50);font-weight:750}
 .bar-theme-option{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) 20px;align-items:center;gap:10px;min-height:54px;padding:8px 10px;border:1px solid var(--bar-line,#e3d4c3);border-radius:11px;background:var(--bar-surface,#fffaf4);cursor:pointer}
 .bar-theme-option:has(input:checked){border-color:var(--bar-accent,#9b653b);background:var(--bar-highlight,#f4e8db)}
 .bar-theme-option:has(input:focus-visible){outline:2px solid var(--bar-brand,#4b2c1d);outline-offset:2px}

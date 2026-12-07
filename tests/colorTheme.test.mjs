@@ -10,7 +10,7 @@ test('color theme is local, restores after reopening, and defaults safely',()=>{
  equal(saveColorTheme('sage',storage),true);
  equal(readColorTheme(storage),'sage');
  deepEqual([...values],[ [COLOR_THEME_KEY,'sage'] ]);
- for(const id of ['aperitivo','midnight','rose']){
+ for(const id of ['aperitivo','midnight','rose','verde','copper','golden-hour']){
   equal(saveColorTheme(id,storage),true);
   equal(readColorTheme(storage),id);
  }

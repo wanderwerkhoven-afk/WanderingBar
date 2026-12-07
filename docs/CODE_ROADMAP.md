@@ -821,3 +821,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Permanente cloudstatusbalk vervangen door Instellingen via profielicoon; op mobiel schermvullend, op desktop als dialoog. Account, synchronisatiestatus en uitloggen bij elkaar.
 - [x] 81/81 tests inclusief regressietest geslaagd; productiebuild geslaagd.
 - [ ] Ingelogde mobiele weergave en uitloggen live verifiëren.
+
+## Kleurthema's (7 december 2026)
+- Profiel → Instellingen → Kleurthema kiest direct Koffie, Salie, Oceaan, Retro Aperitivo, Midnight & Gold of Rosé Spritz met kleurvoorbeeld, radioknoppen en geselecteerde markering. Keuze blijft op dit apparaat bewaard.
+- Schakelt appachtergrond, tekst, kaarten, knoppen en profiel om via CSS-kleuren; originele Koffie-kleuren, statuskleuren, exportdocumenten en e-mailtemplates blijven behouden. Niet gekoppeld aan Firebase.
+- Retro Aperitivo volgt kleuren uit Gruvbox, Midnight & Gold uit Nord en Rosé Spritz uit Color Hunt. De donkere variant gebruikt een afzonderlijke tekstkleur op gouden knoppen.
+- Tests: terugval, opslag, browserkleur en kerncontrast. Ingelogde iPhone-weergave en iOS-statusbalk nog niet live gecontroleerd.

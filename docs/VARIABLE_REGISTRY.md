@@ -76,6 +76,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 | `purchaseListRows()`, `buildPurchaseListPdf()`, `downloadPurchaseListPdf()` | `src/documents/purchaseListPdf.ts` | Lokale PDF-checklist uit actuele `PurchaseLine.amount` en `unit`, met `inventoryRecipeText()` via `matchItem()`; automatische paginering, PDF-download via Blob |
 | `downloadQuotePdf()` | `src/documents/quotePdf.ts` | PDF-output voor offertes/documenten |
 | `getPreparationChecks()` | `src/planning/preparationChecks.ts` | Open punten per onderdeel voor de eventdetailpagina; gebruikt feiten over selectie, inkoop, paklijst en draaiboek |
+| `COLOR_THEMES`, `readColorTheme()`, `applyColorTheme()`, `saveColorTheme()`, `ColorThemePicker` | `src/appearance/`, `src/main.tsx`, `src/cloud/CloudGate.tsx` | Appstart leest lokale `COLOR_THEME_KEY`; profiel schrijft die voorkeur en wijzigt `data-barback-theme` en de browserkleur direct. `--bar-*` kleurt app-CSS met originele Koffie-waarden als fallback; `--bar-on-brand` geeft onder meer donkere tekst op de gouden knoppen van Midnight & Gold. Niet gesynchroniseerd met Firestore. |
 | `getEventTasks()` | `src/planning/eventTasks.ts` | Dashboard en voorbereiding |
 | `parseEventDate()`, `formatEventDate()`, `nextUpcomingEvent()` | `src/eventDates.ts` | Datumweergave en eerstvolgende evenement |
 

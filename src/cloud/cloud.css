@@ -49,17 +49,17 @@
 @media(max-width:480px){.cloud-site-header{padding:23px 21px 8px}.cloud-header-logo strong{font-size:23px}.cloud-header-logo small{font-size:7px;letter-spacing:1.45px}.cloud-header-label{font-size:8px;letter-spacing:1px}.cloud-auth-stage{padding:22px 15px 28px}.cloud-auth-card{padding:35px 27px 32px;border-radius:24px}.cloud-auth-card-expanded{padding:29px 23px}.cloud-auth-card h1{font-size:35px}.cloud-auth-footer{font-size:10px;gap:10px;flex-wrap:wrap;padding:8px 20px;text-align:center}}
 @media(prefers-reduced-motion:reduce){.cloud-primary,.cloud-secondary{transition:none}}
 
-.cloud-profile-page{box-sizing:border-box;width:min(92%,480px);max-width:none;max-height:90%;padding:24px;border:1px solid #e3d4c3;border-radius:24px;background:#fbf6ee;color:#322018;overflow:auto}
+.cloud-profile-page{box-sizing:border-box;width:min(92%,480px);max-width:none;max-height:90%;padding:24px;border:1px solid var(--bar-line,#e3d4c3);border-radius:24px;background:var(--bar-panel,#fbf6ee);color:var(--bar-ink,#322018);overflow:auto}
 .cloud-profile-page::backdrop{background:#32201866}
 .cloud-profile-header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
 .cloud-profile-header h1{margin:0;font:700 29px/1.2 'Playfair Display',Georgia,serif}
-.cloud-profile-back{display:grid;place-items:center;width:44px;height:44px;border:1px solid #e3d4c3;border-radius:50%;background:#fffaf4;color:#4b2c1d}
-.cloud-profile-card{background:#fffaf4;border:1px solid #e3d4c3;border-radius:18px;padding:18px;margin-bottom:16px}
+.cloud-profile-back{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--bar-line,#e3d4c3);border-radius:50%;background:var(--bar-surface,#fffaf4);color:var(--bar-brand,#4b2c1d)}
+.cloud-profile-card{background:var(--bar-surface,#fffaf4);border:1px solid var(--bar-line,#e3d4c3);border-radius:18px;padding:18px;margin-bottom:16px}
 .cloud-profile-card h2{font-size:17px;margin:0 0 16px}
 .cloud-profile-person,.cloud-profile-status{display:flex;align-items:center;gap:13px;overflow-wrap:anywhere}
 .cloud-profile-person>div{min-width:0}
-.cloud-profile-avatar{display:grid;place-items:center;flex-shrink:0;width:52px;height:52px;border-radius:50%;background:#b57c4d;color:white}
-.cloud-profile-card p{font-size:14px;color:#786657;margin:6px 0 0}
+.cloud-profile-avatar{display:grid;place-items:center;flex-shrink:0;width:52px;height:52px;border-radius:50%;background:var(--bar-accent,#b57c4d);color:var(--bar-on-brand,white)}
+.cloud-profile-card p{font-size:14px;color:var(--bar-muted,#786657);margin:6px 0 0}
 .cloud-profile-status svg{flex-shrink:0}
 .cloud-profile-card .cloud-secondary{margin-top:14px}
 .cloud-profile-logout{width:100%;margin-top:8px}

@@ -1,0 +1,130 @@
+/* Coffee intentionally uses the original colors as fallbacks in the app stylesheets. */
+:root[data-barback-theme="sage"] {
+  --bar-canvas:#eef2e8;
+  --bar-shell-top:#f6f8f2;
+  --bar-shell-bottom:#e9efe2;
+  --bar-header-top:#f6f8f1;
+  --bar-header-bottom:#dce7d3;
+  --bar-surface:#fafbf7;
+  --bar-panel:#f1f5ec;
+  --bar-soft:#e7eee0;
+  --bar-highlight:#dce8d3;
+  --bar-line:#d0dcc7;
+  --bar-line-strong:#a7bb9c;
+  --bar-ink:#222f20;
+  --bar-muted:#4f614a;
+  --bar-brand:#30482c;
+  --bar-brand-mid:#41593a;
+  --bar-accent:#536e42;
+  --bar-accent-soft:#a8bb95;
+}
+
+:root[data-barback-theme="ocean"] {
+  --bar-canvas:#eaf1f8;
+  --bar-shell-top:#f5f8fc;
+  --bar-shell-bottom:#e7eff8;
+  --bar-header-top:#f4f8fc;
+  --bar-header-bottom:#d7e5f4;
+  --bar-surface:#f9fbfe;
+  --bar-panel:#eff5fb;
+  --bar-soft:#e5edf7;
+  --bar-highlight:#dbe8f6;
+  --bar-line:#ceddeb;
+  --bar-line-strong:#9db6d2;
+  --bar-ink:#1d2b3c;
+  --bar-muted:#4b6178;
+  --bar-brand:#233f63;
+  --bar-brand-mid:#314e71;
+  --bar-accent:#3c6594;
+  --bar-accent-soft:#a8bfd9;
+}
+
+/* Gruvbox-inspired warm contrast, with cream text on the rust action. */
+:root[data-barback-theme="aperitivo"] {
+  --bar-canvas:#f9f5d7;
+  --bar-shell-top:#fffbe7;
+  --bar-shell-bottom:#f4edcf;
+  --bar-header-top:#fff9dd;
+  --bar-header-bottom:#e9dfba;
+  --bar-surface:#fffdf0;
+  --bar-panel:#faf5dc;
+  --bar-soft:#f0e9ca;
+  --bar-highlight:#e8e2b9;
+  --bar-line:#dcd2a9;
+  --bar-line-strong:#bfb582;
+  --bar-ink:#282828;
+  --bar-muted:#5c5241;
+  --bar-brand:#af3a03;
+  --bar-brand-mid:#643919;
+  --bar-accent:#6c680b;
+  --bar-accent-soft:#c2bd72;
+  --bar-on-brand:#f9f5d7;
+}
+
+/* Nord-inspired dark palette. Gold fills need dark foregrounds. */
+:root[data-barback-theme="midnight"] {
+  --bar-canvas:#2e3440;
+  --bar-shell-top:#353d4c;
+  --bar-shell-bottom:#292f3b;
+  --bar-header-top:#3b4252;
+  --bar-header-bottom:#303a4d;
+  --bar-surface:#3b4252;
+  --bar-panel:#343c4b;
+  --bar-soft:#40495b;
+  --bar-highlight:#455268;
+  --bar-line:#56647b;
+  --bar-line-strong:#74849e;
+  --bar-ink:#eceff4;
+  --bar-muted:#cbd6e5;
+  --bar-brand:#ebcb8b;
+  --bar-brand-mid:#d7e6f4;
+  --bar-accent:#88c0d0;
+  --bar-accent-soft:#4c566a;
+  --bar-on-brand:#2e3440;
+  --bar-white-surface:#313948;
+  --bar-image-shadow:#242b36;
+}
+
+:root[data-barback-theme="midnight"] :is(.shell,.cloud-profile-page){color-scheme:dark}
+:root[data-barback-theme="midnight"] .new-event:hover{background:#f4dba7}
+:root[data-barback-theme="midnight"] .ed-stock-short{color:#ffb4a9}
+:root[data-barback-theme="midnight"] .ed-stock-ok{color:#bbd9a8}
+:root[data-barback-theme="midnight"] .catalog-product-zoom-hint{background:#3b4252}
+:root[data-barback-theme="midnight"] :is(.dashboard-task .task-alert,.status){color:#2e3440}
+:root[data-barback-theme="midnight"] :is(.cloud-profile-page input,.shell input,.shell select,.shell textarea){accent-color:#88c0d0}
+
+/* Color Hunt-inspired rose palette: vivid raspberry stays decorative. */
+:root[data-barback-theme="rose"] {
+  --bar-canvas:#fcf5ee;
+  --bar-shell-top:#fffaf6;
+  --bar-shell-bottom:#f9eee9;
+  --bar-header-top:#fff9f5;
+  --bar-header-bottom:#ffc4c4;
+  --bar-surface:#fffbf8;
+  --bar-panel:#fff2ef;
+  --bar-soft:#ffe9e8;
+  --bar-highlight:#ffc4c4;
+  --bar-line:#ead1ce;
+  --bar-line-strong:#ca9ea6;
+  --bar-ink:#391827;
+  --bar-muted:#704655;
+  --bar-brand:#850e35;
+  --bar-brand-mid:#743047;
+  --bar-accent:#98294c;
+  --bar-accent-soft:#ee6983;
+  --bar-on-brand:#fcf5ee;
+}
+
+.cloud-profile-card .bar-theme-help{margin:-7px 0 12px}
+.bar-theme-options{display:grid;gap:8px}
+.bar-theme-option{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) 20px;align-items:center;gap:10px;min-height:54px;padding:8px 10px;border:1px solid var(--bar-line,#e3d4c3);border-radius:11px;background:var(--bar-surface,#fffaf4);cursor:pointer}
+.bar-theme-option:has(input:checked){border-color:var(--bar-accent,#9b653b);background:var(--bar-highlight,#f4e8db)}
+.bar-theme-option:has(input:focus-visible){outline:2px solid var(--bar-brand,#4b2c1d);outline-offset:2px}
+.bar-theme-option input{position:absolute;width:1px;height:1px;opacity:0}
+.bar-theme-swatches{display:flex;align-items:center;isolation:isolate}
+.bar-theme-swatches span{width:18px;height:18px;border:1px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #0001}
+.bar-theme-swatches span+span{margin-inline-start:-5px}
+.bar-theme-copy{display:grid;gap:2px;min-width:0}
+.bar-theme-copy strong{font-size:14px}
+.bar-theme-copy small{color:var(--bar-muted,#715e50);font-size:12px}
+.bar-theme-check{display:grid;place-items:center;color:var(--bar-brand,#4b2c1d)}

@@ -55,6 +55,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 **Status:** documentatie gebaseerd op gecontroleerde GitHub-code; daadwerkelijke cloudinhoud en browsergedrag moeten afzonderlijk worden geverifieerd.
 
 ## Wijzigingscontrole
+- 2026-12-07 — Kleurthema is uitsluitend lokale weergavevoorkeur in `wandering-barback-color-theme-v1`. Koffie behoudt de oorspronkelijke kleuren; zes lokale keuzes, inclusief donker Midnight & Gold. Geen wijziging aan Firestore-datasets, eventopslag, documenten of e-mailtemplates.
 - 2026-12-07 — Handmatige paklijstregels zonder inventariskoppeling blijven uitsluitend in `EventData.packing`, met bestaande opslag en synchronisatie. Geen inventarisrecord of voorraadmutatie; geen inhoudelijke wijziging aan dit contract.
 - 2026-12-07 — Workshopstandaardregels worden nu in bestaande event-JSON opgeslagen, niet in een tweede lijst. Optionele `workshopPackingInitialized` en `PackingItem.workshopPreset` bewaren initialisatie, berekeningsbasis en overrides; verwijderingen worden gerespecteerd. Inventaris-ID alleen bij unieke overeenkomst, geen kunstmatige inventarisrecords of voorraadmutaties. Bestaande eventopslagkey en generieke JSON-sync blijven behouden; historische afgeronde events worden niet automatisch aangevuld. Geen Firestore-regelwijziging.
 - 2026-12-07 — Mobiele dashboardvolgorde aangepast in `src/main.tsx`; PDF-openfunctie, opslag en Firebase blijven ongewijzigd. Geen inhoudelijke wijziging aan dit contract.

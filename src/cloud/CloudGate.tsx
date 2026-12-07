@@ -5,6 +5,7 @@ import { auth } from '../firebase';
 import { prepareSync, startLiveSync, type PreparedSync } from './storageSync';
 import LoginIllustration from './LoginIllustration';
 import './cloud.css';
+import ColorThemePicker from '../appearance/ColorThemePicker';
 
 type Phase = 'login' | 'loading' | 'conflict' | 'ready' | 'error';
 
@@ -176,6 +177,7 @@ function ProfileSettings({user, syncStatus, error, remoteChange, onClose}: {
       {error && <p role="alert">{error}</p>}
       {remoteChange && <><p>Er zijn nieuwe gegevens van een ander apparaat.</p><button className="cloud-secondary" type="button" onClick={() => window.location.reload()}><RefreshCw size={18}/> Vernieuwen</button></>}
     </section>
+    <ColorThemePicker/>
     <button className="cloud-secondary cloud-profile-logout" type="button" onClick={() => void signOut(auth).then(onClose).catch(e => setLogoutError(message(e)))}><LogOut size={18}/> Uitloggen</button>
     {logoutError && <p role="alert">{logoutError}</p>}
   </dialog>;

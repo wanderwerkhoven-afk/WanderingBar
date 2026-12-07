@@ -1,9 +1,9 @@
 .inventory-item-search{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px}
-.inventory-item-search input[type="search"]{box-sizing:border-box;width:100%;min-width:0;min-height:40px;padding:10px;border:1px solid #d7c8b8;border-radius:8px;background:#fff;color:#4a3325;font:inherit}
-.inventory-item-search .inventory-item-search-toggle,.inventory-item-search-results button{border:1px solid #cbb9a6;background:#fff7eb;border-radius:10px;color:#4a3325;font:inherit;cursor:pointer}
+.inventory-item-search input[type="search"]{box-sizing:border-box;width:100%;min-width:0;min-height:40px;padding:10px;border:1px solid var(--bar-line-strong,#d7c8b8);border-radius:8px;background:var(--bar-white-surface,#fff);color:var(--bar-brand,#4a3325);font:inherit}
+.inventory-item-search .inventory-item-search-toggle,.inventory-item-search-results button{border:1px solid var(--bar-line-strong,#cbb9a6);background:var(--bar-panel,#fff7eb);border-radius:10px;color:var(--bar-brand,#4a3325);font:inherit;cursor:pointer}
 .inventory-item-search .inventory-item-search-toggle{display:grid;place-items:center;min-height:40px;padding:4px}
-.inventory-item-search .inventory-item-search-results{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;max-height:240px;overflow-y:auto;padding:6px;border:1px solid #dfcdbc;border-radius:12px;background:#fffaf4}
+.inventory-item-search .inventory-item-search-results{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;max-height:240px;overflow-y:auto;padding:6px;border:1px solid var(--bar-line-strong,#dfcdbc);border-radius:12px;background:var(--bar-surface,#fffaf4)}
 .inventory-item-search .inventory-item-search-results button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:normal;padding:9px 10px;overflow-wrap:anywhere}
-.inventory-item-search .inventory-item-search-results button:hover,.inventory-item-search .inventory-item-search-results button:focus-visible{background:#f4e9db}
-.inventory-item-search-results small{font-size:12px;color:#795f4d;padding:3px}
+.inventory-item-search .inventory-item-search-results button:hover,.inventory-item-search .inventory-item-search-results button:focus-visible{background:var(--bar-soft,#f4e9db)}
+.inventory-item-search-results small{font-size:12px;color:var(--bar-muted,#795f4d);padding:3px}
 .inventory-item-search-results button small{padding:0}

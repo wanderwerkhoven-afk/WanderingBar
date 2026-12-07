@@ -55,6 +55,7 @@ Deze waarden **niet verwijderen omdat er mogelijk al data in Firestore staat**: 
 **Status:** documentatie gebaseerd op gecontroleerde GitHub-code; daadwerkelijke cloudinhoud en browsergedrag moeten afzonderlijk worden geverifieerd.
 
 ## Wijzigingscontrole
+- 2026-12-07 — Handmatige paklijstregels zonder inventariskoppeling blijven uitsluitend in `EventData.packing`, met bestaande opslag en synchronisatie. Geen inventarisrecord of voorraadmutatie; geen inhoudelijke wijziging aan dit contract.
 - 2026-12-07 — Workshopstandaardregels worden nu in bestaande event-JSON opgeslagen, niet in een tweede lijst. Optionele `workshopPackingInitialized` en `PackingItem.workshopPreset` bewaren initialisatie, berekeningsbasis en overrides; verwijderingen worden gerespecteerd. Inventaris-ID alleen bij unieke overeenkomst, geen kunstmatige inventarisrecords of voorraadmutaties. Bestaande eventopslagkey en generieke JSON-sync blijven behouden; historische afgeronde events worden niet automatisch aangevuld. Geen Firestore-regelwijziging.
 - 2026-12-07 — Mobiele dashboardvolgorde aangepast in `src/main.tsx`; PDF-openfunctie, opslag en Firebase blijven ongewijzigd. Geen inhoudelijke wijziging aan dit contract.
 - 2026-12-06 — De vier dashboarddocumenten zijn alleen-lezen, gebruiken dezelfde berekeningen en PDF-builders als de evenementpagina, en openen een browserviewer zonder geforceerde download. Nieuw evenement blijft beschikbaar op de evenementenpagina. Geen nieuwe opslagkeys, schemawijziging of Firebase-mutaties; geen inhoudelijke wijziging aan dit contract.

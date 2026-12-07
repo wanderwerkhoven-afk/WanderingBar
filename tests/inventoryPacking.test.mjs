@@ -45,3 +45,14 @@ test('existing rows can link without changing other rows, and added quantities c
  assert.equal(makeLinkedPackingItem([linked],stock,'a',1),undefined);
  assert.equal(makeLinkedPackingItem([{...linked,done:true}],stock,'a',3,linked.id).done,true);
 });
+
+test('manual rows accept arbitrary labels and units without an inventory link or mutation',async()=>{
+ const {makeManualPackingItem}=await import('../src/planning/inventoryPacking.ts');
+ const rows=[legacy];
+ assert.deepEqual(makeManualPackingItem(rows,'  Servetten  ',2.5,'  pak '),{id:5,name:'Servetten',quantity:2.5,unit:'pak',done:false});
+ assert.equal(makeManualPackingItem(rows,'',1,'stuks'),undefined);
+ assert.equal(makeManualPackingItem(rows,'Servetten',0,'stuks'),undefined);
+ assert.equal(makeManualPackingItem(rows,'Servetten',Infinity,'stuks'),undefined);
+ assert.equal(makeManualPackingItem(rows,'Servetten',1,' '),undefined);
+ assert.deepEqual(rows,[legacy]);
+});

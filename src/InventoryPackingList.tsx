@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import {canSelectForPacking,indexPackingInventory,makeLinkedPackingItem,packingInventoryItem,packingItemName} from './planning/inventoryPacking';
+import {canSelectForPacking,indexPackingInventory,makeLinkedPackingItem,makeManualPackingItem,packingInventoryItem,packingItemName} from './planning/inventoryPacking';
 import type {PackingItem} from './types/event';
 import type {Item} from './types/inventory';
 import InventoryItemSearch from './InventoryItemSearch';
@@ -9,6 +9,10 @@ type Props={packing:PackingItem[];items:Item[];fallbackOptions?:PackingItem[];on
 export default function InventoryPackingList({packing,items,fallbackOptions=[],onChange}:Props){
  const [selectedId,setSelectedId]=useState('');
  const [quantity,setQuantity]=useState('');
+ const [manualName,setManualName]=useState('');
+ const [manualQuantity,setManualQuantity]=useState('1');
+ const [manualUnit,setManualUnit]=useState('stuks');
+ const manualAddition=makeManualPackingItem(packing,manualName,Number(manualQuantity),manualUnit);
  const inventory=useMemo(()=>indexPackingInventory(items),[items]);
  const fallbackItems:Item[]=fallbackOptions.map(row=>({id:'workshop-preset:'+row.name,name:row.name,unit:row.unit,category:'Bar & materialen',subcategory:'Workshopstandaard',quantity:null,location:'',notes:''}));
  const fallback= fallbackItems.find(item=>item.id===selectedId);
@@ -50,7 +54,7 @@ export default function InventoryPackingList({packing,items,fallbackOptions=[],o
   })}
   <section className="ed-packing-picker" aria-labelledby="packing-inventory-title">
    <h3 id="packing-inventory-title" tabIndex={-1}>Toevoegen vanuit inventaris</h3>
-   {inventory.size===0&&fallbackItems.length===0?<p className="ed-muted">Voeg eerst een artikel met een eenheid toe onder Inventaris.</p>:<>
+   {inventory.size===0&&fallbackItems.length===0?<p className="ed-muted">Geen inventarisartikelen beschikbaar. Je kunt hieronder een los artikel toevoegen.</p>:<>
     <InventoryItemSearch items={options} selectedId={selectedId} onSelect={changeSelection}
      label="Zoek in inventaris" placeholder="Zoek een artikel, bijv. shaker of glazen…"
      details={item=>[item.category,item.subcategory,item.brand,item.location,item.unit].filter(Boolean).join(' · ')}
@@ -64,6 +68,23 @@ export default function InventoryPackingList({packing,items,fallbackOptions=[],o
     </div>}
     {selected&&<p className="ed-muted ed-packing-stock">Voorraad: {selected.quantity==null?'onbekend':selected.quantity.toLocaleString('nl-NL')+' '+selected.unit}.</p>}
    </>}
+   <details className="ed-packing-manual">
+    <summary>+ Los artikel toevoegen</summary>
+    <form onSubmit={e=>{
+     e.preventDefault();
+     if(!manualAddition)return;
+     onChange([...packing,manualAddition]);
+     setManualName('');setManualQuantity('1');setManualUnit('stuks');
+    }}>
+     <p className="ed-muted">Alleen voor dit evenement, zonder voorraadkoppeling.</p>
+     <label className="ed-field">Artikelnaam<input required value={manualName} onChange={e=>setManualName(e.target.value)} placeholder="Bijv. Servetten"/></label>
+     <div className="ed-fields">
+      <label className="ed-field">Aantal<input required type="number" min="0" step="any" value={manualQuantity} onChange={e=>setManualQuantity(e.target.value)}/></label>
+      <label className="ed-field">Eenheid<input required value={manualUnit} onChange={e=>setManualUnit(e.target.value)} placeholder="stuks, kg, set…"/></label>
+     </div>
+     <button type="submit" className="ed-packing-save" disabled={!manualAddition}>+ Toevoegen aan paklijst</button>
+    </form>
+   </details>
   </section>
  </>;
 }

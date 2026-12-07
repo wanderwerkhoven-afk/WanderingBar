@@ -43,3 +43,10 @@ export function makeLinkedPackingItem(
  const unchanged=previous?.inventoryItemId===itemId&&previous.unit===unit&&previous.quantity===quantity;
  return {id,name,unit,quantity,inventoryItemId:itemId,done:unchanged?previous.done:false};
 }
+
+/** A one-off packing row belongs only to the event, never the inventory. */
+export function makeManualPackingItem(rows:readonly PackingItem[],name:string,quantity:number,unit:string):PackingItem|undefined{
+ const cleanName=name.trim(),cleanUnit=unit.trim();
+ if(!cleanName||!cleanUnit||!Number.isFinite(quantity)||quantity<=0)return;
+ return {id:rows.reduce((max,row)=>Math.max(max,row.id),0)+1,name:cleanName,quantity,unit:cleanUnit,done:false};
+}

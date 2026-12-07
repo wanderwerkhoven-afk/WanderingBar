@@ -460,3 +460,7 @@
 .ed-prep-card textarea,.ed-prep-manual input:not([type=checkbox]){box-sizing:border-box;border:1px solid #e1cfc0;border-radius:8px;padding:9px;background:#fffefa;color:#4b2c1d;font:inherit;min-height:44px}
 .ed-prep-card textarea{width:100%;min-height:66px;margin-top:8px;resize:vertical;font-size:14px}
 .ed-prep-manual button{flex:none;min-width:36px;min-height:40px}
+.ed-packing-manual{margin-top:14px;padding-top:12px;border-top:1px solid #e6d5c4}
+.ed-packing-manual summary{color:#654837;font-weight:700;cursor:pointer;padding:8px 0}
+.ed-packing-manual summary:focus-visible{outline:2px solid #a87852;outline-offset:3px}
+.ed-packing-manual form{margin-top:6px}

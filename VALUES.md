@@ -646,3 +646,6 @@ Correctie voorstelkaart (2 december 2026)
 
 ## Wijzigingscontrole — compacte mobiele planning (7 december 2026)
 - `src/EventDetail.tsx` en `src/EventDetail.css`: uitsluitend opmaak van planning en personeel; geen inhoudelijke wijziging aan dit contract. PDF, draaiboek, opslag en synchronisatie blijven ongewijzigd.
+
+## Preplist (7 december 2026)
+- Optionele eventvelden `preplist` (handmatige taken) en `preplistChecks` (afgevinkte automatische taak met actuele inhoudssignatuur) volgen de bestaande eventopslag en synchronisatie. Geen migratie, voorraadafboeking of wijziging aan paklijst/draaiboek/PDF.

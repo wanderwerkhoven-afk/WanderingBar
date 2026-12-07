@@ -809,3 +809,9 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 ## Compacte mobiele planning (7 december 2026)
 - [x] Planning & logistiek in twee kolommen op mobiel, kleinere tussenruimtes, opmerkingen over volle breedte; personeelsregels eveneens compact. Draaiboek en PDF ongewijzigd.
 - [ ] Visuele controle op ingelogde iOS/Android en productiebuild van deze wijziging verifiëren.
+
+## Preplist (7 december 2026)
+- [x] Aparte voorbereidingschecklist vóór het draaiboek, handmatig toevoegen/bewerken/afvinken/verwijderen. Automatische productie met geschaalde recepten, volle workshopflesjes, labels, ijs en controlepunten. Bij gewijzigde inhoud vervalt de eerdere vinkstatus.
+- [ ] Ingelogde mobiele weergave en sync verifiëren.
+
+- [x] 79/79 tests (inclusief flesjes, labels, ijs en receptschaling) en lokale productiebuild geslaagd.

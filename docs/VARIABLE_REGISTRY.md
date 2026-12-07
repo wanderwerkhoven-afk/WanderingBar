@@ -708,3 +708,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Compacte mobiele planning (7 december 2026)
 - `EventDetail.tsx`: `ed-planning-panel`, `ed-planning-fields` en `ed-staff-line` begrenzen de CSS in `EventDetail.css` tot Planning & logistiek en personeelsregels. Twee kolommen ook onder 520 px; opmerkingen over volle breedte. Personeelsnaam/rol en begin-/eindtijd staan op twee rijen op mobiel. Bestaande `field`, `patch`, `staff` en PDF-/draaiboeklogica zijn niet gewijzigd.
+
+## Preplist (7 december 2026)
+- `src/planning/preplist.ts` gebruikt `actualProductionSections.production` en `workshopPlan` uit EventDetail (volle flesjes tijdens workshops, onafhankelijk van gekozen inkoopweergave). `automaticPreplist` genereert productie, vullen per ingrediënt, labels, ijs volgens paklijst en controlemeldingen. `isPrepDone` valideert de inhoudssignatuur tegen `EventData.preplistChecks`. `src/Preplist.tsx` toont en bewerkt via bestaande `patch`; optioneel `EventData.preplist` bevat `PrepItem` met id, titel, beschrijving en done. Geen wijzigingen aan paklijst/draaiboek/PDF.

@@ -446,3 +446,17 @@
  .ed-planning-panel .ed-staff-line>input:nth-child(4){grid-column:2;grid-row:2}
  .ed-planning-panel .ed-staff-line>button{grid-column:3;grid-row:1/span 2;min-height:44px}
 }
+
+/* Preplist: compact editable preparation checklist, independent of packing/schedule. */
+.ed-preplist{margin-top:24px;padding:14px 0;border-top:1px solid #e1cfc0;border-bottom:1px solid #e1cfc0;min-width:0}
+.ed-preplist h3{font-size:14px;margin:14px 0 8px;color:#68452e}
+.ed-preplist .ed-section-heading{margin:0}
+.ed-preplist .ed-section-heading h2{margin:0}
+.ed-prep-card{border:1px solid #e6d5c4;border-radius:11px;background:#fffaf4;padding:10px;margin:6px 0;min-width:0}
+.ed-prep-check,.ed-prep-manual{display:flex;align-items:center;gap:8px;min-width:0}
+.ed-prep-check strong,.ed-prep-manual input:not([type=checkbox]){flex:1;min-width:0;overflow-wrap:anywhere}
+.ed-prep-card input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:#795135;margin:0}
+.ed-prep-body{padding:5px 0 0 27px;font-size:13px;color:#715946;white-space:pre-wrap;overflow-wrap:anywhere}
+.ed-prep-card textarea,.ed-prep-manual input:not([type=checkbox]){box-sizing:border-box;border:1px solid #e1cfc0;border-radius:8px;padding:9px;background:#fffefa;color:#4b2c1d;font:inherit;min-height:44px}
+.ed-prep-card textarea{width:100%;min-height:66px;margin-top:8px;resize:vertical;font-size:14px}
+.ed-prep-manual button{flex:none;min-width:36px;min-height:40px}

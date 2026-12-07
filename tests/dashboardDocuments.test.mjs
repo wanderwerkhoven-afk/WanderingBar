@@ -24,3 +24,12 @@ test('PDF opens a new viewer tab without a download attribute',t=>{
   equal(link.href,'blob:example');equal(link.target,'_blank');equal(link.download,undefined);equal(clicked,true);equal(removed,true);
  }finally{delete globalThis.document}
 });
+
+test('dashboard document cards precede the task list in the mobile reading order',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const source=await readFile(new URL('../src/main.tsx',import.meta.url),'utf8');
+ const cards=source.indexOf('<DashboardDocuments event={dashboardEvent}/>');
+ const tasks=source.indexOf('<section className="tasks"><div className="tasks-heading"><h2>Openstaande taken');
+ const event=source.indexOf('<section className="event card">');
+ equal(event>=0&&event<cards&&cards<tasks,true);
+});

@@ -802,4 +802,5 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [ ] Ingelogde PDF-download en fysieke afdruk controleren.
 
 ## Wijzigingscontrole
+- 2026-12-07 — Dashboard: documentkaarten staan nu boven de takenlijst in de mobiele/enkelkolomsweergave; desktopgrid blijft ongewijzigd. Volgorderegressietest toegevoegd; 74 tests en productiebuild geslaagd. Live mobiele weergave nog niet gecontroleerd.
 - 2026-12-06 — Gereed in code: vier PDF-kaarten vervangen Nieuw evenement op het dashboard (Recepten, Inkooplijst, Paklijst, Draaiboek), gekoppeld aan het eerstvolgende evenement. Hergebruik van gedeelde documentdata en PDF-builders; geen geforceerde download. 73 tests geslaagd, inclusief gedeelde workshopberekening en openfunctie; productiebuild geslaagd. Live browser en mobiele PDF-viewer nog te verifiëren.

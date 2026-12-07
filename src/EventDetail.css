@@ -429,3 +429,20 @@
 .ed-workshop-bottle-row>div:last-child{text-align:right;flex-shrink:0}
 .ed-workshop-bottles{margin:16px 0 22px}
 @media(max-width:480px){.ed-workshop-bottle-row{align-items:flex-start;flex-wrap:wrap}.ed-workshop-bottle-row>div:last-child{text-align:left}}
+
+/* Planning keeps a compact two-column form even on narrow phones. */
+.ed-page .ed-planning-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ed-planning-fields .ed-field{margin:0;gap:5px;min-width:0}
+.ed-planning-fields input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.ed-planning-panel>.ed-field{margin:14px 0}
+@media(max-width:520px){
+ .ed-page .ed-planning-fields{gap:10px}
+ .ed-planning-fields input{padding:9px 8px;min-height:44px}
+ .ed-planning-fields input[type=time]{appearance:none;-webkit-appearance:none;text-align:center}
+ .ed-planning-fields input[type=time]::-webkit-date-and-time-value{min-width:0;margin:0;text-align:center}
+ .ed-planning-panel .ed-staff-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 36px;gap:8px;padding:8px 0}
+ .ed-planning-panel .ed-staff-line .ed-time{width:100%!important;min-width:0;max-width:100%;min-height:44px}
+ .ed-planning-panel .ed-staff-line>input:nth-child(3){grid-column:1;grid-row:2}
+ .ed-planning-panel .ed-staff-line>input:nth-child(4){grid-column:2;grid-row:2}
+ .ed-planning-panel .ed-staff-line>button{grid-column:3;grid-row:1/span 2;min-height:44px}
+}

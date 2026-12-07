@@ -705,3 +705,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 - Nieuwe variabelen: `offer_number` en `offer_client`; `offer_valid_until` blijft de bewerkbare geldigheidsdatum. Evenementen hebben optioneel `contactEmail`; het adres wordt in het concept ingevuld als het bekend is en blijft bewerkbaar.
 - Een offerte-PDF wordt lokaal gedownload en er is geen gehoste offertelink of PDF-bijlage in EmailJS beschikbaar. Daarom verschijnt de knop ‘Bekijk jullie offerte’ alleen als er een geldige URL is; de mail bevat de overgenomen offertegegevens zelf.
 - Bestaande evenementrecords blijven geldig doordat `contactEmail` optioneel is. Er wordt geen oud mailconcept of evenementdocument overschreven.
+
+## Compacte mobiele planning (7 december 2026)
+- `EventDetail.tsx`: `ed-planning-panel`, `ed-planning-fields` en `ed-staff-line` begrenzen de CSS in `EventDetail.css` tot Planning & logistiek en personeelsregels. Twee kolommen ook onder 520 px; opmerkingen over volle breedte. Personeelsnaam/rol en begin-/eindtijd staan op twee rijen op mobiel. Bestaande `field`, `patch`, `staff` en PDF-/draaiboeklogica zijn niet gewijzigd.

@@ -4,19 +4,22 @@ import type {PackingItem} from './types/event';
 import type {Item} from './types/inventory';
 import InventoryItemSearch from './InventoryItemSearch';
 
-type Props={packing:PackingItem[];items:Item[];onChange:(packing:PackingItem[])=>void};
+type Props={packing:PackingItem[];items:Item[];fallbackOptions?:PackingItem[];onChange:(packing:PackingItem[])=>void};
 
-export default function InventoryPackingList({packing,items,onChange}:Props){
+export default function InventoryPackingList({packing,items,fallbackOptions=[],onChange}:Props){
  const [selectedId,setSelectedId]=useState('');
  const [quantity,setQuantity]=useState('');
  const inventory=useMemo(()=>indexPackingInventory(items),[items]);
- const selected=inventory.get(selectedId);
- const options=[...inventory.values()].filter(item=>canSelectForPacking(packing,item.id));
+ const fallbackItems:Item[]=fallbackOptions.map(row=>({id:'workshop-preset:'+row.name,name:row.name,unit:row.unit,category:'Bar & materialen',subcategory:'Workshopstandaard',quantity:null,location:'',notes:''}));
+ const fallback= fallbackItems.find(item=>item.id===selectedId);
+ const selected=inventory.get(selectedId)||fallback;
+ const options=[...inventory.values()].filter(item=>canSelectForPacking(packing,item.id)).concat(fallbackItems);
  const changeSelection=(item:Item|null)=>{
   setSelectedId(item?.id??'');
   setQuantity(item?'1':'');
  };
- const addition=makeLinkedPackingItem(packing,inventory,selectedId,Number(quantity));
+ const count=Number(quantity);
+ const addition=fallback&&Number.isFinite(count)&&count>0?{id:packing.reduce((max,row)=>Math.max(max,row.id),0)+1,name:fallback.name,unit:fallback.unit,quantity:count,done:false}:makeLinkedPackingItem(packing,inventory,selectedId,count);
  const save=()=>{
   if(!addition)return;
   onChange([...packing,addition]);
@@ -47,7 +50,7 @@ export default function InventoryPackingList({packing,items,onChange}:Props){
   })}
   <section className="ed-packing-picker" aria-labelledby="packing-inventory-title">
    <h3 id="packing-inventory-title" tabIndex={-1}>Toevoegen vanuit inventaris</h3>
-   {inventory.size===0?<p className="ed-muted">Voeg eerst een artikel met een eenheid toe onder Inventaris.</p>:<>
+   {inventory.size===0&&fallbackItems.length===0?<p className="ed-muted">Voeg eerst een artikel met een eenheid toe onder Inventaris.</p>:<>
     <InventoryItemSearch items={options} selectedId={selectedId} onSelect={changeSelection}
      label="Zoek in inventaris" placeholder="Zoek een artikel, bijv. shaker of glazen…"
      details={item=>[item.category,item.subcategory,item.brand,item.location,item.unit].filter(Boolean).join(' · ')}

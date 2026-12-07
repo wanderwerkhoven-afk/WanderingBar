@@ -3,7 +3,7 @@ import type {Item} from '../types/inventory.ts';
 import {serviceMenuKinds,type MenuEntry} from '../data/menuCatalog.ts';
 import {normalizeBeerBarPlan,beerBarRequirements} from '../planning/beerBar.ts';
 import {isCocktailWorkshop} from '../planning/workshopPricing.ts';
-import {workshopPreparation,workshopPacking,WORKSHOP_BOTTLES} from '../planning/workshopPreparation.ts';
+import {workshopPreparation,WORKSHOP_BOTTLES} from '../planning/workshopPreparation.ts';
 import {generatedPacking} from '../planning/preparationPresets.ts';
 import {purchaseLines} from '../planning/purchaseLines.ts';
 import {packingListRows} from './packingListPdf.ts';
@@ -38,7 +38,7 @@ const workshopPdfOptions:PurchaseListPdfOptions=workshopPurchaseMode==='exact'?{
  const bottle=workshopPlan.bottles.find(row=>row.inventoryItemId===line.inventoryItemId);
  return [bottle&&line.unit==='ml'?bottle.bottles+' × '+bottle.capacity+' ml ('+WORKSHOP_BOTTLES[bottle.kind].name+'); receptbehoefte '+bottle.exactMl.toLocaleString('nl-NL')+' ml':'',...workshopPlan.issues.filter(issue=>issue.startsWith(line.name+':'))].filter(Boolean).join('\n');
 }};
-const packingAuto=isWorkshop?workshopPacking(event,workshopPlan,stockItems):generatedPacking(event);
+const packingAuto=isWorkshop?[]:generatedPacking(event);
 const packingPdfRows=packingListRows(packing,packingAuto,stockItems,isWorkshop?'Uit de workshopplanning':'Uit de bierplanning');
  return {recipeEntries,lines,workshopFilledLines,workshopPlan,workshopPdfOptions,packingAuto,packingPdfRows};
 }

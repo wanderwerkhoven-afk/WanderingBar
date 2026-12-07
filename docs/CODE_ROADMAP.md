@@ -828,3 +828,4 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - Retro Aperitivo volgt kleuren uit Gruvbox, Midnight & Gold uit Nord en Rosé Spritz uit Color Hunt. De donkere variant gebruikt een afzonderlijke tekstkleur op gouden knoppen.
 - Tests: terugval, opslag, browserkleur en kerncontrast. Ingelogde iPhone-weergave en iOS-statusbalk nog niet live gecontroleerd.
 - Onder Retro staan naast Retro Aperitivo nu Verde Amaro, Koper & Petrol en Golden Hour. De drie nieuwe opties gebruiken warme lichte achtergronden met donkere knoppen en decoratieve accenten, geïnspireerd op [Resurrect 64 van Kerrie Lake](https://lospec.com/palette-list/resurrect-64). De overige vijf thema’s blijven beschikbaar.
+- Rosé Spritz gebruikt donkerroze achtergronden, lichtroze tekst en donkere tekst op framboosroze knoppen. De bestaande keuze blijft bewaard; de andere acht thema’s zijn ongewijzigd.

@@ -5,7 +5,7 @@ export const COLOR_THEMES = [
   { id: 'ocean', label: 'Oceaan', description: 'Fris lichtblauw en marine', swatches: ['#eaf1f8', '#3c6594', '#233f63'] },
   { id: 'aperitivo', label: 'Retro Aperitivo', description: 'Crème, olijf en roestoranje', swatches: ['#f9f5d7', '#282828', '#79740e', '#af3a03'] },
   { id: 'midnight', label: 'Midnight & Gold', description: 'Nachtblauw, ijsblauw en goud', swatches: ['#2e3440', '#eceff4', '#88c0d0', '#ebcb8b'] },
-  { id: 'rose', label: 'Rosé Spritz', description: 'Roomwit, bordeaux en zachtroze', swatches: ['#fcf5ee', '#850e35', '#ffc4c4', '#ee6983'] },
+  { id: 'rose', label: 'Rosé Spritz', description: 'Donkerroze, framboos en lichtroze', swatches: ['#401426', '#64233e', '#f69dbb', '#fff0f5'] },
   { id: 'verde', label: 'Verde Amaro', description: 'Vanille, diepgroen en honinggoud', swatches: ['#f7f2d9', '#165a4c', '#fbb954', '#4c3e24'] },
   { id: 'copper', label: 'Koper & Petrol', description: 'Zand, petrolblauw en koper', swatches: ['#fff0de', '#0b5e65', '#cd683d', '#313638'] },
   { id: 'golden-hour', label: 'Golden Hour', description: 'Zacht mosterdgeel, pruim en amber', swatches: ['#f9edc9', '#45293f', '#e6904e', '#4c3e24'] },

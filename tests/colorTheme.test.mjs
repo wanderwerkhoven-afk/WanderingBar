@@ -63,3 +63,16 @@ test('alternative palettes keep core text and action contrast readable',async()=
  match(gate,/<ColorThemePicker\/>\s*<button className="cloud-secondary cloud-profile-logout"/);
  ok(!sync.includes(COLOR_THEME_KEY));
 });
+
+test('Rosé Spritz uses dark raspberry surfaces and light text with the existing stored ID',async()=>{
+ const css=await readFile(new URL('../src/appearance/colorTheme.css',import.meta.url),'utf8');
+ const block=css.split('[data-barback-theme="rose"] {')[1].split('}')[0];
+ const colors=Object.fromEntries([...block.matchAll(/--bar-([a-z-]+):#([a-f0-9]{6})/g)].map(([,role,value])=>[role,value]));
+ for(const role of ['canvas','shell-top','shell-bottom','header-top','header-bottom','surface','panel','white-surface']){
+  ok(luminance(colors[role])<0.08,`Rosé: ${role} stays dark`);
+ }
+ ok(contrast(colors.ink,colors.surface)>=4.5);
+ ok(contrast(colors['on-brand'],colors.brand)>=4.5);
+ ok(css.includes(':root[data-barback-theme="rose"] :is(.shell,.cloud-profile-page){color-scheme:dark}'));
+ equal(readColorTheme({getItem:()=> 'rose'}),'rose');
+});

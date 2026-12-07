@@ -93,27 +93,37 @@
 :root[data-barback-theme="midnight"] :is(.dashboard-task .task-alert,.status){color:#2e3440}
 :root[data-barback-theme="midnight"] :is(.cloud-profile-page input,.shell input,.shell select,.shell textarea){accent-color:#88c0d0}
 
-/* Color Hunt-inspired rose palette: vivid raspberry stays decorative. */
+/* Rosé uses the same stored theme ID, now with dark raspberry surfaces. */
 :root[data-barback-theme="rose"] {
-  --bar-canvas:#fcf5ee;
-  --bar-shell-top:#fffaf6;
-  --bar-shell-bottom:#f9eee9;
-  --bar-header-top:#fff9f5;
-  --bar-header-bottom:#ffc4c4;
-  --bar-surface:#fffbf8;
-  --bar-panel:#fff2ef;
-  --bar-soft:#ffe9e8;
-  --bar-highlight:#ffc4c4;
-  --bar-line:#ead1ce;
-  --bar-line-strong:#ca9ea6;
-  --bar-ink:#391827;
-  --bar-muted:#704655;
-  --bar-brand:#850e35;
-  --bar-brand-mid:#743047;
-  --bar-accent:#98294c;
-  --bar-accent-soft:#ee6983;
-  --bar-on-brand:#fcf5ee;
+  --bar-canvas:#401426;
+  --bar-shell-top:#4e1931;
+  --bar-shell-bottom:#36101f;
+  --bar-header-top:#63223e;
+  --bar-header-bottom:#451529;
+  --bar-surface:#64233e;
+  --bar-panel:#511a32;
+  --bar-soft:#642941;
+  --bar-highlight:#74334f;
+  --bar-line:#884564;
+  --bar-line-strong:#b87390;
+  --bar-ink:#fff0f5;
+  --bar-muted:#efc5d5;
+  --bar-brand:#f69dbb;
+  --bar-brand-mid:#ffd6e5;
+  --bar-accent:#f5aec7;
+  --bar-accent-soft:#803c5a;
+  --bar-on-brand:#381121;
+  --bar-white-surface:#46172c;
+  --bar-image-shadow:#2e0e1c;
 }
+
+:root[data-barback-theme="rose"] :is(.shell,.cloud-profile-page){color-scheme:dark}
+:root[data-barback-theme="rose"] .new-event:hover{background:#ffbed4}
+:root[data-barback-theme="rose"] .ed-stock-short{color:#ffc0bf}
+:root[data-barback-theme="rose"] .ed-stock-ok{color:#c1e1ae}
+:root[data-barback-theme="rose"] .catalog-product-zoom-hint{background:var(--bar-surface)}
+:root[data-barback-theme="rose"] :is(.dashboard-task .task-alert,.status){color:var(--bar-on-brand)}
+:root[data-barback-theme="rose"] :is(.cloud-profile-page input,.shell input,.shell select,.shell textarea){accent-color:var(--bar-accent)}
 
 /* Warm cream variations inspired by Kerrie Lake's Resurrect 64.
    Saturated honey, copper and amber are reserved for decorative fills. */

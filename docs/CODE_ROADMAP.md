@@ -816,3 +816,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [ ] Ingelogde mobiele weergave en sync verifiëren.
 
 - [x] 79/79 tests (inclusief flesjes, labels, ijs en receptschaling) en lokale productiebuild geslaagd.
+
+## Profielinstellingen (7 december 2026)
+- [x] Permanente cloudstatusbalk vervangen door Instellingen via profielicoon; op mobiel schermvullend, op desktop als dialoog. Account, synchronisatiestatus en uitloggen bij elkaar.
+- [x] 81/81 tests inclusief regressietest geslaagd; productiebuild geslaagd.
+- [ ] Ingelogde mobiele weergave en uitloggen live verifiëren.

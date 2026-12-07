@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { ArrowRight, Cloud, CloudOff, Download, LogOut, Martini, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Cloud, CloudOff, Download, LogOut, Martini, RefreshCw, ShieldCheck } from 'lucide-react';
 import { auth } from '../firebase';
 import { prepareSync, startLiveSync, type PreparedSync } from './storageSync';
 import LoginIllustration from './LoginIllustration';
@@ -18,7 +18,7 @@ function message(error: unknown): string {
   return 'Er is iets misgegaan. Probeer het opnieuw.';
 }
 
-export default function CloudGate({ children }: { children: ReactNode }) {
+export default function CloudGate({ children }: { children: (openProfile: () => void) => ReactNode }) {
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [phase, setPhase] = useState<Phase>('loading');
   const [prepared, setPrepared] = useState<PreparedSync | null>(null);
@@ -29,6 +29,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   const [syncStatus, setSyncStatus] = useState<'synced' | 'syncing' | 'error'>('syncing');
   const [retry, setRetry] = useState(0);
   const [signingIn, setSigningIn] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
   useEffect(() => onAuthStateChanged(auth, setUser, e => {
     setError(message(e)); setPhase('error');
@@ -38,7 +39,7 @@ export default function CloudGate({ children }: { children: ReactNode }) {
     let cancelled = false;
     if (user === undefined) return;
     if (!user) {
-      setPhase('login'); setPrepared(null); setInitial(null); setRemoteChange(false);
+      setProfileOpen(false); setPhase('login'); setPrepared(null); setInitial(null); setRemoteChange(false);
       return;
     }
     setPhase('loading'); setError(''); setExported(false); setInitial(null);
@@ -133,16 +134,49 @@ export default function CloudGate({ children }: { children: ReactNode }) {
   );
 
   return <>
-    <div className="cloud-status-bar" role="status">
-      <span><Cloud size={15}/> {syncStatus === 'synced' ? 'Gesynchroniseerd' : syncStatus === 'syncing' ? 'Synchroniseren…' : 'Synchronisatie controleren'} · {user?.displayName || user?.email}</span>
-      
-      <button type="button" onClick={() => void signOut(auth)} aria-label="Uitloggen"><LogOut size={16}/></button>
-    </div>
     {(error || remoteChange) && <div className="cloud-notice" role="alert">
       {error ? <CloudOff size={19}/> : <RefreshCw size={19}/>}
       <span>{error || 'Er zijn nieuwe gegevens van een ander apparaat. Vernieuw om ze te zien.'}</span>
       {remoteChange && <button type="button" onClick={() => window.location.reload()}>Vernieuwen</button>}
     </div>}
-    <div>{children}</div>
+    <div>{children(() => setProfileOpen(true))}</div>
+    {profileOpen && <ProfileSettings user={user} syncStatus={syncStatus} error={error} remoteChange={remoteChange} onClose={() => setProfileOpen(false)}/> }
   </>;
+}
+
+function ProfileSettings({user, syncStatus, error, remoteChange, onClose}: {
+  user: User | null | undefined;
+  syncStatus: 'synced' | 'syncing' | 'error';
+  error: string;
+  remoteChange: boolean;
+  onClose: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [logoutError, setLogoutError] = useState('');
+  useEffect(() => {
+    const element = dialog.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+  return <dialog ref={dialog} className="cloud-profile-page" aria-labelledby="profile-title" onCancel={e => { e.preventDefault(); onClose(); }}>
+    <header className="cloud-profile-header">
+      <button type="button" className="cloud-profile-back" onClick={onClose} aria-label="Terug"><ArrowLeft size={22}/></button>
+      <h1 id="profile-title">Instellingen</h1>
+    </header>
+    <section className="cloud-profile-card">
+      <h2>Mijn account</h2>
+      <div className="cloud-profile-person"><span className="cloud-profile-avatar">WB</span><div><strong>{user?.displayName || 'Mijn account'}</strong><p>{user?.email}</p></div></div>
+    </section>
+    <section className="cloud-profile-card">
+      <h2>Synchronisatie</h2>
+      <div className="cloud-profile-status" role="status">
+        {syncStatus === 'error' ? <CloudOff size={22}/> : <Cloud size={22}/>}
+        <strong>{syncStatus === 'synced' ? 'Gesynchroniseerd' : syncStatus === 'syncing' ? 'Synchroniseren…' : 'Synchronisatie controleren'}</strong>
+      </div>
+      {error && <p role="alert">{error}</p>}
+      {remoteChange && <><p>Er zijn nieuwe gegevens van een ander apparaat.</p><button className="cloud-secondary" type="button" onClick={() => window.location.reload()}><RefreshCw size={18}/> Vernieuwen</button></>}
+    </section>
+    <button className="cloud-secondary cloud-profile-logout" type="button" onClick={() => void signOut(auth).then(onClose).catch(e => setLogoutError(message(e)))}><LogOut size={18}/> Uitloggen</button>
+    {logoutError && <p role="alert">{logoutError}</p>}
+  </dialog>;
 }

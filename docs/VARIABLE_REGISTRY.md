@@ -712,3 +712,6 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Preplist (7 december 2026)
 - `src/planning/preplist.ts` gebruikt `actualProductionSections.production` en `workshopPlan` uit EventDetail (volle flesjes tijdens workshops, onafhankelijk van gekozen inkoopweergave). `automaticPreplist` genereert productie, vullen per ingrediënt, labels, ijs volgens paklijst en controlemeldingen. `isPrepDone` valideert de inhoudssignatuur tegen `EventData.preplistChecks`. `src/Preplist.tsx` toont en bewerkt via bestaande `patch`; optioneel `EventData.preplist` bevat `PrepItem` met id, titel, beschrijving en done. Geen wijzigingen aan paklijst/draaiboek/PDF.
+
+## Profielinstellingen (7 december 2026)
+- `CloudGate.profileOpen` is tijdelijke UI-state; `App.openProfile` opent het instellingenscherm via de bestaande avatar. Account, `syncStatus`, `error`, `remoteChange` en Firebase-uitloggen worden daar weergegeven zonder nieuwe opslagvelden. Alleen uitzonderlijke synchronisatiemeldingen blijven buiten het scherm zichtbaar.

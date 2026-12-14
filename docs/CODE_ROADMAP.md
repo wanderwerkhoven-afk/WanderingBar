@@ -829,3 +829,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - Tests: terugval, opslag, browserkleur en kerncontrast. Ingelogde iPhone-weergave en iOS-statusbalk nog niet live gecontroleerd.
 - Onder Retro staan naast Retro Aperitivo nu Verde Amaro, Koper & Petrol en Golden Hour. De drie nieuwe opties gebruiken warme lichte achtergronden met donkere knoppen en decoratieve accenten, geïnspireerd op [Resurrect 64 van Kerrie Lake](https://lospec.com/palette-list/resurrect-64). De overige vijf thema’s blijven beschikbaar.
 - Rosé Spritz gebruikt donkerroze achtergronden, lichtroze tekst en donkere tekst op framboosroze knoppen. De bestaande keuze blijft bewaard; de andere acht thema’s zijn ongewijzigd.
+
+## Algemene to-do’s (14 december 2026)
+- [x] Meer → To-do’s: zelfstandige algemene checklist met toevoegen, bewerken, afvinken/heropenen en verwijderen.
+- [x] Rechtstreekse Firestore-koppeling per to-do, zonder bestaande sync/migratie te wijzigen. 87/87 tests inclusief routerings-/opslagcontractregressies, productiebuild geslaagd.
+- [ ] Ingelogde live controle van Firestore-rechten, synchronisatie tussen apparaten en mobiele UI; algemene cloudstatus volgt nog de oorspronkelijke vier datasets, to-do-status staat op eigen pagina.

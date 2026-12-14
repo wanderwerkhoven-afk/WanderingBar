@@ -716,3 +716,7 @@ EventDetail → readMenuCatalog + inventoryItems → menukaart / inkoop / paklij
 
 ## Profielinstellingen (7 december 2026)
 - `CloudGate.profileOpen` is tijdelijke UI-state; `App.openProfile` opent het instellingenscherm via de bestaande avatar. Account, `syncStatus`, `error`, `remoteChange` en Firebase-uitloggen worden daar weergegeven zonder nieuwe opslagvelden. Alleen uitzonderlijke synchronisatiemeldingen blijven buiten het scherm zichtbaar.
+
+## Algemene to-do’s (14 december 2026)
+- `src/main.tsx`: route `/meer/to-dos`, instellingensubpagina `todos`, kaart To-do’s in Meer. `src/Todos.tsx` toont openstaande en afgeronde taken, handmatig toevoegen, hernoemen, afvinken/heropenen en verwijderen met bevestiging; `Todos.css` gebruikt de huidige thema-variabelen.
+- `src/repositories/todoRepository.ts`: `Todo` met Firestore-document-ID, `title`, `done`, `createdAt` (epoch ms). `subscribeTodos`, `addTodo`, `setTodoDone`, `renameTodo`, `removeTodo` lezen/schrijven rechtstreeks per document onder `WanderingBar/main/todos`. Snapshotmetadata toont lokale wachtende writes of cache; foutstatus is lokaal bij de to-do-pagina. De vier bestaande datasets en eventtaken zijn niet gewijzigd.

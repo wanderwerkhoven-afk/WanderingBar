@@ -654,3 +654,6 @@ Correctie voorstelkaart (2 december 2026)
 
 ## Profielinstellingen (7 december 2026)
 - Alleen de presentatie van cloudstatus en accountacties wijzigt. Firebase-authenticatie, opslag en synchronisatie blijven ongewijzigd; geen datamigratie. Foutmeldingen blijven zichtbaar indien actie vereist is.
+
+## Algemene to-do’s (14 december 2026)
+- Algemene to-do’s zijn onafhankelijk van evenementtaken en inventaris. Firestore is de bron van waarheid: `WanderingBar/main/todos/{documentId}` met titel, vinkstatus en aanmaaktijd. De bestaande owner-regel voor subcollecties volstaat volgens de broncode; geen regelswijziging of migratie. Directe documentmutaties en snapshots, zonder een bestaande lokale dataset te overschrijven. De to-do-pagina toont eigen fout-/wachtstatus; live Firestore-verificatie nog open.

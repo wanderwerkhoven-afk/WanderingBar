@@ -834,3 +834,8 @@ Correctie kaartvolgorde voorstel (2 december 2026)
 - [x] Meer → To-do’s: zelfstandige algemene checklist met toevoegen, bewerken, afvinken/heropenen en verwijderen.
 - [x] Rechtstreekse Firestore-koppeling per to-do, zonder bestaande sync/migratie te wijzigen. 87/87 tests inclusief routerings-/opslagcontractregressies, productiebuild geslaagd.
 - [ ] Ingelogde live controle van Firestore-rechten, synchronisatie tussen apparaten en mobiele UI; algemene cloudstatus volgt nog de oorspronkelijke vier datasets, to-do-status staat op eigen pagina.
+
+## Offerte selecteren in Mail Studio (14 december 2026)
+- [x] Vanuit Mail Studio een evenement en specifieke opgeslagen catering-, workshop- of maatwerkofferte selecteren; automatische gegevensovername en eenvoudige editor zonder handmatige PDF-link. De geselecteerde offerte is lokaal als PDF te downloaden; de e-mail bevat de offertegegevens rechtstreeks.
+- [x] 90/90 tests, inclusief regressies voor selectie, originele bedragen, ontvangers en ontbrekende koppeling; productiebuild geslaagd.
+- [ ] Live ingelogde preview en echte testverzending controleren. PDF-bijlage of beveiligde klantlink vereist afzonderlijke mail-/hostingconfiguratie; wordt nog niet verstuurd.

@@ -76,3 +76,16 @@
   .mail-studio .ms-actions{grid-template-columns:minmax(0,1fr)}
   .mail-studio .ms-actions .ms-send-button{grid-column:auto}
 }
+
+.ms-offer-selection{margin:0 0 16px}
+.ms-offer-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid var(--bar-line,#e3d4c3);border-radius:12px;background:var(--bar-soft,#f5ede3)}
+.ms-offer-summary>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ms-offer-summary strong,.ms-offer-summary small{display:block}
+.ms-offer-summary small{margin-top:4px;color:var(--bar-muted,#715e50)}
+.ms-offer-summary button{white-space:nowrap}
+.ms-offer-details{border-top:1px solid var(--bar-line,#e3d4c3);padding:12px 0;color:var(--bar-ink,#321b13)}
+.ms-offer-details summary{cursor:pointer;font-weight:650}
+.ms-offer-details dl{margin:10px 0 0}
+.ms-offer-details dl>div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--bar-line,#e3d4c3);font-size:13px}
+.ms-offer-details dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.ms-offer-details label{margin-top:12px}

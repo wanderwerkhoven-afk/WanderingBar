@@ -657,3 +657,6 @@ Correctie voorstelkaart (2 december 2026)
 
 ## Algemene to-do’s (14 december 2026)
 - Algemene to-do’s zijn onafhankelijk van evenementtaken en inventaris. Firestore is de bron van waarheid: `WanderingBar/main/todos/{documentId}` met titel, vinkstatus en aanmaaktijd. De bestaande owner-regel voor subcollecties volstaat volgens de broncode; geen regelswijziging of migratie. Directe documentmutaties en snapshots, zonder een bestaande lokale dataset te overschrijven. De to-do-pagina toont eigen fout-/wachtstatus; live Firestore-verificatie nog open.
+
+## Offerteselectie (14 december 2026)
+- De opgeslagen evenementofferte blijft leidend voor offertebedragen, voorstel, opdrachtgever, nummer en geldigheid. Mail Studio gebruikt dezelfde adapters als EventDetail. Geen handmatige wijziging van prijssnapshot in de mail en geen veronderstelde openbare PDF-URL. Geen offerte wordt gepubliceerd of aan derden verstuurd door de codewijziging. Bestaande conceptopslag en EmailJS-verzendcontract blijven bestaan; PDF-bijlagen zijn nog niet ondersteund.
